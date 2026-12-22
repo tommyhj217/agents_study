@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4주차 · Tracing 도구 쓰기 | Agent 평가·tracing 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6" class="on">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">4주차 · 1/12(월) ~ 1/18(일)</div>
+<h1>Tracing 도구 쓰기</h1>
+<p class="lead">Langfuse를 내 PC에 띄우고 점수 붙이기</p>
+<div class="meta"><span class="pill">⏱ <b>약 6시간</b></span><span class="pill">📚 자료 <b>4</b>개</span><span class="pill">🛠 실습 <b>3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>4</b>개</span></div>
+</section>
+
+<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · Langfuse를 로컬 Docker로 띄워 OTel trace를 보고, 평가 점수를 trace에 붙여 '점수 낮은 실행 → 그 기록'으로 바로 넘어갈 수 있다.</p></div>
+
+<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
+<div class="card"><div class="res"><div class="time">1시간</div><div class="body"><div class="t"><a href="https://langfuse.com/self-hosting/deployment/docker-compose" target="_blank" rel="noopener">Langfuse: Docker Compose로 설치</a><span class="tag">공식 문서</span></div><div class="why">git clone → .env 비밀값 만들기 → docker compose up -d → http://localhost:3000 에서 첫 사용자 만들기. 기본 로그인은 없음.</div></div></div><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse: OpenTelemetry로 보내기</a><span class="tag">공식 문서</span></div><div class="why">OTLP 주소는 /api/public/otel, HTTP만 되고 gRPC는 안 됨. gen_ai.* 속성이 Langfuse 화면의 어디로 가는지 표 보기. 인증 헤더는 문서 그대로 따라 하기.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk" target="_blank" rel="noopener">Langfuse: Scores via API/SDK</a><span class="tag">공식 문서</span></div><div class="why">create_score(trace_id=…)로 trace에 점수 붙이기. 숫자·범주·참거짓 점수.</div></div></div><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a><span class="tag">대안</span></div><div class="why">회사에 MLflow가 이미 있다면 이쪽이 1순위. @mlflow.trace 데코레이터와 OTel 호환만 확인.</div></div></div></div>
+
+<h2><span class="h-num">2</span>실습: 로컬 Langfuse에 trace와 점수 보내기</h2>
+<div class="card">
+<ol class="steps"><li>Docker Compose 문서대로 Langfuse를 띄우고, 프로젝트를 하나 만들어 키를 받습니다.</li><li>3주 시작 코드의 ConsoleSpanExporter를 OTLP HTTP exporter로 바꾸고 주소를 로컬 Langfuse로 맞춥니다.</li><li>Langfuse 화면에서 invoke_agent 아래 단계들이 트리로 보이는지 확인합니다.</li><li>가짜 평가 점수(예: 근거 일치율 0.6)를 같은 trace_id로 붙이고, 점수로 정렬해 낮은 trace를 열어 봅니다.</li></ol>
+<p class="result">🎯 <b>결과물</b> · Langfuse 화면 캡처: 점수가 붙은 trace와 그 단계 트리 (가짜 데이터)</p>
+</div>
+<h3>점수 붙이기 예시 (Langfuse 문서의 create_score 기준, 실제 서버에는 돌려 보지 않음)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 4주차 예시: 평가 점수를 trace에 붙이기
+# Langfuse 문서(Scores via API/SDK)의 create_score 기준입니다. 로컬 서버가 있어야 돌아갑니다.
+# pip install langfuse   /  키와 주소는 환경 변수(LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST)로
+from langfuse import get_client
+
+langfuse = get_client()
+
+def attach_scores(trace_id: str, scores: dict):
+    &quot;&quot;&quot;scores 예: {&quot;grounding&quot;: 0.6, &quot;required_fields&quot;: 1.0, &quot;judge_accuracy&quot;: 3}&quot;&quot;&quot;
+    for name, value in scores.items():
+        langfuse.create_score(trace_id=trace_id, name=name, value=value)
+    langfuse.flush()   # 짧은 스크립트는 끝나기 전에 꼭 보내기
+
+# 평가 스크립트에서: 실행할 때 받은 trace_id와 내 채점 결과를 함께 넘김
+# attach_scores(trace_id, {&quot;grounding&quot;: 0.6, &quot;required_fields&quot;: 1.0})
+</code></pre></div>
+
+
+<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
+<div class="card">
+<div class="progress-head" data-progress="w4"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist" data-checklist="w4"><li><label><input type="checkbox"><span class="ck-t"><span>Langfuse를 Docker로 띄우고 끄는 명령(up -d, down, down -v의 차이)을 안다</span><small>down -v는 데이터까지 지움</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>OTLP 주소와 '/api/public/otel'이 HTTP만 받는다는 걸 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>점수를 trace_id에 붙이는 방법과 점수 종류(숫자, 범주, 참거짓)를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>회사 데이터는 사내 설치판에만 보내고 클라우드 판에는 보내지 않는 원칙을 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>Langfuse와 MLflow 중 무엇을 고를지 기준을 말할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>점수 낮은 trace에서 단계 기록으로 바로 넘어가 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w4">이 주 체크 지우기</button></p>
+</div>
+
+<h2><span class="h-num">4</span>확인 문제</h2>
+<p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
+<div class="quiz" data-quiz="w4"><details><summary><span class="qn">Q1</span><span class="q">점수를 trace에 붙여 두면 무엇이 쉬워지나?</span><span class="chev">›</span></summary><div class="ans"><p>점수가 낮은 실행만 골라 그 실행의 단계 기록을 바로 열 수 있습니다. 숫자(얼마나 나쁜지)와 원인(어디서 나빠졌는지)이 한 화면에서 이어집니다. 1주의 실패 읽기를 점수 순으로 할 수 있게 됩니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">Langfuse에 OTel로 보냈는데 아무것도 안 보인다. 먼저 확인할 세 가지는?</span><span class="chev">›</span></summary><div class="ans"><p>① exporter가 gRPC가 아니라 <b>HTTP</b>(protobuf 또는 JSON)인지 ② 주소가 <code>…/api/public/otel</code>(신호별이면 <code>/v1/traces</code>)인지 ③ 인증 헤더가 문서대로 들어갔는지. 그 다음으로 span이 실제로 flush(내보내기 완료)됐는지 봅니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">사내에서 tracing 도구를 고를 때 Langfuse보다 MLflow가 나은 경우는?</span><span class="chev">›</span></summary><div class="ans"><p>회사에 MLflow 서버가 이미 운영되고 있을 때입니다. 설치·권한·백업을 새로 만들 필요가 없고, MLflow도 OTel 호환이라 기록 형식은 그대로 둘 수 있습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q"><code>docker compose down -v</code>를 실행하면 무슨 일이 생기나?</span><span class="chev">›</span></summary><div class="ans"><p>컨테이너와 함께 <b>볼륨(저장된 trace, 점수, 사용자)까지 모두 삭제</b>됩니다. 잠깐 끄려면 <code>down</code>만 씁니다.</p></div></details></div>
+
+<h2><span class="h-num">5</span>내 메모</h2>
+<textarea class="note" data-note="w4" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<div class="saved" data-saved="w4"></div>
+<div class="pager"><a href="w3.html"><small>← 이전</small>3주 Tracing 표준 익히기</a><a class="next" href="w5.html"><small>다음 →</small>5주 Agent다운 평가 만들기</a></div>
+
+</main>
+<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

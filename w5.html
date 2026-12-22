@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5주차 · Agent다운 평가 만들기 | Agent 평가·tracing 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6" class="on">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">5주차 · 1/19(월) ~ 1/25(일)</div>
+<h1>Agent다운 평가 만들기</h1>
+<p class="lead">도구 호출 정확도, trajectory, pass^3</p>
+<div class="meta"><span class="pill">⏱ <b>약 6시간</b></span><span class="pill">📚 자료 <b>4</b>개</span><span class="pill">🛠 실습 <b>3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
+</section>
+
+<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · 도구 호출 정확도와 trajectory 점수를 직접 계산하고, 같은 요청을 여러 번 돌려 결과가 얼마나 일정한지 잴 수 있다.</p></div>
+
+<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
+<div class="card"><div class="res"><div class="time">1시간</div><div class="body"><div class="t"><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">Evaluating AI Agents 9~13강</a></div><div class="why">Adding trajectory evaluations, Adding structure to your evaluations, Improving your LLM-as-a-judge와 Lab 4~5.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://deepeval.com/docs/metrics-tool-correctness" target="_blank" rel="noopener">DeepEval: Tool Correctness</a><span class="tag">문서</span></div><div class="why">이름만 맞추기 / 인자까지 / 순서까지 / 완전 일치. 옵션마다 점수가 어떻게 달라지는지.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://docs.ragas.io/en/v0.3.5/concepts/metrics/available_metrics/agents/" target="_blank" rel="noopener">Ragas: Agent metrics</a><span class="tag">문서</span></div><div class="why">Tool Call Accuracy, Agent Goal Accuracy, Topic Adherence 정의만 비교.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators" target="_blank" rel="noopener">Azure AI Foundry: Agent evaluators</a><span class="tag">Microsoft Learn</span></div><div class="why">Intent Resolution, Task Adherence, Tool Call Accuracy. AI-103 공부와 겹치는 부분.</div></div></div></div>
+
+<h2><span class="h-num">2</span>실습: 도구 호출 채점기와 pass^3</h2>
+<div class="card">
+<ol class="steps"><li>평가셋 각 건에 기대 도구 목록을 적습니다. 예: search_spec → get_bom.</li><li>아래 시작 코드로 이름 일치율, 인자 일치율, 순서 일치, 불필요한 호출 수를 계산합니다.</li><li>평가셋을 3번씩 돌려 pass@3과 pass^3을 나란히 적습니다.</li><li>둘의 차이가 큰 건 3개를 골라 3번의 trace를 비교하고, 무엇이 달라졌는지 한 줄씩 적습니다.</li></ol>
+<p class="result">🎯 <b>결과물</b> · 건별 도구 점수표 + pass@3 / pass^3 한 줄 요약</p>
+</div>
+<h3>시작 코드: 도구 호출 정확도와 pass@k / pass^k (표준 라이브러리만, 가짜 데이터로 실행 확인)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 5주차 시작 코드: 도구 호출 정확도, trajectory, pass@k / pass^k
+# 표준 라이브러리만 씁니다. 데이터는 가짜 예시입니다.
+from collections import Counter
+
+def tool_scores(expected, called):
+    &quot;&quot;&quot;expected, called: [{&quot;name&quot;: &quot;search_spec&quot;, &quot;args&quot;: {...}}, ...]&quot;&quot;&quot;
+    exp_names = [c[&quot;name&quot;] for c in expected]
+    got_names = [c[&quot;name&quot;] for c in called]
+    # 1) 이름 일치율: 불러야 할 도구 중 실제로 부른 비율 (순서 무시)
+    hit = sum((Counter(exp_names) &amp; Counter(got_names)).values())
+    name_recall = hit / len(exp_names) if exp_names else 1.0
+    # 2) 인자 일치율: 이름이 같은 호출끼리 인자가 똑같은 비율
+    arg_ok = 0
+    pool = list(called)
+    for e in expected:
+        for g in pool:
+            if g[&quot;name&quot;] == e[&quot;name&quot;]:
+                arg_ok += int(g.get(&quot;args&quot;) == e.get(&quot;args&quot;))
+                pool.remove(g)
+                break
+    arg_acc = arg_ok / len(expected) if expected else 1.0
+    # 3) 순서: 기대 순서가 실제 호출 안에 차례대로 들어 있나 (중간에 다른 호출은 허용)
+    it = iter(got_names)
+    in_order = all(name in it for name in exp_names)
+    # 4) 불필요한 호출 수
+    extra = len(got_names) - hit
+    return {&quot;name_recall&quot;: round(name_recall, 2), &quot;arg_acc&quot;: round(arg_acc, 2),
+            &quot;in_order&quot;: in_order, &quot;extra_calls&quot;: extra}
+
+def pass_at_k(results):
+    &quot;&quot;&quot;results: 한 문제를 k번 돌린 통과 여부 리스트 [True, False, True]&quot;&quot;&quot;
+    return any(results)
+
+def pass_hat_k(results):
+    return all(results)
+
+if __name__ == &quot;__main__&quot;:
+    expected = [{&quot;name&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;FX-900&quot;}},
+                {&quot;name&quot;: &quot;get_bom&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;FX-900&quot;}}]
+    called = [{&quot;name&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;FX-900&quot;}},
+              {&quot;name&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;FX-900&quot;}},   # 같은 조회 반복
+              {&quot;name&quot;: &quot;get_bom&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;FX-90&quot;}}]         # 인자 오타
+    print(tool_scores(expected, called))
+    # 평가셋 4건을 3번씩 돌린 가짜 결과
+    runs = {&quot;case_001&quot;: [True, True, True], &quot;case_002&quot;: [True, False, True],
+            &quot;case_003&quot;: [False, False, False], &quot;case_004&quot;: [True, True, False]}
+    n = len(runs)
+    print(&quot;pass@3 =&quot;, sum(pass_at_k(r) for r in runs.values()) / n)
+    print(&quot;pass^3 =&quot;, sum(pass_hat_k(r) for r in runs.values()) / n)
+</code></pre></div>
+
+
+<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
+<div class="card">
+<div class="progress-head" data-progress="w5"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist" data-checklist="w5"><li><label><input type="checkbox"><span class="ck-t"><span>도구 호출 정확도를 이름, 인자, 순서 세 층으로 나눠 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>trajectory를 '완전 일치'로 채점하면 생기는 문제를 안다</span><small>다른 좋은 경로를 오답 처리</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>합격은 최종 결과로 정하고 trajectory는 원인 찾기에 쓰는 이유를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>pass@k와 pass^k를 내 평가셋에서 계산해 봤다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>LLM 채점 개선법 세 가지(기준 분리, 근거 먼저, 사람과 맞추기)를 말할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>오픈소스 agent 지표(DeepEval, Ragas, Foundry) 중 내 상황에 맞는 걸 고를 수 있다</span></span></label></li></ul>
+<p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w5">이 주 체크 지우기</button></p>
+</div>
+
+<h2><span class="h-num">4</span>확인 문제</h2>
+<p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
+<div class="quiz" data-quiz="w5"><details><summary><span class="qn">Q1</span><span class="q">기대 경로가 search_spec → get_bom인데 agent가 search_spec → search_spec → get_bom으로 불렀다. 순서 일치(중간 허용)와 완전 일치로 채점하면 각각?</span><span class="chev">›</span></summary><div class="ans"><p>중간에 다른 호출을 허용하는 순서 일치로는 <b>통과</b>, 완전 일치로는 <b>실패</b>입니다. 그래서 순서 일치와 별도로 '불필요한 호출 수'를 세어 같이 봅니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">pass@3은 90%인데 pass^3은 40%다. 무엇을 뜻하고 무엇부터 보나?</span><span class="chev">›</span></summary><div class="ans"><p>대부분 문제를 풀 '능력'은 있지만 <b>결과가 들쭉날쭉</b>하다는 뜻입니다. 같은 요청의 성공 trace와 실패 trace를 나란히 놓고 처음 갈라지는 단계를 찾습니다. 흔한 원인은 router 판단 흔들림, 검색 결과 순서, 너무 높은 temperature입니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">trajectory 점수를 합격 기준으로 쓰지 않는 이유는?</span><span class="chev">›</span></summary><div class="ans"><p>목표에 도달하는 좋은 경로는 여러 개일 수 있어서, 경로를 엄격히 채점하면 다른 좋은 방법을 오답 처리합니다. 합격은 최종 결과(outcome)로 정하고, trajectory는 틀렸을 때 왜 틀렸는지 찾는 데 씁니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">DeepEval Tool Correctness에서 ordering 옵션과 exact match 옵션을 같이 켜면?</span><span class="chev">›</span></summary><div class="ans"><p><b>exact match가 우선</b>합니다. 두 목록이 완전히 같아야 하므로 순서 옵션은 따로 의미가 없어집니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">사람 라벨 30건과 LLM 채점을 맞춰 보니 LLM이 '좋음'을 너무 많이 준다. 무엇을 바꾸나?</span><span class="chev">›</span></summary><div class="ans"><p>기준표를 더 구체적으로 쓰고(무엇이 빠지면 몇 점인지), 근거를 먼저 쓰게 한 뒤 점수를 매기게 하고, 사람과 어긋난 사례를 기준표의 예시로 넣습니다. 바꾼 뒤 같은 30건으로 일치율을 다시 잽니다. 채점 프롬프트도 버전을 기록합니다.</p></div></details></div>
+
+<h2><span class="h-num">5</span>내 메모</h2>
+<textarea class="note" data-note="w5" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<div class="saved" data-saved="w5"></div>
+<div class="pager"><a href="w4.html"><small>← 이전</small>4주 Tracing 도구 쓰기</a><a class="next" href="w6.html"><small>다음 →</small>6주 회귀 평가와 정리</a></div>
+
+</main>
+<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

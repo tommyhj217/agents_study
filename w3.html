@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3주차 · Tracing 표준 익히기 | Agent 평가·tracing 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6" class="on">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">3주차 · 1/5(월) ~ 1/11(일)</div>
+<h1>Tracing 표준 익히기</h1>
+<p class="lead">OpenTelemetry와 GenAI 규약</p>
+<div class="meta"><span class="pill">⏱ <b>약 6시간</b></span><span class="pill">📚 자료 <b>3</b>개</span><span class="pill">🛠 실습 <b>3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
+</section>
+
+<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · 내 agent의 단계 기록을 OpenTelemetry span으로 내보내고, GenAI 규약 이름(chat, execute_tool, invoke_agent)을 붙일 수 있다.</p></div>
+
+<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
+<div class="card"><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">OpenTelemetry GenAI semantic conventions explained</a><span class="tag">Dash0 해설</span></div><div class="why">span 종류(chat, invoke_agent, execute_tool, retrieval 등), 필수 속성, 프롬프트 내용 기록이 기본으로 꺼진 이유.</div></div></div><div class="res"><div class="time">1시간</div><div class="body"><div class="t"><a href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">OpenTelemetry Python: Getting Started by Example</a><span class="tag">공식 문서</span></div><div class="why">trace, span, 부모-자식, exporter의 기본. 작은 예제를 따라 콘솔에 span을 찍어 보기.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">semantic-conventions-genai 저장소</a><span class="tag">GitHub</span></div><div class="why">GenAI 규약은 이 저장소로 옮겨졌고 아직 Development 단계. docs 폴더에서 agent span 문서를 찾아 속성 이름만 훑기.</div></div></div></div>
+
+<h2><span class="h-num">2</span>실습: 내 단계 기록을 OTel span으로</h2>
+<div class="card">
+<ol class="steps"><li>아래 시작 코드를 복사해 콘솔에 span이 찍히는지 봅니다 (가짜 단계 4개).</li><li>내 agent의 실제 단계 기록 형식에 맞게 Step 부분만 바꿉니다.</li><li>모델 이름, 입력·출력 토큰 수, 오류를 규약 속성(gen_ai.request.model, gen_ai.usage.*, error.type)으로 붙입니다.</li><li>콘솔 출력에서 모든 단계의 parent가 invoke_agent span을 가리키는지 확인합니다.</li></ol>
+<p class="result">🎯 <b>결과물</b> · invoke_agent 아래에 chat·execute_tool span이 달린 trace 출력</p>
+</div>
+<h3>시작 코드: 단계 기록 → OTel span (opentelemetry-sdk 1.46.2로 가짜 단계 실행 확인)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 3주차 시작 코드: 내 agent의 단계 기록을 OpenTelemetry span으로 내보내기
+# pip install opentelemetry-sdk   (사내에서는 승인된 패키지 경로로)
+from dataclasses import dataclass
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExporter
+
+trace.set_tracer_provider(TracerProvider())
+trace.get_tracer_provider().add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+tracer = trace.get_tracer(&quot;my-agent&quot;)
+
+@dataclass
+class Step:            # 지금 쓰는 단계 기록 형식이라고 가정 (가짜 예시)
+    kind: str          # &quot;llm&quot;, &quot;tool&quot;, &quot;gate&quot; ...
+    name: str
+    ms: int
+
+GENAI_OP = {&quot;llm&quot;: &quot;chat&quot;, &quot;tool&quot;: &quot;execute_tool&quot;}   # 내 kind -&gt; GenAI 규약 이름
+
+def export(steps, agent_name=&quot;spec-writer&quot;):
+    with tracer.start_as_current_span(f&quot;invoke_agent {agent_name}&quot;) as root:
+        root.set_attribute(&quot;gen_ai.operation.name&quot;, &quot;invoke_agent&quot;)
+        root.set_attribute(&quot;gen_ai.agent.name&quot;, agent_name)
+        for s in steps:
+            op = GENAI_OP.get(s.kind)
+            with tracer.start_as_current_span(f&quot;{op or s.kind} {s.name}&quot;) as sp:
+                if op:
+                    sp.set_attribute(&quot;gen_ai.operation.name&quot;, op)
+                if s.kind == &quot;tool&quot;:
+                    sp.set_attribute(&quot;gen_ai.tool.name&quot;, s.name)
+                sp.set_attribute(&quot;myagent.step.kind&quot;, s.kind)   # 규약에 없는 단계는 내 접두어로
+                sp.set_attribute(&quot;myagent.duration_ms&quot;, s.ms)
+
+if __name__ == &quot;__main__&quot;:
+    export([Step(&quot;llm&quot;, &quot;plan&quot;, 820), Step(&quot;tool&quot;, &quot;search_spec&quot;, 140),
+            Step(&quot;llm&quot;, &quot;write&quot;, 1900), Step(&quot;gate&quot;, &quot;human_approval&quot;, 0)])
+</code></pre></div>
+
+
+<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
+<div class="card">
+<div class="progress-head" data-progress="w3"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist" data-checklist="w3"><li><label><input type="checkbox"><span class="ck-t"><span>trace, span, attribute, 부모-자식 관계를 그림으로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>gen_ai.operation.name 값 네 가지 이상(chat, invoke_agent, execute_tool, retrieval …)을 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>프롬프트·답 내용이 기본으로 기록되지 않는 이유와 켜는 방법이 라이브러리마다 다르다는 걸 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>규약이 Development 단계라 속성 이름이 바뀔 수 있음을 알고, 버전을 고정하는 이유를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>규약에 없는 내 단계는 내 접두어 속성으로 남기는 법을 안다</span><small>예: myagent.step.kind</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>시작 코드를 내 기록 형식으로 바꿔 돌려 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w3">이 주 체크 지우기</button></p>
+</div>
+
+<h2><span class="h-num">4</span>확인 문제</h2>
+<p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
+<div class="quiz" data-quiz="w3"><details><summary><span class="qn">Q1</span><span class="q">span 이름 'chat gpt-4o'는 어떤 규칙으로 만들어졌나?</span><span class="chev">›</span></summary><div class="ans"><p>GenAI 추론 span은 <b>{operation} {model}</b> 형식입니다. operation은 gen_ai.operation.name 값(chat), 뒤는 요청한 모델 이름입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">agent 한 번 실행, 그 안의 LLM 호출 2번, 도구 호출 1번. span 트리를 그려 보자.</span><span class="chev">›</span></summary><div class="ans"><p><code>invoke_agent</code>가 뿌리(부모)이고, 그 아래 자식으로 <code>chat</code> 두 개와 <code>execute_tool</code> 하나가 실행 순서대로 달립니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">회사 데이터로 tracing할 때 프롬프트·답 내용을 기록할지 정하는 기준은?</span><span class="chev">›</span></summary><div class="ans"><p>내용에는 개인정보·사내 정보가 들어가기 쉬워서 규약은 기본으로 끕니다. 개발·검증 환경에서는 켜서 원인을 찾고, 운영에서는 끄거나 가린 상태로 두며, 켜더라도 기록은 사내 서버에만 둡니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">GenAI 규약이 아직 Development 단계라는 건 실무에서 무엇을 뜻하나?</span><span class="chev">›</span></summary><div class="ans"><p>속성 이름이나 구조가 바뀔 수 있다는 뜻입니다. 쓰는 계측 라이브러리 버전을 고정하고, 내 코드에서 규약 이름을 한곳(표나 상수)에 모아 두면 바뀔 때 고치기 쉽습니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">콘솔에 span이 찍혔는데 시간이 모두 0에 가깝다. 왜 그럴까?</span><span class="chev">›</span></summary><div class="ans"><p>이미 끝난 기록을 나중에 span으로 옮기면 span이 열리고 닫히는 순간이 실제 실행 시간과 다릅니다. 실제로는 각 단계를 <b>실행할 때</b> span을 열고 닫아야 시간이 제대로 남습니다. 시작 코드는 연습용이라 걸린 시간을 속성으로 따로 붙였습니다.</p></div></details></div>
+
+<h2><span class="h-num">5</span>내 메모</h2>
+<textarea class="note" data-note="w3" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<div class="saved" data-saved="w3"></div>
+<div class="pager"><a href="w2.html"><small>← 이전</small>2주 강좌로 전체 흐름 보기</a><a class="next" href="w4.html"><small>다음 →</small>4주 Tracing 도구 쓰기</a></div>
+
+</main>
+<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

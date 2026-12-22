@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6주차 · 회귀 평가와 정리 | Agent 평가·tracing 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6" class="on">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">6주차 · 1/26(월) ~ 2/1(일)</div>
+<h1>회귀 평가와 정리</h1>
+<p class="lead">명령 하나로 다시 돌리고, 전후 숫자를 한 장으로</p>
+<div class="meta"><span class="pill">⏱ <b>약 5시간</b></span><span class="pill">📚 자료 <b>4</b>개</span><span class="pill">🛠 실습 <b>2~3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>4</b>개</span></div>
+</section>
+
+<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · 프롬프트·모델을 바꿀 때마다 평가셋을 명령 하나로 다시 돌려 이전 버전과 비교하고, 그 숫자로 이력서 문장을 만들 수 있다.</p></div>
+
+<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
+<div class="card"><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">Evaluating AI Agents 14~15강</a></div><div class="why">Monitoring agents: 배포 뒤 실사용 기록을 계속 보는 법.</div></div></div><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/evaluation/experiments/datasets" target="_blank" rel="noopener">Langfuse: Datasets와 실험</a><span class="tag">공식 문서</span></div><div class="why">평가셋을 데이터셋으로 올리고, 버전별 실험 결과를 나란히 비교. 운영 trace에서 데이터셋으로 옮기는 흐름.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals 다시 읽기: 0에서 1로 가는 길</a></div><div class="why">능력 평가에서 안정된 문제를 회귀 평가로 옮기는 부분, 처음엔 20~50건으로 시작하라는 부분.</div></div></div><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://inspect.aisi.org.uk" target="_blank" rel="noopener">Inspect</a> 또는 <a href="https://openai.com/index/openai-to-acquire-promptfoo/" target="_blank" rel="noopener">promptfoo 소식</a><span class="tag">둘러보기</span></div><div class="why">평가 틀(dataset, solver, scorer)이 어떻게 생겼는지 구경만. 지금 코드를 바꿀 필요는 없음.</div></div></div></div>
+
+<h2><span class="h-num">2</span>실습: 회귀 평가 한 줄 실행 + 이력서 숫자</h2>
+<div class="card">
+<ol class="steps"><li>평가셋 전체를 돌려 결과를 JSONL(한 줄에 한 건)로 저장하는 명령을 하나로 묶습니다. 결과 파일 이름에 버전을 넣습니다.</li><li>프롬프트나 모델을 하나 바꾸고 같은 명령을 다시 돌립니다.</li><li>아래 비교 코드로 두 버전을 표로 비교합니다. 나빠진 건이 있으면 실패 코드로 끝나게 되어 있습니다.</li><li>6주 동안 나온 숫자를 한 장에 모읍니다: 평가셋 건수, 통과율, pass^3, 근거 일치율, 현업 수정률 전후.</li><li>아래 이력서 문장 틀에 숫자를 넣어 봅니다.</li></ol>
+<p class="result">🎯 <b>결과물</b> · 버전별 점수표 한 장 + 이력서 문장 1~2개</p>
+</div>
+<h3>시작 코드: 두 버전 결과 비교 (표준 라이브러리만, 가짜 데이터로 실행 확인)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 6주차 시작 코드: 두 버전의 평가 결과를 비교하는 표
+# 결과 파일은 한 줄에 한 건인 JSONL: {&quot;case&quot;: &quot;case_001&quot;, &quot;score&quot;: 0.8, &quot;passed&quot;: true}
+import json, sys
+
+def load(path):
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    return {r[&quot;case&quot;]: r for r in rows}
+
+def compare(old_path, new_path):
+    old, new = load(old_path), load(new_path)
+    cases = sorted(set(old) | set(new))
+    print(f&quot;{&#x27;case&#x27;:&lt;10} {&#x27;old&#x27;:&gt;6} {&#x27;new&#x27;:&gt;6}  변화&quot;)
+    worse = 0
+    for c in cases:
+        o, n = old.get(c, {}).get(&quot;score&quot;), new.get(c, {}).get(&quot;score&quot;)
+        mark = &quot;&quot;
+        if o is not None and n is not None:
+            if n &lt; o: mark, worse = &quot;▼ 나빠짐&quot;, worse + 1
+            elif n &gt; o: mark = &quot;▲&quot;
+        print(f&quot;{c:&lt;10} {o if o is not None else &#x27;-&#x27;:&gt;6} {n if n is not None else &#x27;-&#x27;:&gt;6}  {mark}&quot;)
+    def rate(d): return sum(r[&quot;passed&quot;] for r in d.values()) / len(d) if d else 0
+    print(f&quot;\n통과율 {rate(old):.0%} → {rate(new):.0%}, 나빠진 건 {worse}건&quot;)
+    return worse
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(1 if compare(sys.argv[1], sys.argv[2]) else 0)   # 나빠진 건이 있으면 실패 코드
+</code></pre></div>
+
+<h3>이력서 문장 틀</h3>
+<div class="card">
+<p style="margin:0">"사내 자료 생성 agent에 평가셋 <b>N</b>건과 OpenTelemetry 기반 tracing을 붙여, 근거 일치율을 <b>a%</b>에서 <b>b%</b>로, 현업 수정률을 <b>c%</b>에서 <b>d%</b>로 개선. 같은 요청 3회 연속 성공률(pass^3) <b>e%</b> → <b>f%</b>."</p>
+<p class="muted small" style="margin:8px 0 0">숫자는 회사 안에서 잰 값으로 채우고, 공개할 때는 회사가 허락한 범위만 씁니다.</p>
+</div>
+
+
+<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
+<div class="card">
+<div class="progress-head" data-progress="w6"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist" data-checklist="w6"><li><label><input type="checkbox"><span class="ck-t"><span>회귀 평가를 돌릴 때 함께 기록해야 할 버전 네 가지(프롬프트, 모델, 채점 프롬프트, 평가셋)를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>능력 평가 문제를 언제 회귀 평가로 옮기는지 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>오프라인 평가와 온라인 평가가 서로 어떻게 이어지는지(실사용 실패 → 평가셋) 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>현업 수정률 같은 사람 신호를 온라인 평가에 쓰는 법을 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>명령 하나로 평가셋을 다시 돌리고 이전 버전과 비교해 봤다</span><small>이 주의 실습 결과</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>전후 숫자로 이력서 문장을 하나 썼다</span></span></label></li></ul>
+<p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w6">이 주 체크 지우기</button></p>
+</div>
+
+<h2><span class="h-num">4</span>확인 문제</h2>
+<p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
+<div class="quiz" data-quiz="w6"><details><summary><span class="qn">Q1</span><span class="q">모델만 바꿨는데 점수가 3%p 떨어졌다. 진짜 나빠진 건지 확인하려면?</span><span class="chev">›</span></summary><div class="ans"><p>① 같은 평가셋·같은 채점 프롬프트인지 버전부터 확인 ② 여러 번 돌려 흔들림(pass^k, 점수 분산)이 3%p보다 큰지 보기 ③ 나빠진 건만 골라 trace를 열어 실제로 틀렸는지 읽기. 평가셋이 작으면 몇 건 차이로도 몇 %p가 움직입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">채점 LLM의 프롬프트를 바꿨다. 지난달 점수와 이번 달 점수를 그대로 비교해도 되나?</span><span class="chev">›</span></summary><div class="ans"><p>안 됩니다. 자(채점기)가 바뀌었으니 같은 출력에도 점수가 달라질 수 있습니다. 이전 버전 결과를 새 채점기로 다시 채점하거나, 바꾸기 전후 채점기를 같은 샘플에 돌려 차이를 먼저 잽니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">온라인 평가에서 찾은 새 실패는 어디로 가야 하나?</span><span class="chev">›</span></summary><div class="ans"><p>오프라인 평가셋으로 들어갑니다. 고친 뒤에는 그 건이 회귀 평가에 남아 다시 나빠지지 않는지 계속 지켜봅니다. 이 고리가 도는 것이 평가 체계의 핵심입니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">회귀 평가를 CI(코드 올릴 때 자동 검사)에 넣을 때 기준을 '평균 점수'로만 두면 생기는 문제는?</span><span class="chev">›</span></summary><div class="ans"><p>평균은 그대로인데 일부 중요한 건이 나빠지는 것을 놓칩니다. 그래서 '나빠진 건 수'나 '반드시 통과해야 하는 건 목록'을 같이 기준으로 둡니다. 시작 코드도 나빠진 건이 하나라도 있으면 실패로 끝납니다.</p></div></details></div>
+
+<h2><span class="h-num">5</span>내 메모</h2>
+<textarea class="note" data-note="w6" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<div class="saved" data-saved="w6"></div>
+<div class="pager"><a href="w5.html"><small>← 이전</small>5주 Agent다운 평가 만들기</a><a class="next" href="index.html"><small>끝 →</small>전체 계획으로</a></div>
+
+</main>
+<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

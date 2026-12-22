@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 평가와 tracing 6주 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html" class="on">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">6주 공부 계획 · 주 5~6시간</div>
+<h1>Agent 평가와 tracing</h1>
+<p class="lead"><b>Tracing</b>은 agent가 어떻게 일했는지 남기는 기록이고, <b>평가</b>는 그 결과가 좋은지 숫자로 재는 일입니다. 둘을 묶어야 "왜 틀렸나"를 찾고, 고친 뒤 좋아졌는지 증명할 수 있습니다.</p>
+<div class="meta"><span class="pill">📅 <b>2026-12-22 ~ 2027-02-01</b></span><span class="pill">🧩 매주 읽기 절반, 내 코드에 붙이기 절반</span></div>
+</section>
+
+<div class="card" style="margin-top:16px" data-overall>
+<div class="progress-head" style="margin:0"><b>전체 진행</b><div class="bar"><i></i></div><span class="num" data-num>0 / 0</span></div>
+</div>
+
+<h2>주차별 계획</h2>
+<div class="grid three">
+<a class="card weekcard" href="w1.html" data-weekcard="w1" data-total="6">
+<span class="wk">1주차 · 약 5시간</span>
+<span class="ttl">생각의 틀 잡기</span>
+<span class="sub">평가의 단어와 '실패 읽기' 습관</span>
+<span class="dates">12/22(월) ~ 12/28(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a>
+<a class="card weekcard" href="w2.html" data-weekcard="w2" data-total="6">
+<span class="wk">2주차 · 약 5시간</span>
+<span class="ttl">강좌로 전체 흐름 보기</span>
+<span class="sub">DeepLearning.AI 강좌 앞부분 + 내 agent 쪼개기</span>
+<span class="dates">12/29(월) ~ 1/4(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a>
+<a class="card weekcard" href="w3.html" data-weekcard="w3" data-total="6">
+<span class="wk">3주차 · 약 6시간</span>
+<span class="ttl">Tracing 표준 익히기</span>
+<span class="sub">OpenTelemetry와 GenAI 규약</span>
+<span class="dates">1/5(월) ~ 1/11(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a>
+<a class="card weekcard" href="w4.html" data-weekcard="w4" data-total="6">
+<span class="wk">4주차 · 약 6시간</span>
+<span class="ttl">Tracing 도구 쓰기</span>
+<span class="sub">Langfuse를 내 PC에 띄우고 점수 붙이기</span>
+<span class="dates">1/12(월) ~ 1/18(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a>
+<a class="card weekcard" href="w5.html" data-weekcard="w5" data-total="6">
+<span class="wk">5주차 · 약 6시간</span>
+<span class="ttl">Agent다운 평가 만들기</span>
+<span class="sub">도구 호출 정확도, trajectory, pass^3</span>
+<span class="dates">1/19(월) ~ 1/25(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a>
+<a class="card weekcard" href="w6.html" data-weekcard="w6" data-total="6">
+<span class="wk">6주차 · 약 5시간</span>
+<span class="ttl">회귀 평가와 정리</span>
+<span class="sub">명령 하나로 다시 돌리고, 전후 숫자를 한 장으로</span>
+<span class="dates">1/26(월) ~ 2/1(일)</span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>알아야 할 것</span><span data-num>0 / 6</span></span>
+</a></div>
+<div class="callout warn" style="margin-top:14px"><p><b>바쁜 주에는</b> 1주차의 "실패 30건 읽고 적기"만 해도 됩니다. 평가 실력은 도구보다 이 습관에서 가장 크게 늘어납니다.</p></div>
+
+<h2>한눈에 보는 고리</h2>
+<div class="card loop"><svg viewBox="0 0 720 300" role="img" aria-label="평가와 tracing이 도는 고리 6단계">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g class="node"><rect x="20" y="20" width="200" height="74" rx="14"/><text class="n" x="38" y="46">1</text><text x="58" y="47">기록 남기기</text><text class="s" x="38" y="72">모든 실행을 trace로</text></g>
+<g class="node hl"><rect x="260" y="20" width="200" height="74" rx="14"/><text class="n" x="278" y="46">2</text><text x="298" y="47">실패 읽기</text><text class="s" x="278" y="72">첫 실패 적고 묶고 세기</text></g>
+<g class="node"><rect x="500" y="20" width="200" height="74" rx="14"/><text class="n" x="518" y="46">3</text><text x="538" y="47">평가셋 만들기</text><text class="s" x="518" y="72">실제 실패 20~50건</text></g>
+<g class="node"><rect x="500" y="200" width="200" height="74" rx="14"/><text class="n" x="518" y="226">4</text><text x="538" y="227">채점기 붙이기</text><text class="s" x="518" y="252">코드 → LLM → 사람 보정</text></g>
+<g class="node"><rect x="260" y="200" width="200" height="74" rx="14"/><text class="n" x="278" y="226">5</text><text x="298" y="227">고치고 다시 재기</text><text class="s" x="278" y="252">같은 셋으로 회귀 평가</text></g>
+<g class="node"><rect x="20" y="200" width="200" height="74" rx="14"/><text class="n" x="38" y="226">6</text><text x="58" y="227">실사용 지켜보기</text><text class="s" x="38" y="252">온라인 평가, 수정률</text></g>
+<path class="arr" d="M222,57 L256,57" marker-end="url(#ah)"/>
+<path class="arr" d="M462,57 L496,57" marker-end="url(#ah)"/>
+<path class="arr" d="M600,96 L600,196" marker-end="url(#ah)"/>
+<path class="arr" d="M498,237 L464,237" marker-end="url(#ah)"/>
+<path class="arr" d="M258,237 L224,237" marker-end="url(#ah)"/>
+<path class="arr" d="M120,198 L120,98" marker-end="url(#ah)"/>
+</svg>
+<p class="muted small" style="text-align:center;margin:8px 0 0">기록을 읽어 실패를 찾고 → 그 실패로 평가셋을 만들고 → 고친 뒤 같은 셋으로 확인합니다. 가장 중요한 건 2번입니다.</p></div>
+
+<h2>대표 방법론</h2>
+<div class="grid two">
+<div class="card"><b>Error analysis</b> <span class="tag">Hamel Husain, Shreya Shankar</span><p class="muted" style="margin:6px 0 0">기록을 직접 읽고 건마다 첫 실패를 적은 뒤, 비슷한 것끼리 묶어 종류별 건수를 셉니다. 새 실패가 안 나올 때까지 반복. → 1주</p></div>
+<div class="card"><b>Task · trial · grader</b> <span class="tag">Anthropic</span><p class="muted" style="margin:6px 0 0">시험 문제를 여러 번 풀게 하고, 채점기를 여러 개 붙입니다. 처음엔 실제 실패에서 뽑은 20~50건이면 충분. → 1주, 6주</p></div>
+<div class="card"><b>능력 평가 vs 회귀 평가</b><p class="muted" style="margin:6px 0 0">능력 평가는 처음엔 통과율이 낮고, 회귀 평가는 100% 근처를 지켜야 합니다. 안정된 문제는 회귀로 옮깁니다. → 6주</p></div>
+<div class="card"><b>pass@k와 pass^k</b><p class="muted" style="margin:6px 0 0">한 번 성공률 75%면 3번 연속 성공은 약 42%. 현업이 매번 믿고 쓰는 agent는 pass^k로 봅니다. → 5주</p></div>
+<div class="card"><b>LLM-as-judge 보정</b><p class="muted" style="margin:6px 0 0">기준 하나씩 따로 묻고, 근거를 먼저 쓰게 하고, 사람 점수와 얼마나 맞는지 확인합니다. → 2주, 5주</p></div>
+<div class="card"><b>결과 먼저, 경로는 원인 찾기용</b><p class="muted" style="margin:6px 0 0">합격은 최종 결과로 정하고 trajectory는 틀린 이유를 찾을 때 씁니다. 경로를 너무 엄격히 채점하면 다른 좋은 방법을 오답 처리합니다. → 5주</p></div>
+</div>
+
+<h2>핵심 개념 13개</h2>
+<p class="muted" style="margin-top:-4px">위에서부터 아래로 이어서 익히면 됩니다. 예시는 가짜 사례입니다.</p>
+<div class="tablewrap"><table><thead><tr><th>개념</th><th>한 줄 뜻</th><th>agent 예시</th></tr></thead><tbody><tr><td class="nowrap"><b>Trace</b></td><td>요청 하나가 끝날 때까지의 전체 기록</td><td>“FX-900 사양서 만들어 줘” 요청 1건</td></tr><tr><td class="nowrap"><b>Span</b></td><td>trace 안의 한 단계. 부모-자식 트리를 이룸</td><td>LLM 호출, 도구 호출, 검색, 승인 대기 각각</td></tr><tr><td class="nowrap"><b>속성 (attributes)</b></td><td>span에 붙이는 이름표</td><td>모델명, 입력·출력 토큰, 도구 이름, 오류, 걸린 시간</td></tr><tr><td class="nowrap"><b>Session / thread</b></td><td>여러 trace를 묶는 대화 단위</td><td>같은 자료를 세 번 고쳐 달라고 한 흐름</td></tr><tr><td class="nowrap"><b>오프라인 평가</b></td><td>정해 둔 평가셋으로 배포 전에 돌려 보는 시험</td><td>정답 자료 20쌍으로 미리 채점</td></tr><tr><td class="nowrap"><b>온라인 평가</b></td><td>실제 사용 trace를 뒤에서 채점·관찰</td><td>매일 실사용 결과에 근거 일치율 자동 계산</td></tr><tr><td class="nowrap"><b>코드 채점</b></td><td>규칙·정규식·정확 일치로 판정. 싸고 재현됨</td><td>모델명·부품번호·수치가 입력 데이터에 있나</td></tr><tr><td class="nowrap"><b>LLM-as-judge</b></td><td>다른 LLM이 기준표(rubric)로 채점</td><td>정확성·완전성·읽기 쉬움 1~5점</td></tr><tr><td class="nowrap"><b>사람 평가</b></td><td>현업이 직접 판정. 채점 LLM 보정의 기준</td><td>현업 수정률, 검수자 점수</td></tr><tr><td class="nowrap"><b>최종 결과 평가</b></td><td>마지막 답(끝난 뒤 상태)만 봄</td><td>만든 자료가 맞나</td></tr><tr><td class="nowrap"><b>Trajectory 평가</b></td><td>거쳐 간 단계와 순서를 봄</td><td>사양 DB를 먼저 조회했나, 불필요한 반복은 없나</td></tr><tr><td class="nowrap"><b>도구 호출 정확도</b></td><td>맞는 도구를 맞는 인자로 불렀나</td><td>search_spec(model=&quot;FX-900&quot;)를 불러야 할 때 그렇게 불렀나</td></tr><tr><td class="nowrap"><b>회귀 평가</b></td><td>프롬프트·모델을 바꿀 때마다 같은 평가셋 재실행</td><td>v1 대비 v2 점수 비교</td></tr></tbody></table></div>
+
+<h2>대표 오픈소스</h2>
+<div class="callout good"><p><b>추천 조합</b> · 기록 형식은 OpenTelemetry GenAI 규약, 보는 곳은 사내에 설치한 Langfuse(사내에 MLflow가 있으면 MLflow), 평가는 직접 만든 채점 코드를 키우기. Azure AI Foundry를 쓰면 내장 평가기를 비교 기준으로 같이 돌려 봅니다.</p></div>
+<h3>Tracing (기록하고 보기)</h3>
+<div class="tablewrap"><table><thead><tr><th>도구</th><th>하는 일</th><th>라이선스 · 버전</th><th>사내 적합</th><th>메모</th></tr></thead><tbody><tr><td class="nowrap"><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">OpenTelemetry GenAI 규약</a></td><td>span 이름과 속성의 표준 (chat, invoke_agent, execute_tool)</td><td>공개 표준, 아직 Development 단계</td><td><span class="fit good">잘 맞음</span></td><td>도구를 바꿔도 기록 형식은 그대로. 내용 기록은 기본 꺼짐</td></tr><tr><td class="nowrap"><a href="https://langfuse.com/handbook/chapters/open-source" target="_blank" rel="noopener">Langfuse</a></td><td>trace 보기, 점수, 사람 라벨, 데이터셋, 실험</td><td>MIT (/ee 폴더 제외) · Python SDK 5.3.0</td><td><span class="fit good">잘 맞음</span></td><td>Docker로 사내 설치. OTLP를 /api/public/otel 로 받음</td></tr><tr><td class="nowrap"><a href="https://arize.com/docs/phoenix/self-hosting/license" target="_blank" rel="noopener">Arize Phoenix</a></td><td>trace 보기와 평가 실험</td><td>Elastic License 2.0 · 23.2.0</td><td><span class="fit cond">조건부</span></td><td>사내 self-host 무료, 남에게 서비스로 제공은 제한. 2주 강좌 제작사 도구</td></tr><tr><td class="nowrap"><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a></td><td>trace, GenAI 평가, 실험 관리</td><td>Apache-2.0 · 3.19.0</td><td><span class="fit good">잘 맞음</span></td><td>OTel 호환, @mlflow.trace. 사내에 MLflow 있으면 1순위</td></tr><tr><td class="nowrap"><a href="https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators" target="_blank" rel="noopener">Azure AI Foundry 추적·평가</a></td><td>Application Insights로 trace, 내장 agent 평가기</td><td>azure-ai-evaluation 1.18.12 (MIT)</td><td><span class="fit cond">조건부</span></td><td>Foundry 프로젝트와 App Insights 필요. agent 평가 일부 preview</td></tr><tr><td class="nowrap"><a href="https://raw.githubusercontent.com/traceloop/openllmetry/main/README.md" target="_blank" rel="noopener">OpenLLMetry</a></td><td>OpenAI·Azure OpenAI 호출을 자동으로 span으로</td><td>Apache-2.0 · traceloop-sdk 0.64.1</td><td><span class="fit good">잘 맞음</span></td><td>코드 몇 줄로 LLM span이 생김</td></tr></tbody></table></div>
+<h3>평가 (채점하기)</h3>
+<div class="tablewrap"><table><thead><tr><th>도구</th><th>하는 일</th><th>라이선스 · 버전</th><th>사내 적합</th><th>메모</th></tr></thead><tbody><tr><td class="nowrap"><a href="https://raw.githubusercontent.com/confident-ai/deepeval/696248fd7f8b4db1aa0d4f05cee22c3d2cc5857b/README.md" target="_blank" rel="noopener">DeepEval</a></td><td>pytest처럼 쓰는 평가, agent 지표 (Task Completion, Tool Correctness, Argument Correctness 등)</td><td>Apache-2.0 · 4.3.7</td><td><span class="fit cond">조건부</span></td><td>채점 모델을 직접 연결해야 함</td></tr><tr><td class="nowrap"><a href="https://docs.ragas.io/en/v0.3.5/concepts/metrics/available_metrics/agents/" target="_blank" rel="noopener">Ragas</a></td><td>RAG 지표 + agent 지표 3개 (Tool Call Accuracy, Agent Goal Accuracy, Topic Adherence)</td><td>Apache-2.0 · 0.4.4</td><td><span class="fit cond">조건부</span></td><td>아직 0.x라 사용법이 바뀌기 쉬움</td></tr><tr><td class="nowrap"><a href="https://openai.com/index/openai-to-acquire-promptfoo/" target="_blank" rel="noopener">promptfoo</a></td><td>YAML로 프롬프트·agent 회귀 테스트, red teaming</td><td>MIT · 0.128.0 (Node.js)</td><td><span class="fit cond">조건부</span></td><td>2026-03-09 OpenAI 인수 발표, 오픈소스는 계속한다고 밝힘</td></tr><tr><td class="nowrap"><a href="https://inspect.aisi.org.uk" target="_blank" rel="noopener">Inspect</a></td><td>연구용 평가 틀 (dataset, solver, scorer), 샌드박스, 로그 뷰어</td><td>MIT · 0.3.298</td><td><span class="fit study">공부용</span></td><td>UK AI Security Institute 제작. 개념 공부에 좋음</td></tr></tbody></table></div>
+<p class="muted small">버전은 2026-12-22 PyPI·npm 기준. 회사 데이터는 사내에 설치한 서버에만 보내고, 외부 클라우드 판(Langfuse Cloud 등)에는 보내지 않습니다.</p>
+
+<h2>참고 자료 모음</h2>
+<div class="card"><ul class="plain">
+<li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents</a> (2026-01-09)</li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a> (agent 설계 패턴 복습용)</li>
+<li><a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener">Hamel Husain: Why is error analysis so important</a></li>
+<li><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">DeepLearning.AI: Evaluating AI Agents</a> (2시간 41분, 베타 기간 무료, 수료증은 PRO)</li>
+<li><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">Dash0: OpenTelemetry GenAI semantic conventions explained</a></li>
+<li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">OpenTelemetry semantic-conventions-genai 저장소</a> (예전 <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/" target="_blank" rel="noopener">opentelemetry.io 페이지</a>는 이전 안내만 있음)</li>
+<li><a href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">OpenTelemetry Python Getting Started</a></li>
+<li><a href="https://langfuse.com/self-hosting/deployment/docker-compose" target="_blank" rel="noopener">Langfuse Docker Compose</a> · <a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse OpenTelemetry</a> · <a href="https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk" target="_blank" rel="noopener">Scores via SDK</a> · <a href="https://langfuse.com/docs/evaluation/experiments/datasets" target="_blank" rel="noopener">Datasets</a></li>
+<li><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a> · <a href="https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators" target="_blank" rel="noopener">Foundry agent evaluators</a> · <a href="https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-framework" target="_blank" rel="noopener">Foundry 추적 설정</a></li>
+<li><a href="https://deepeval.com/docs/metrics-tool-correctness" target="_blank" rel="noopener">DeepEval Tool Correctness</a> · <a href="https://docs.ragas.io/en/v0.3.5/concepts/metrics/available_metrics/agents/" target="_blank" rel="noopener">Ragas agent metrics</a> · <a href="https://inspect.aisi.org.uk" target="_blank" rel="noopener">Inspect</a></li>
+</ul></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="all">모든 체크와 메모 지우기</button></p>
+
+</main>
+<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
