@@ -438,3 +438,5 @@ td.hl { background: var(--warn-soft); font-weight: 700; }
 }
 .vz-flow > .vz-cols { flex: 2 1 0; min-width: 0; }
 .vz-bars .tr .med { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: .55; }
+.vz thead th { white-space: normal; }
+.vz td { overflow-wrap: anywhere; }
