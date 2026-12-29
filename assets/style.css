@@ -547,3 +547,11 @@ td.hl { background: var(--warn-soft); font-weight: 700; }
 }
 .vz-nest.gap { margin-top: 6px; }
 .lesson > .tablewrap, .lesson .body > .tablewrap, .inner > .tablewrap { margin-top: 12px; }
+
+/* 휴대폰 폭에서 그림 글자 크기 지키기 (2026-12-30) */
+.loop-list { display: none; }
+.svgscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 600px) {
+  .loop .loop-svg { display: none; }
+  .loop-list { display: block; }
+}

@@ -87,5 +87,5 @@ assets/                  모양과 동작 (체크·메모는 브라우저 localS
 
 - 레슨은 Anthropic, Hamel Husain·Shreya Shankar, Arize, OpenTelemetry, Langfuse, DeepEval 등의 공개 문서를 읽고 **직접 쓴 설명**입니다. 원문을 옮기거나 번역하지 않았고, 페이지마다 출처를 달았습니다.
 - 데이터의 제품(가상 공기청정기 AP-100~AP-700), 사양, 요청은 모두 지어낸 것입니다. 회사 코드나 데이터는 이 저장소에 올리지 않습니다.
-- 링크와 라이선스·버전 확인일: 2026-12-29 (버전 표는 2026-12-22 PyPI·npm 기준). OpenTelemetry GenAI 규약은 아직 Development 단계라 이름이 바뀔 수 있습니다.
+- 링크와 라이선스·버전 확인일: 2026-12-29 (버전 표는 2026-12-30 PyPI·npm 기준). OpenTelemetry GenAI 규약은 아직 Development 단계라 이름이 바뀔 수 있습니다.
 - 4주 '선택 과제'(실제 Langfuse로 보내기)는 서버 없이 만들어 실행 확인을 하지 못했습니다.
