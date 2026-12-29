@@ -210,3 +210,108 @@ ul.plain li { margin: 3px 0; }
   .topbar, .copy, .pager, .btn { display: none !important; }
   .quiz details { break-inside: avoid; }
 }
+
+/* ---- 학습 도구 (2026-12-29 추가) ---- */
+.stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 4px; }
+.stepper a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+.stepper a:hover { text-decoration: none; border-color: var(--accent); }
+.stepper .s-n { font-size: 12px; color: var(--accent); font-weight: 700; }
+.stepper .s-t { font-weight: 700; }
+.stepper .s-c { font-size: 13px; color: var(--muted); }
+.stepper a.done { border-color: var(--good); background: var(--good-soft); }
+.stepper a.done .s-n { color: var(--good); }
+.weekbar { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.weekbar .bar { flex: 1; }
+.weekbar .num { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.lesson { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.lesson.is-done { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+.lesson-head { display: flex; gap: 10px; align-items: flex-start; }
+.lesson-head .ln { flex: none; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; margin-top: 3px; }
+.lesson.is-done .lesson-head .ln { color: var(--good); background: var(--good-soft); }
+.lesson h3 { margin: 0; font-size: 19px; line-height: 1.4; }
+.lesson .keyline { margin: 10px 0 4px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-weight: 600; }
+.lesson .body p { margin: 10px 0; }
+.lesson .body ul.plain, .lesson .body ol.plain { margin: 8px 0; }
+.box { border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+.box > .bt { font-size: 13px; font-weight: 700; margin-bottom: 4px; display: block; }
+.box p { margin: 6px 0; }
+.box.why { background: var(--violet-soft); }
+.box.why > .bt { color: var(--violet); }
+.box.ex { background: var(--code-bg); }
+.box.ex > .bt { color: var(--text); }
+.box.mis { background: var(--warn-soft); }
+.box.mis > .bt { color: var(--warn); }
+.box.mis ul { margin: 4px 0 0; padding-left: 20px; }
+.box .tablewrap { margin-top: 6px; }
+.donebox { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); cursor: pointer; font-weight: 600; }
+.donebox input { width: 20px; height: 20px; accent-color: var(--good); }
+pre.diagram { margin: 6px 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.55; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.box.ex pre.diagram { background: var(--card); }
+
+.task { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+.task h3 { margin: 0 0 6px; }
+.task .sub-h { font-size: 14px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; letter-spacing: .02em; }
+.files { list-style: none; padding: 0; margin: 0; }
+.files li { padding: 8px 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.files li:first-child { border-top: 0; }
+.files code { font-weight: 600; }
+.files .fl { font-size: 13px; }
+.steplist { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.steplist li { border-top: 1px solid var(--line); }
+.steplist li:first-child { border-top: 0; }
+.steplist label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 2px; cursor: pointer; }
+.steplist input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--good); }
+.steplist .sn { flex: none; font-size: 13px; font-weight: 700; color: var(--accent); min-width: 18px; margin-top: 2px; }
+.steplist input:checked ~ .st { color: var(--muted); }
+details.sol, details.peek { border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; background: var(--card); }
+details.sol > summary, details.peek > summary { cursor: pointer; padding: 11px 14px; font-weight: 700; list-style: none; }
+details.sol > summary::-webkit-details-marker, details.peek > summary::-webkit-details-marker { display: none; }
+details.sol > summary::before, details.peek > summary::before { content: "▸ "; color: var(--muted); }
+details.sol[open] > summary::before, details.peek[open] > summary::before { content: "▾ "; }
+details.sol > .inner, details.peek > .inner { padding: 0 14px 14px; }
+details.sol { border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+details.sol > summary { color: var(--good); }
+pre.out { margin: 6px 0 0; padding: 12px 14px; background: #0f1720; color: #d7e0ea; border-radius: 10px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; }
+.runline { margin-top: 8px; font-size: 14px; }
+.runline code { font-size: 13px; }
+.srcs { list-style: none; padding: 0; margin: 0; }
+.srcs li { padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.srcs li:first-child { border-top: 0; }
+.howto ol { margin: 6px 0 0; padding-left: 20px; }
+.howto li { margin: 4px 0; }
+.mini { display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+.mini b { color: var(--text); font-weight: 600; }
+
+/* 1주 실습실 */
+.catgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.catgrid input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 15px; }
+.tally-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; }
+.tally-name { flex: none; width: 34%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tally-bar { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.tally-bar > i { display: block; height: 100%; background: var(--accent); }
+.trace { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 10px; }
+.trace.is-done { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+.trace-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.trace-head .tid { font-weight: 700; color: var(--accent); }
+.trace-head .req { font-weight: 600; }
+.tsteps { list-style: none; padding: 0; margin: 10px 0 0; border-left: 2px solid var(--line); }
+.tsteps li { padding: 4px 0 4px 12px; font-size: 13.5px; position: relative; }
+.tsteps li::before { content: ""; position: absolute; left: -5px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.tsteps li.tool::before { background: var(--violet); }
+.tsteps li.llm::before { background: var(--accent); }
+.tsteps .k { font-weight: 700; }
+.tsteps .err { color: #d1453b; font-weight: 700; }
+.tfinal { margin-top: 8px; padding: 8px 10px; background: var(--code-bg); border-radius: 8px; font-size: 14px; }
+.trace textarea { width: 100%; min-height: 54px; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 8px 10px; font: inherit; font-size: 14px; resize: vertical; }
+.trace select { margin-top: 6px; width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+.stickybar { position: sticky; top: 52px; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+@media (max-width: 600px) {
+  .stepper { gap: 6px; }
+  .stepper a { padding: 8px 9px; }
+  .stepper .s-t { font-size: 14px; }
+  .lesson, .task { padding: 15px 13px; }
+  .lesson h3 { font-size: 17.5px; }
+  pre.diagram { font-size: 12px; }
+  .tally-name { width: 42%; }
+}

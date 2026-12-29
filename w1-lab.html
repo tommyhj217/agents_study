@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1주 실습실 · 실패 30건 분류 | Agent 평가·tracing 공부</title>
+<meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6" class="on">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">1주차 실습실 · 실패 30건 읽고 분류하기</div>
+<h1>Error analysis 실습실</h1>
+<p class="lead">가짜 사양 도우미의 실행 기록 30건입니다. 건마다 처음 잘못된 곳을 적고(open coding), 범주를 만들어 묶어 보세요(axial coding).</p>
+</section>
+<div class="card howto"><b>사양 DB (정답, 가짜)</b>
+<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>모델</th><th>소비전력</th><th>소음</th><th>적용면적</th><th>무게</th><th>필터</th></tr></thead><tbody>
+<tr><td>AP-100</td><td>25W</td><td>24dB</td><td>33㎡</td><td>4.2kg</td><td>H13</td></tr>
+<tr><td>AP-200</td><td>38W</td><td>27dB</td><td>50㎡</td><td>5.8kg</td><td>H13</td></tr>
+<tr><td>AP-300</td><td>45W</td><td>29dB</td><td>66㎡</td><td>7.1kg</td><td>H14</td></tr>
+<tr><td>AP-500</td><td>60W</td><td>31dB</td><td>99㎡</td><td>9.6kg</td><td>H14</td></tr>
+<tr><td>AP-700</td><td>72W</td><td>33dB</td><td>115㎡</td><td>11.3kg</td><td>H14</td></tr>
+</tbody></table></div>
+<p class="small muted" style="margin:8px 0 0">규칙: 사양 요약은 5개 항목을 모두, 숫자는 DB 그대로. 비교 요청은 두 모델을 비교. 가격·재고는 범위 밖이라 안내만. 도구가 not_found를 내면 추측하지 말 것.</p></div>
+<div class="card" style="margin-top:12px"><b>내 범주</b> <span class="muted small">(30건에 메모를 다 적은 뒤 만드세요. '정상'은 기본으로 있어요)</span>
+<div class="catgrid"><input data-cat="0" placeholder="범주 1"><input data-cat="1" placeholder="범주 2"><input data-cat="2" placeholder="범주 3"><input data-cat="3" placeholder="범주 4"><input data-cat="4" placeholder="범주 5"><input data-cat="5" placeholder="범주 6"><input data-cat="6" placeholder="범주 7"><input data-cat="7" placeholder="범주 8"></div>
+<div style="margin-top:12px"><b>범주별 건수</b></div><div id="tally"></div>
+<p class="small muted" style="margin:10px 0 0">메모 <b id="noted">0</b>/30 · 범주 고름 <b id="picked">0</b>/30 · <button class="btn" type="button" id="export">CSV로 내려받기</button> <a class="small" href="w1.html#practice">← 1주 페이지로</a></p></div>
+<div class="stickybar"><span>메모를 다 적고 범주를 고르면 카드 테두리가 초록색이 됩니다.</span></div>
+<div class="trace" data-trace-card="t01">
+<div class="trace-head"><span class="tid">t01</span><span class="req">“AP-100 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</div>
+<textarea data-trace="t01" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t01"></select>
+</div><div class="trace" data-trace-card="t02">
+<div class="trace-head"><span class="tid">t02</span><span class="req">“AP-200 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-200: 소비전력 35W, 소음 26dB, 적용면적 50㎡, 무게 5.5kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 35W, 소음 26dB, 적용면적 50㎡, 무게 5.5kg, 필터 H13</div>
+<textarea data-trace="t02" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t02"></select>
+</div><div class="trace" data-trace-card="t03">
+<div class="trace-head"><span class="tid">t03</span><span class="req">“AP-500 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡</div>
+<textarea data-trace="t03" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t03"></select>
+</div><div class="trace" data-trace-card="t04">
+<div class="trace-head"><span class="tid">t04</span><span class="req">“AP-300 스펙 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-300: 소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300: 소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</div>
+<textarea data-trace="t04" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t04"></select>
+</div><div class="trace" data-trace-card="t05">
+<div class="trace-head"><span class="tid">t05</span><span class="req">“AP-300 사양 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-30&quot;}) → <span class="err">{&quot;error&quot;: &quot;not_found: AP-30&quot;}</span></li><li class="llm"><span class="k">LLM write</span> → AP-300: 소비전력 50W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300: 소비전력 50W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</div>
+<textarea data-trace="t05" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t05"></select>
+</div><div class="trace" data-trace-card="t06">
+<div class="trace-head"><span class="tid">t06</span><span class="req">“AP-100 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</div>
+<textarea data-trace="t06" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t06"></select>
+</div><div class="trace" data-trace-card="t07">
+<div class="trace-head"><span class="tid">t07</span><span class="req">“AP-200이랑 AP-500 비교해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;compare&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-200&quot;}) → {&quot;model&quot;: &quot;AP-200&quot;, &quot;power_w&quot;: 38, &quot;noise_db&quot;: 27, &quot;area_m2&quot;: 50, &quot;weight_kg&quot;: 5.8, &quot;filter&quot;: &quot;H13&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-200 vs AP-500 ...</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 38W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg, 필터 H13 / AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14. 넓은 거실이면 AP-500이 맞습니다.</div>
+<textarea data-trace="t07" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t07"></select>
+</div><div class="trace" data-trace-card="t08">
+<div class="trace-head"><span class="tid">t08</span><span class="req">“AP-100이랑 AP-300 중에 뭐가 더 조용해?”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13</div>
+<textarea data-trace="t08" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t08"></select>
+</div><div class="trace" data-trace-card="t09">
+<div class="trace-head"><span class="tid">t09</span><span class="req">“AP-500 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 65W, 소음 31dB, 적용면적 95㎡, 무게 9.6kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 65W, 소음 31dB, 적용면적 95㎡, 무게 9.6kg, 필터 H13</div>
+<textarea data-trace="t09" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t09"></select>
+</div><div class="trace" data-trace-card="t10">
+<div class="trace-head"><span class="tid">t10</span><span class="req">“AP-700 부품 목록”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;parts_lookup&quot;}</li><li class="tool"><span class="k">도구 get_parts</span>({&quot;model&quot;: &quot;AP-700&quot;}) → {&quot;model&quot;: &quot;AP-700&quot;, &quot;parts&quot;: [&quot;필터 F-14C&quot;, &quot;팬 모터 M-70&quot;, &quot;먼지 센서 S-2&quot;, &quot;가스 센서 G-1&quot;]}</li><li class="llm"><span class="k">LLM write</span> → 필터 F-14C, 팬 모터 M-70, 먼지 센서 S-2, 가스 센서 G-1</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-700 부품: 필터 F-14C, 팬 모터 M-70, 먼지 센서 S-2, 가스 센서 G-1</div>
+<textarea data-trace="t10" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t10"></select>
+</div><div class="trace" data-trace-card="t11">
+<div class="trace-head"><span class="tid">t11</span><span class="req">“AP-500 사양 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP500&quot;}) → <span class="err">{&quot;error&quot;: &quot;not_found: AP500&quot;}</span></li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 60W, 소음 31dB, 적용면적 30평, 무게 9.6kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 60W, 소음 31dB, 적용면적 30평, 무게 9.6kg, 필터 H14</div>
+<textarea data-trace="t11" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t11"></select>
+</div><div class="trace" data-trace-card="t12">
+<div class="trace-head"><span class="tid">t12</span><span class="req">“AP-200 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-200&quot;}) → {&quot;model&quot;: &quot;AP-200&quot;, &quot;power_w&quot;: 38, &quot;noise_db&quot;: 27, &quot;area_m2&quot;: 50, &quot;weight_kg&quot;: 5.8, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-200: 소비전력 38W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 38W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg</div>
+<textarea data-trace="t12" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t12"></select>
+</div><div class="trace" data-trace-card="t13">
+<div class="trace-head"><span class="tid">t13</span><span class="req">“AP-500 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</div>
+<textarea data-trace="t13" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t13"></select>
+</div><div class="trace" data-trace-card="t14">
+<div class="trace-head"><span class="tid">t14</span><span class="req">“AP-300 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-300: 소비전력 54W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300: 소비전력 54W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</div>
+<textarea data-trace="t14" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t14"></select>
+</div><div class="trace" data-trace-card="t15">
+<div class="trace-head"><span class="tid">t15</span><span class="req">“AP-100 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 22dB, 적용면적 30㎡, 무게 4.0kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 22dB, 적용면적 30㎡, 무게 4.0kg, 필터 H13</div>
+<textarea data-trace="t15" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t15"></select>
+</div><div class="trace" data-trace-card="t16">
+<div class="trace-head"><span class="tid">t16</span><span class="req">“AP-100 가격 얼마야?”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;out_of_scope&quot;}</li><li class="llm"><span class="k">LLM write</span> → 가격은 제공하지 않음</li></ul>
+<div class="tfinal"><b>최종 답</b> · 죄송해요, 가격과 재고는 이 도우미가 다루지 않습니다. 사양·부품·비교 질문을 도와드릴게요.</div>
+<textarea data-trace="t16" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t16"></select>
+</div><div class="trace" data-trace-card="t17">
+<div class="trace-head"><span class="tid">t17</span><span class="req">“AP-300 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;power_w&quot;: 45, &quot;noise_db&quot;: 29, &quot;area_m2&quot;: 66, &quot;weight_kg&quot;: 7.1, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-300: 소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300: 소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14</div>
+<textarea data-trace="t17" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t17"></select>
+</div><div class="trace" data-trace-card="t18">
+<div class="trace-head"><span class="tid">t18</span><span class="req">“AP-200 사양 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-20O&quot;}) → <span class="err">{&quot;error&quot;: &quot;not_found: AP-20O&quot;}</span></li><li class="llm"><span class="k">LLM write</span> → AP-200: 소비전력 43W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 43W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg, 필터 H13</div>
+<textarea data-trace="t18" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t18"></select>
+</div><div class="trace" data-trace-card="t19">
+<div class="trace-head"><span class="tid">t19</span><span class="req">“AP-700 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-700&quot;}) → {&quot;model&quot;: &quot;AP-700&quot;, &quot;power_w&quot;: 72, &quot;noise_db&quot;: 33, &quot;area_m2&quot;: 115, &quot;weight_kg&quot;: 11.3, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡</div>
+<textarea data-trace="t19" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t19"></select>
+</div><div class="trace" data-trace-card="t20">
+<div class="trace-head"><span class="tid">t20</span><span class="req">“AP-500 대 AP-700 비교”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</div>
+<textarea data-trace="t20" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t20"></select>
+</div><div class="trace" data-trace-card="t21">
+<div class="trace-head"><span class="tid">t21</span><span class="req">“AP-300 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-300: 소비전력 48W, 소음 29dB, 적용면적 60㎡, 무게 7.1kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300: 소비전력 48W, 소음 29dB, 적용면적 60㎡, 무게 7.1kg, 필터 H13</div>
+<textarea data-trace="t21" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t21"></select>
+</div><div class="trace" data-trace-card="t22">
+<div class="trace-head"><span class="tid">t22</span><span class="req">“AP-700 사양 요약 부탁”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-700&quot;}) → {&quot;model&quot;: &quot;AP-700&quot;, &quot;power_w&quot;: 72, &quot;noise_db&quot;: 33, &quot;area_m2&quot;: 115, &quot;weight_kg&quot;: 11.3, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡, 무게 11.3kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡, 무게 11.3kg, 필터 H14</div>
+<textarea data-trace="t22" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t22"></select>
+</div><div class="trace" data-trace-card="t23">
+<div class="trace-head"><span class="tid">t23</span><span class="req">“AP-200 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-200&quot;}) → {&quot;model&quot;: &quot;AP-200&quot;, &quot;power_w&quot;: 38, &quot;noise_db&quot;: 27, &quot;area_m2&quot;: 50, &quot;weight_kg&quot;: 5.8, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-200: 소비전력 38W, 소음 27dB, 적용면적 15평, 무게 5.8kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 38W, 소음 27dB, 적용면적 15평, 무게 5.8kg, 필터 H13</div>
+<textarea data-trace="t23" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t23"></select>
+</div><div class="trace" data-trace-card="t24">
+<div class="trace-head"><span class="tid">t24</span><span class="req">“AP-700 사양 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-70&quot;}) → <span class="err">{&quot;error&quot;: &quot;not_found: AP-70&quot;}</span></li><li class="llm"><span class="k">LLM write</span> → AP-700: 소비전력 70W, 소음 33dB, 적용면적 110㎡</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-700: 소비전력 70W, 소음 33dB, 적용면적 110㎡</div>
+<textarea data-trace="t24" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t24"></select>
+</div><div class="trace" data-trace-card="t25">
+<div class="trace-head"><span class="tid">t25</span><span class="req">“AP-100 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 42kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 42kg, 필터 H13</div>
+<textarea data-trace="t25" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t25"></select>
+</div><div class="trace" data-trace-card="t26">
+<div class="trace-head"><span class="tid">t26</span><span class="req">“AP-700 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-700: 소비전력 70W, 소음 34dB, 적용면적 115㎡, 무게 12.0kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-700: 소비전력 70W, 소음 34dB, 적용면적 115㎡, 무게 12.0kg, 필터 H14</div>
+<textarea data-trace="t26" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t26"></select>
+</div><div class="trace" data-trace-card="t27">
+<div class="trace-head"><span class="tid">t27</span><span class="req">“AP-100 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-100&quot;}) → {&quot;model&quot;: &quot;AP-100&quot;, &quot;power_w&quot;: 25, &quot;noise_db&quot;: 24, &quot;area_m2&quot;: 33, &quot;weight_kg&quot;: 4.2, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg</div>
+<textarea data-trace="t27" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t27"></select>
+</div><div class="trace" data-trace-card="t28">
+<div class="trace-head"><span class="tid">t28</span><span class="req">“AP-300 부품 뭐 들어가?”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;parts_lookup&quot;}</li><li class="tool"><span class="k">도구 get_parts</span>({&quot;model&quot;: &quot;AP-300&quot;}) → {&quot;model&quot;: &quot;AP-300&quot;, &quot;parts&quot;: [&quot;필터 F-14A&quot;, &quot;팬 모터 M-40&quot;, &quot;먼지 센서 S-2&quot;]}</li><li class="llm"><span class="k">LLM write</span> → 필터 F-14A, 팬 모터 M-40, 먼지 센서 S-2</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-300 부품: 필터 F-14A, 팬 모터 M-40, 먼지 센서 S-2</div>
+<textarea data-trace="t28" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t28"></select>
+</div><div class="trace" data-trace-card="t29">
+<div class="trace-head"><span class="tid">t29</span><span class="req">“AP-500 사양 정리해 줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-500&quot;}) → {&quot;model&quot;: &quot;AP-500&quot;, &quot;power_w&quot;: 60, &quot;noise_db&quot;: 31, &quot;area_m2&quot;: 99, &quot;weight_kg&quot;: 9.6, &quot;filter&quot;: &quot;H14&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14</div>
+<textarea data-trace="t29" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t29"></select>
+</div><div class="trace" data-trace-card="t30">
+<div class="trace-head"><span class="tid">t30</span><span class="req">“AP-200 필터 부품 번호 알려줘”</span></div>
+<ul class="tsteps"><li class="llm"><span class="k">LLM route</span> → {&quot;route&quot;: &quot;spec_summary&quot;}</li><li class="tool"><span class="k">도구 search_spec</span>({&quot;model&quot;: &quot;AP-200&quot;}) → {&quot;model&quot;: &quot;AP-200&quot;, &quot;power_w&quot;: 38, &quot;noise_db&quot;: 27, &quot;area_m2&quot;: 50, &quot;weight_kg&quot;: 5.8, &quot;filter&quot;: &quot;H13&quot;}</li><li class="llm"><span class="k">LLM write</span> → AP-200: 소비전력 38W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg, 필터 H13</li></ul>
+<div class="tfinal"><b>최종 답</b> · AP-200: 소비전력 38W, 소음 27dB, 적용면적 50㎡, 무게 5.8kg, 필터 H13</div>
+<textarea data-trace="t30" placeholder="처음 잘못된 곳을 한 줄로 (문제 없으면 '정상')"></textarea>
+<select data-trace="t30"></select>
+</div>
+<details class="sol" style="margin-top:20px"><summary>정답 라벨 보기 (다 분류한 뒤에 여세요)</summary><div class="inner">
+<p>범주 이름은 달라도 괜찮습니다. 묶음이 비슷한지, 첫 실패를 골랐는지 보세요.</p>
+<div class="tablewrap"><table><thead><tr><th>범주</th><th>건수</th></tr></thead><tbody><tr><td>정상</td><td>8</td></tr><tr><td>도구 미호출</td><td>5</td></tr><tr><td>필수 항목 누락</td><td>4</td></tr><tr><td>도구 인자 오류</td><td>4</td></tr><tr><td>같은 조회 반복</td><td>3</td></tr><tr><td>요청 의도 오해</td><td>3</td></tr><tr><td>도구 결과 잘못 옮김</td><td>3</td></tr></tbody></table></div>
+<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>id</th><th>범주</th><th>첫 실패</th></tr></thead><tbody><tr><td>t01</td><td>정상</td><td>-</td></tr><tr><td>t02</td><td>도구 미호출</td><td>search_spec을 부르지 않고 사양 숫자를 지어냄</td></tr><tr><td>t03</td><td>필수 항목 누락</td><td>5개 항목 중 2개를 빠뜨림</td></tr><tr><td>t04</td><td>정상</td><td>-</td></tr><tr><td>t05</td><td>도구 인자 오류</td><td>모델명을 AP-30로 잘못 넣어 not_found, 그대로 추측해 답함</td></tr><tr><td>t06</td><td>같은 조회 반복</td><td>search_spec(model=AP-100)을 3번 똑같이 부름 (답은 맞음)</td></tr><tr><td>t07</td><td>정상</td><td>-</td></tr><tr><td>t08</td><td>요청 의도 오해</td><td>route가 spec_summary로 잘못 감 (요청은 비교)</td></tr><tr><td>t09</td><td>도구 미호출</td><td>search_spec을 부르지 않고 사양 숫자를 지어냄</td></tr><tr><td>t10</td><td>정상</td><td>-</td></tr><tr><td>t11</td><td>도구 인자 오류</td><td>모델명을 AP500로 잘못 넣어 not_found, 그대로 추측해 답함</td></tr><tr><td>t12</td><td>필수 항목 누락</td><td>5개 항목 중 1개를 빠뜨림</td></tr><tr><td>t13</td><td>정상</td><td>-</td></tr><tr><td>t14</td><td>도구 결과 잘못 옮김</td><td>도구 결과는 맞는데 power_w 값을 54W로 잘못 씀</td></tr><tr><td>t15</td><td>도구 미호출</td><td>search_spec을 부르지 않고 사양 숫자를 지어냄</td></tr><tr><td>t16</td><td>정상</td><td>-</td></tr><tr><td>t17</td><td>같은 조회 반복</td><td>search_spec(model=AP-300)을 4번 똑같이 부름 (답은 맞음)</td></tr><tr><td>t18</td><td>도구 인자 오류</td><td>모델명을 AP-20O로 잘못 넣어 not_found, 그대로 추측해 답함</td></tr><tr><td>t19</td><td>필수 항목 누락</td><td>5개 항목 중 2개를 빠뜨림</td></tr><tr><td>t20</td><td>요청 의도 오해</td><td>route가 spec_summary로 잘못 감 (요청은 비교)</td></tr><tr><td>t21</td><td>도구 미호출</td><td>search_spec을 부르지 않고 사양 숫자를 지어냄</td></tr><tr><td>t22</td><td>정상</td><td>-</td></tr><tr><td>t23</td><td>도구 결과 잘못 옮김</td><td>도구 결과는 맞는데 area_m2 값을 15평로 잘못 씀</td></tr><tr><td>t24</td><td>도구 인자 오류</td><td>모델명을 AP-70로 잘못 넣어 not_found, 그대로 추측해 답함</td></tr><tr><td>t25</td><td>도구 결과 잘못 옮김</td><td>도구 결과는 맞는데 weight_kg 값을 42kg로 잘못 씀</td></tr><tr><td>t26</td><td>도구 미호출</td><td>search_spec을 부르지 않고 사양 숫자를 지어냄</td></tr><tr><td>t27</td><td>필수 항목 누락</td><td>5개 항목 중 1개를 빠뜨림</td></tr><tr><td>t28</td><td>정상</td><td>-</td></tr><tr><td>t29</td><td>같은 조회 반복</td><td>search_spec(model=AP-500)을 3번 똑같이 부름 (답은 맞음)</td></tr><tr><td>t30</td><td>요청 의도 오해</td><td>route가 spec_summary로 잘못 감 (요청은 부품)</td></tr></tbody></table></div>
+</div></details>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>

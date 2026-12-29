@@ -1,75 +1,98 @@
 // 체크 상태와 메모는 이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않습니다.
+// 키 모양: agents_study:w1:ls1 (레슨), agents_study:w1:pr1 (실습 단계), agents_study:w1:ck1 (알아야 할 것)
 (function () {
   var PREFIX = "agents_study:";
+  var GROUPS = ["ls", "pr", "ck"];
   function get(k) { try { return localStorage.getItem(PREFIX + k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(PREFIX + k, v); } catch (e) {} }
   function del(k) { try { localStorage.removeItem(PREFIX + k); } catch (e) {} }
 
-  // 주차별 진행률: 체크 항목 수 / 전체
-  function weekStats(week, total) {
-    var done = 0;
-    for (var i = 1; i <= total; i++) {
-      if (get(week + ":ck" + i) === "1") done++;
-    }
-    return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+  function countDone(week, group, total) {
+    var d = 0;
+    for (var i = 1; i <= total; i++) if (get(week + ":" + group + i) === "1") d++;
+    return d;
   }
-
-  function paintBar(el, s) {
+  function totalsOf(el) {
+    var t = {};
+    GROUPS.forEach(function (g) { t[g] = parseInt(el.getAttribute("data-" + g), 10) || 0; });
+    return t;
+  }
+  function weekStats(week, totals) {
+    var s = { done: 0, total: 0 };
+    GROUPS.forEach(function (g) {
+      var d = countDone(week, g, totals[g] || 0);
+      s[g] = { done: d, total: totals[g] || 0 };
+      s.done += d; s.total += totals[g] || 0;
+    });
+    s.pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
+    return s;
+  }
+  function paint(el, done, total) {
     var fill = el.querySelector(".bar > i");
     var num = el.querySelector("[data-num]");
-    if (fill) fill.style.width = s.pct + "%";
-    if (num) num.textContent = s.done + " / " + s.total + " (" + s.pct + "%)";
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    if (fill) fill.style.width = pct + "%";
+    if (num) num.textContent = done + " / " + total + (el.hasAttribute("data-pct") ? " (" + pct + "%)" : "");
   }
 
-  // 체크리스트
-  var lists = document.querySelectorAll("[data-checklist]");
-  lists.forEach(function (list) {
-    var week = list.getAttribute("data-checklist");
-    var boxes = list.querySelectorAll("input[type=checkbox]");
-    var head = document.querySelector('[data-progress="' + week + '"]');
-    function refresh() {
-      var s = weekStats(week, boxes.length);
-      if (head) paintBar(head, s);
-      markNav();
-    }
-    boxes.forEach(function (box, idx) {
-      var key = week + ":ck" + (idx + 1);
-      box.checked = get(key) === "1";
-      box.addEventListener("change", function () {
-        if (box.checked) set(key, "1"); else del(key);
-        refresh();
-      });
-    });
-    refresh();
-  });
-
-  // 첫 페이지 주차 카드
-  document.querySelectorAll("[data-weekcard]").forEach(function (card) {
-    var week = card.getAttribute("data-weekcard");
-    var total = parseInt(card.getAttribute("data-total"), 10) || 0;
-    paintBar(card, weekStats(week, total));
-  });
-
-  // 전체 진행률
-  var overall = document.querySelector("[data-overall]");
-  if (overall) {
-    var d = 0, t = 0;
-    document.querySelectorAll("[data-weekcard]").forEach(function (card) {
-      var s = weekStats(card.getAttribute("data-weekcard"), parseInt(card.getAttribute("data-total"), 10) || 0);
-      d += s.done; t += s.total;
-    });
-    paintBar(overall, { done: d, total: t, pct: t ? Math.round((d / t) * 100) : 0 });
-  }
-
-  // 위 메뉴에서 다 끝낸 주 표시
+  // 위 메뉴: 다 끝낸 주 표시
   function markNav() {
     document.querySelectorAll(".weeknav a[data-week]").forEach(function (a) {
-      var s = weekStats(a.getAttribute("data-week"), parseInt(a.getAttribute("data-total"), 10) || 0);
+      var s = weekStats(a.getAttribute("data-week"), totalsOf(a));
       a.classList.toggle("done", s.total > 0 && s.done === s.total);
       a.title = s.done + " / " + s.total;
     });
   }
-  markNav();
+
+  // 이 주의 진행률 (레슨, 실습, 확인)
+  var page = document.body.getAttribute("data-week");
+  function refreshWeek() {
+    if (page) {
+      var totals = {};
+      GROUPS.forEach(function (g) {
+        totals[g] = document.querySelectorAll('input[data-key^="' + page + ":" + g + '"]').length;
+      });
+      var s = weekStats(page, totals);
+      GROUPS.forEach(function (g) {
+        document.querySelectorAll('[data-progress="' + g + '"]').forEach(function (el) { paint(el, s[g].done, s[g].total); });
+        document.querySelectorAll('[data-step="' + g + '"]').forEach(function (el) {
+          el.classList.toggle("done", s[g].total > 0 && s[g].done === s[g].total);
+          var n = el.querySelector("[data-num]");
+          if (n) n.textContent = s[g].done + "/" + s[g].total;
+        });
+      });
+      document.querySelectorAll("[data-progress=week]").forEach(function (el) { paint(el, s.done, s.total); });
+    }
+    markNav();
+  }
+
+  // 저장되는 체크박스 (data-key)
+  document.querySelectorAll("input[type=checkbox][data-key]").forEach(function (box) {
+    var key = box.getAttribute("data-key");
+    var card = box.closest("[data-done-card]");
+    box.checked = get(key) === "1";
+    if (card) card.classList.toggle("is-done", box.checked);
+    box.addEventListener("change", function () {
+      if (box.checked) set(key, "1"); else del(key);
+      if (card) card.classList.toggle("is-done", box.checked);
+      refreshWeek();
+    });
+  });
+  refreshWeek();
+
+  // 첫 페이지 주차 카드와 전체 진행률
+  var od = 0, ot = 0;
+  document.querySelectorAll("[data-weekcard]").forEach(function (card) {
+    var s = weekStats(card.getAttribute("data-weekcard"), totalsOf(card));
+    paint(card, s.done, s.total);
+    GROUPS.forEach(function (g) {
+      var el = card.querySelector('[data-mini="' + g + '"]');
+      if (el) el.textContent = s[g].done + "/" + s[g].total;
+    });
+    od += s.done; ot += s.total;
+  });
+  var overall = document.querySelector("[data-overall]");
+  if (overall) paint(overall, od, ot);
 
   // 메모
   document.querySelectorAll("textarea[data-note]").forEach(function (ta) {
@@ -86,12 +109,12 @@
     });
   });
 
-  // 확인 문제: 펼친 문제 수 기억 (스스로 답해 본 뒤 펼치기)
-  document.querySelectorAll(".quiz details").forEach(function (d, i) {
-    var wk = d.closest("[data-quiz]");
-    if (!wk) return;
-    var key = wk.getAttribute("data-quiz") + ":q" + (i + 1);
-    d.addEventListener("toggle", function () { if (d.open) set(key, "1"); });
+  // 확인 문제: 펼친 문제 기억
+  document.querySelectorAll("[data-quiz]").forEach(function (wk) {
+    wk.querySelectorAll("details").forEach(function (d, i) {
+      var key = wk.getAttribute("data-quiz") + ":q" + (i + 1);
+      d.addEventListener("toggle", function () { if (d.open) set(key, "1"); });
+    });
   });
 
   // 코드 복사
@@ -116,11 +139,13 @@
   document.querySelectorAll("[data-reset]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var scope = btn.getAttribute("data-reset");
-      if (!window.confirm(scope === "all" ? "모든 주차의 체크와 메모를 지울까요?" : "이 주의 체크를 지울까요?")) return;
+      if (!window.confirm(scope === "all" ? "모든 주차의 체크와 메모, 실습실 기록을 지울까요?" : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.")) return;
       try {
         Object.keys(localStorage).forEach(function (k) {
           if (k.indexOf(PREFIX) !== 0) return;
-          if (scope === "all" || k.indexOf(PREFIX + scope + ":ck") === 0) localStorage.removeItem(k);
+          var rest = k.slice(PREFIX.length);
+          if (scope === "all") { localStorage.removeItem(k); return; }
+          GROUPS.forEach(function (g) { if (rest.indexOf(scope + ":" + g) === 0) localStorage.removeItem(k); });
         });
       } catch (e) {}
       location.reload();

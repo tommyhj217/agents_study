@@ -1,0 +1,122 @@
+{
+ "t01": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t02": {
+  "category": "도구 미호출",
+  "first_failure": "search_spec을 부르지 않고 사양 숫자를 지어냄"
+ },
+ "t03": {
+  "category": "필수 항목 누락",
+  "first_failure": "5개 항목 중 2개를 빠뜨림"
+ },
+ "t04": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t05": {
+  "category": "도구 인자 오류",
+  "first_failure": "모델명을 AP-30로 잘못 넣어 not_found, 그대로 추측해 답함"
+ },
+ "t06": {
+  "category": "같은 조회 반복",
+  "first_failure": "search_spec(model=AP-100)을 3번 똑같이 부름 (답은 맞음)"
+ },
+ "t07": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t08": {
+  "category": "요청 의도 오해",
+  "first_failure": "route가 spec_summary로 잘못 감 (요청은 비교)"
+ },
+ "t09": {
+  "category": "도구 미호출",
+  "first_failure": "search_spec을 부르지 않고 사양 숫자를 지어냄"
+ },
+ "t10": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t11": {
+  "category": "도구 인자 오류",
+  "first_failure": "모델명을 AP500로 잘못 넣어 not_found, 그대로 추측해 답함"
+ },
+ "t12": {
+  "category": "필수 항목 누락",
+  "first_failure": "5개 항목 중 1개를 빠뜨림"
+ },
+ "t13": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t14": {
+  "category": "도구 결과 잘못 옮김",
+  "first_failure": "도구 결과는 맞는데 power_w 값을 54W로 잘못 씀"
+ },
+ "t15": {
+  "category": "도구 미호출",
+  "first_failure": "search_spec을 부르지 않고 사양 숫자를 지어냄"
+ },
+ "t16": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t17": {
+  "category": "같은 조회 반복",
+  "first_failure": "search_spec(model=AP-300)을 4번 똑같이 부름 (답은 맞음)"
+ },
+ "t18": {
+  "category": "도구 인자 오류",
+  "first_failure": "모델명을 AP-20O로 잘못 넣어 not_found, 그대로 추측해 답함"
+ },
+ "t19": {
+  "category": "필수 항목 누락",
+  "first_failure": "5개 항목 중 2개를 빠뜨림"
+ },
+ "t20": {
+  "category": "요청 의도 오해",
+  "first_failure": "route가 spec_summary로 잘못 감 (요청은 비교)"
+ },
+ "t21": {
+  "category": "도구 미호출",
+  "first_failure": "search_spec을 부르지 않고 사양 숫자를 지어냄"
+ },
+ "t22": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t23": {
+  "category": "도구 결과 잘못 옮김",
+  "first_failure": "도구 결과는 맞는데 area_m2 값을 15평로 잘못 씀"
+ },
+ "t24": {
+  "category": "도구 인자 오류",
+  "first_failure": "모델명을 AP-70로 잘못 넣어 not_found, 그대로 추측해 답함"
+ },
+ "t25": {
+  "category": "도구 결과 잘못 옮김",
+  "first_failure": "도구 결과는 맞는데 weight_kg 값을 42kg로 잘못 씀"
+ },
+ "t26": {
+  "category": "도구 미호출",
+  "first_failure": "search_spec을 부르지 않고 사양 숫자를 지어냄"
+ },
+ "t27": {
+  "category": "필수 항목 누락",
+  "first_failure": "5개 항목 중 1개를 빠뜨림"
+ },
+ "t28": {
+  "category": "정상",
+  "first_failure": ""
+ },
+ "t29": {
+  "category": "같은 조회 반복",
+  "first_failure": "search_spec(model=AP-500)을 3번 똑같이 부름 (답은 맞음)"
+ },
+ "t30": {
+  "category": "요청 의도 오해",
+  "first_failure": "route가 spec_summary로 잘못 감 (요청은 부품)"
+ }
+}

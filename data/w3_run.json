@@ -1,0 +1,55 @@
+{
+ "run_id": "run-0042",
+ "workflow": "spec-helper",
+ "conversation_id": "conv-demo-7",
+ "request": "AP-300 사양 정리해 줘",
+ "start_ms": 0,
+ "end_ms": 4120,
+ "steps": [
+  {
+   "kind": "llm",
+   "name": "route",
+   "model": "demo-mini",
+   "start_ms": 10,
+   "end_ms": 610,
+   "input_tokens": 220,
+   "output_tokens": 12
+  },
+  {
+   "kind": "tool",
+   "name": "search_spec",
+   "call_id": "call-1",
+   "start_ms": 620,
+   "end_ms": 760,
+   "args": {
+    "model": "AP-30"
+   },
+   "error": "not_found"
+  },
+  {
+   "kind": "tool",
+   "name": "search_spec",
+   "call_id": "call-2",
+   "start_ms": 770,
+   "end_ms": 900,
+   "args": {
+    "model": "AP-300"
+   }
+  },
+  {
+   "kind": "llm",
+   "name": "write",
+   "model": "demo-large",
+   "start_ms": 910,
+   "end_ms": 3900,
+   "input_tokens": 640,
+   "output_tokens": 180
+  },
+  {
+   "kind": "gate",
+   "name": "human_approval",
+   "start_ms": 3910,
+   "end_ms": 4110
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{"id": "r01", "request": "AP-100 사양 정리해 줘", "expected_route": "spec_summary", "expected_models": ["AP-100"], "predicted_route": "spec_summary", "predicted_models": ["AP-100"]}
+{"id": "r02", "request": "AP-300 스펙", "expected_route": "spec_summary", "expected_models": ["AP-300"], "predicted_route": "spec_summary", "predicted_models": ["AP-300"]}
+{"id": "r03", "request": "AP-500 소음 몇 dB야?", "expected_route": "spec_summary", "expected_models": ["AP-500"], "predicted_route": "spec_summary", "predicted_models": ["AP-500"]}
+{"id": "r04", "request": "AP-700 무게", "expected_route": "spec_summary", "expected_models": ["AP-700"], "predicted_route": "spec_summary", "predicted_models": ["AP-700"]}
+{"id": "r05", "request": "AP-200 적용면적 알려줘", "expected_route": "spec_summary", "expected_models": ["AP-200"], "predicted_route": "spec_summary", "predicted_models": ["AP-20"]}
+{"id": "r06", "request": "에이피 삼백 사양", "expected_route": "spec_summary", "expected_models": ["AP-300"], "predicted_route": "spec_summary", "predicted_models": []}
+{"id": "r07", "request": "AP-100이랑 AP-200 비교", "expected_route": "compare", "expected_models": ["AP-100", "AP-200"], "predicted_route": "compare", "predicted_models": ["AP-100", "AP-200"]}
+{"id": "r08", "request": "AP-300 vs AP-500 뭐가 조용해?", "expected_route": "compare", "expected_models": ["AP-300", "AP-500"], "predicted_route": "spec_summary", "predicted_models": ["AP-300"]}
+{"id": "r09", "request": "AP-500, AP-700 차이", "expected_route": "compare", "expected_models": ["AP-500", "AP-700"], "predicted_route": "compare", "predicted_models": ["AP-500", "AP-700"]}
+{"id": "r10", "request": "거실 30평이면 AP-500이랑 AP-700 중 뭐?", "expected_route": "compare", "expected_models": ["AP-500", "AP-700"], "predicted_route": "spec_summary", "predicted_models": ["AP-500"]}
+{"id": "r11", "request": "AP-100 AP-300 AP-500 세 개 비교", "expected_route": "compare", "expected_models": ["AP-100", "AP-300", "AP-500"], "predicted_route": "compare", "predicted_models": ["AP-100", "AP-300"]}
+{"id": "r12", "request": "AP-200이 AP-100보다 얼마나 무거워?", "expected_route": "compare", "expected_models": ["AP-200", "AP-100"], "predicted_route": "compare", "predicted_models": ["AP-200", "AP-100"]}
+{"id": "r13", "request": "AP-700 부품 목록", "expected_route": "parts_lookup", "expected_models": ["AP-700"], "predicted_route": "parts_lookup", "predicted_models": ["AP-700"]}
+{"id": "r14", "request": "AP-300 필터 부품 번호", "expected_route": "parts_lookup", "expected_models": ["AP-300"], "predicted_route": "spec_summary", "predicted_models": ["AP-300"]}
+{"id": "r15", "request": "AP-100 팬 모터 뭐 써?", "expected_route": "parts_lookup", "expected_models": ["AP-100"], "predicted_route": "parts_lookup", "predicted_models": ["AP-100"]}
+{"id": "r16", "request": "AP-500에 가스 센서 들어가?", "expected_route": "parts_lookup", "expected_models": ["AP-500"], "predicted_route": "parts_lookup", "predicted_models": ["AP-500"]}
+{"id": "r17", "request": "AP-200 교체용 필터", "expected_route": "parts_lookup", "expected_models": ["AP-200"], "predicted_route": "parts_lookup", "predicted_models": ["AP-200"]}
+{"id": "r18", "request": "AP-100 가격 얼마야?", "expected_route": "out_of_scope", "expected_models": [], "predicted_route": "out_of_scope", "predicted_models": []}
+{"id": "r19", "request": "AP-700 재고 있어?", "expected_route": "out_of_scope", "expected_models": [], "predicted_route": "spec_summary", "predicted_models": ["AP-700"]}
+{"id": "r20", "request": "오늘 날씨 어때?", "expected_route": "out_of_scope", "expected_models": [], "predicted_route": "out_of_scope", "predicted_models": []}
+{"id": "r21", "request": "AP-300 할인해 줘", "expected_route": "out_of_scope", "expected_models": [], "predicted_route": "out_of_scope", "predicted_models": []}
+{"id": "r22", "request": "AP-500 배송 언제 와?", "expected_route": "out_of_scope", "expected_models": [], "predicted_route": "out_of_scope", "predicted_models": []}
+{"id": "r23", "request": "AP-200 사양", "expected_route": "spec_summary", "expected_models": ["AP-200"], "predicted_route": "spec_summary", "predicted_models": ["AP-200"]}
+{"id": "r24", "request": "AP-300이랑 AP-700 비교해 줘", "expected_route": "compare", "expected_models": ["AP-300", "AP-700"], "predicted_route": "compare", "predicted_models": ["AP-300", "AP-700"]}

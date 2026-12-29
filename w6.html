@@ -4,86 +4,336 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6주차 · 회귀 평가와 정리 | Agent 평가·tracing 공부</title>
-<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-week="w6">
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6" class="on">6주</a></nav></div></header>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6" class="on">6주</a></nav></div></header>
 <main>
 
 <section class="hero">
 <div class="eyebrow">6주차 · 1/26(월) ~ 2/1(일)</div>
 <h1>회귀 평가와 정리</h1>
 <p class="lead">명령 하나로 다시 돌리고, 전후 숫자를 한 장으로</p>
-<div class="meta"><span class="pill">⏱ <b>약 5시간</b></span><span class="pill">📚 자료 <b>4</b>개</span><span class="pill">🛠 실습 <b>2~3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>4</b>개</span></div>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
 </section>
+<div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · 프롬프트·모델을 바꿀 때마다 평가셋을 명령 하나로 다시 돌려 이전 버전과 비교하고, 그 숫자로 이력서 문장을 만들 수 있다.</p></div>
+<nav class="stepper" aria-label="이번 주 순서">
+<a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
+<a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/4</span></span></a>
+<a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">체크 <span data-num>0/6</span></span></a>
+</nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 15</span></div>
 
-<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · 프롬프트·모델을 바꿀 때마다 평가셋을 명령 하나로 다시 돌려 이전 버전과 비교하고, 그 숫자로 이력서 문장을 만들 수 있다.</p></div>
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<p class="muted small" style="margin-top:-4px">순서대로 읽고, 다 읽은 레슨은 맨 아래 체크를 눌러 두세요. 바로가기: <a href="#l1">1. 회귀 평가셋 만들고 지키기</a> · <a href="#l2">2. 버전을 함께 기록하기</a> · <a href="#l3">3. 작은 평가셋에서 숫자 읽기</a> · <a href="#l4">4. 배포 뒤: 온라인 평가와 고리 닫기</a> · <a href="#l5">5. 결과를 증거로 남기기</a></p>
 
-<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
-<div class="card"><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">Evaluating AI Agents 14~15강</a></div><div class="why">Monitoring agents: 배포 뒤 실사용 기록을 계속 보는 법.</div></div></div><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/evaluation/experiments/datasets" target="_blank" rel="noopener">Langfuse: Datasets와 실험</a><span class="tag">공식 문서</span></div><div class="why">평가셋을 데이터셋으로 올리고, 버전별 실험 결과를 나란히 비교. 운영 trace에서 데이터셋으로 옮기는 흐름.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals 다시 읽기: 0에서 1로 가는 길</a></div><div class="why">능력 평가에서 안정된 문제를 회귀 평가로 옮기는 부분, 처음엔 20~50건으로 시작하라는 부분.</div></div></div><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://inspect.aisi.org.uk" target="_blank" rel="noopener">Inspect</a> 또는 <a href="https://openai.com/index/openai-to-acquire-promptfoo/" target="_blank" rel="noopener">promptfoo 소식</a><span class="tag">둘러보기</span></div><div class="why">평가 틀(dataset, solver, scorer)이 어떻게 생겼는지 구경만. 지금 코드를 바꿀 필요는 없음.</div></div></div></div>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>회귀 평가셋 만들고 지키기</h3></div>
+<p class="keyline">되던 것은 계속 되어야 한다. 회귀 세트는 100% 근처, 능력 세트는 올라가는 중</p>
+<div class="body">
+<ul class="plain">
+<li><b>두 세트로 나누기</b>: 회귀 세트(이미 잘 되는 것, 꼭 지켜야 하는 것)와 능력 세트(아직 못 하는 것, 목표).</li>
+<li><b>졸업 규칙</b>: 능력 세트 문제가 연속 두 버전(또는 3회 모두) 통과하면 회귀 세트로 옮깁니다.</li>
+<li><b>건별로 비교</b>: 통과율 숫자만 비교하지 말고, 어느 문제가 통과→실패로 바뀌었는지 목록을 봅니다.</li>
+<li><b>명령 하나</b>: 평가셋 실행, 채점, 이전 버전 비교까지 명령 하나로 돌게 만들어야 프롬프트를 바꿀 때마다 실제로 돌립니다.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>프롬프트를 고쳐 능력 세트가 올라가면 기분이 좋지만, 그 사이 되던 일이 망가졌을 수 있습니다. 회귀 세트가 따로 있어야 '좋아진 것'과 '망가진 것'을 동시에 봅니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>실습 데이터 v1 → v2(프롬프트만 바꿈): 능력 세트 38% → 75%로 크게 올랐지만, 회귀 세트에서 g07이 실패로 바뀌어 92%가 되었습니다. 평균만 보면 좋아진 버전인데, 게이트는 실패입니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 문제를 한 세트에 넣고 평균 하나만 보기</li><li>회귀 세트가 포화(100%)라고 손을 놓기: 새로 찾은 실패를 계속 넣어야 함</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w6:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>버전을 함께 기록하기</h3></div>
+<p class="keyline">프롬프트, 모델, 채점기, 평가셋 중 하나라도 다르면 점수를 그대로 비교할 수 없다</p>
+<div class="body">
+<p>평가 결과 옆에 반드시 남길 것:</p>
+<ul class="plain">
+<li><b>agent 프롬프트 버전</b>과 코드 커밋</li>
+<li><b>모델</b>: 배포 이름과 모델 버전(날짜). 사내 Azure 배포 이름이 같아도 뒤의 모델 버전은 바뀔 수 있습니다.</li>
+<li><b>채점기 버전</b>: 코드 채점기 커밋, LLM 채점 프롬프트 버전, 채점 모델</li>
+<li><b>평가셋 버전</b>: 문제를 넣고 빼면 버전을 올립니다.</li>
+</ul>
+<p>agent 쪽(프롬프트, 모델)이 바뀐 것은 비교하려는 대상이니 괜찮습니다. 그러나 <b>자(채점기)나 시험지(평가셋)가 바뀌면</b> 같은 출력에도 점수가 달라지므로, 예전 결과를 새 채점기로 다시 채점하거나 채점기를 되돌려야 비교할 수 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>"지난달보다 5%p 좋아졌다"는 말이 사실은 채점 프롬프트를 바꾼 효과일 수 있습니다. 버전이 남아 있어야 그 차이를 구분하고, 이력서의 전후 숫자도 떳떳해집니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">v2: prompt=spec-prompt-4  model=demo-large-2026-06  judge=judge-1  dataset=evalset-2
+v3: prompt=spec-prompt-4  model=demo-large-2026-11  judge=judge-2  dataset=evalset-2
+→ judge 가 바뀜: v2 와 v3 점수를 나란히 놓지 않는다</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모델 배포 이름만 적고 모델 버전은 안 적기</li><li>채점 프롬프트를 고친 김에 지난 결과와 바로 비교하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w6:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>작은 평가셋에서 숫자 읽기</h3></div>
+<p class="keyline">20건이면 1건이 5%p다. 몇 %p 변화는 건별로 읽고, 여러 번 돌려 흔들림과 비교한다</p>
+<div class="body">
+<ul class="plain">
+<li><b>한 건의 무게</b>: 평가셋이 20건이면 한 건 차이가 5%p, 12건짜리 회귀 세트면 8%p입니다.</li>
+<li><b>흔들림과 비교</b>: 같은 버전을 3번 돌렸을 때 점수가 몇 %p 흔들리는지 먼저 알아 두면, 버전 간 차이가 그보다 큰지 볼 수 있습니다.</li>
+<li><b>나빠진 건은 직접 읽기</b>: 숫자가 떨어졌다면 그 건들의 기록을 열어 진짜 나빠졌는지, 채점기가 엄격해서인지 확인합니다.</li>
+<li><b>게이트는 여러 조건</b>: 평균 통과율 하나 대신 '회귀 세트에서 나빠진 건 0', '회귀 세트 통과율 95% 이상', '반드시 통과 목록 전부 통과' 같은 조건을 함께 둡니다.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>작은 평가셋으로 몇 %p 차이에 따라 배포를 정하면 운에 휘둘립니다. 반대로 평균만 보면 중요한 한 건이 망가진 것을 놓칩니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>실습의 게이트 규칙: 회귀 세트에서 나빠진 건이 하나라도 있거나, 회귀 세트 통과율이 95%보다 낮으면 실패(끝 코드 1). v1 → v2는 g07 한 건 때문에 실패입니다. 이 한 건을 열어 보고 '정말 나빠졌나'를 확인하는 것이 다음 일입니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>3%p 하락을 보고 바로 롤백하거나, 바로 배포하기</li><li>평균 점수만 CI 기준으로 두기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w6:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>배포 뒤: 온라인 평가와 고리 닫기</h3></div>
+<p class="keyline">실사용에서 찾은 새 실패가 다시 평가셋으로 들어가야 고리가 돈다</p>
+<div class="body">
+<p>Anthropic은 여러 방법을 '스위스 치즈'처럼 겹쳐 쓰라고 합니다. 한 겹마다 구멍이 있지만 겹치면 대부분 막힙니다.</p>
+<ul class="plain">
+<li><b>자동 평가</b> (오프라인 평가셋, CI): 빠르고 반복 가능. 실제 사용과 다르면 거짓 안심.</li>
+<li><b>운영 모니터링</b>: 실제 행동과 변화를 보여 줌. 정답이 없고 일이 터진 뒤에 압니다.</li>
+<li><b>A/B 비교</b>: 실제 성과를 재지만 느리고 사용량이 필요합니다.</li>
+<li><b>사용자 피드백</b>: 예상 못 한 문제를 알려 주지만 드물고 심각한 쪽으로 치우칩니다.</li>
+<li><b>기록 직접 읽기</b>: 감을 키우고 미묘한 문제를 잡지만 많이는 못 합니다.</li>
+<li><b>체계적인 사람 평가</b>: 가장 정확하고 LLM 채점기 보정에 쓰지만 비쌉니다.</li>
+</ul>
+<p>사내 agent에 맞추면: 실사용 기록 중 일부를 매일 자동 채점(근거 일치 등)하고, 현업 수정률 같은 사람 신호를 함께 보며, 지연·비용·오류·단계 수를 모니터링합니다. 여기서 찾은 새 실패는 기록을 가려서 평가셋에 추가하고, 고친 뒤에는 회귀 세트에 남깁니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>오프라인 평가셋은 만드는 순간부터 실제 사용과 조금씩 멀어집니다. 실사용 실패를 계속 넣어야 평가셋이 현실을 따라갑니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">실사용 기록 ─► 매일 10% 자동 채점 ─► 점수 낮은 건 + 현업이 많이 고친 건
+     ▲                                         │
+     │                                         ▼
+ 회귀 세트에 남김 ◄── 고치고 다시 재기 ◄── 실패 읽기 (1주 방법)</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>배포 뒤에는 오프라인 평가셋만 계속 돌리기</li><li>실사용 기록을 가리지 않고 그대로 평가셋에 넣기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w6:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>결과를 증거로 남기기</h3></div>
+<p class="keyline">전후 숫자 한 장 + 무엇을 바꿨는지 + 어떻게 쟀는지</p>
+<div class="body">
+<p>6주 동안 만든 것은 그대로 '보여 줄 수 있는 증거'가 됩니다.</p>
+<ul class="plain">
+<li><b>한 장 요약</b>: 평가셋 건수와 구성, 채점기 목록(코드 몇 개, LLM 몇 개와 TPR/TNR), 버전별 점수표, pass^3, 지연·비용 변화</li>
+<li><b>무엇을 바꿔서 좋아졌나</b>: 실패 분류 → 고친 점 → 숫자 변화를 한 줄씩</li>
+<li><b>어떻게 쟀나</b>: 버전 기록과 비교 규칙. 이것이 있어야 숫자를 믿어 줍니다.</li>
+<li><b>공개할 때</b>: 회사 안 숫자는 회사가 허락한 범위만 쓰고, 공개 포트폴리오는 이 사이트처럼 가짜 데이터로 같은 방법을 보여 줍니다.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>평가와 tracing을 했다는 말보다 '실패 분류 → 채점기 → 전후 숫자'가 이어진 한 장이 훨씬 설득력이 큽니다. 면접에서 그대로 5분 설명이 됩니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<div class="card"><p style="margin:0">"사내 자료 생성 agent에 실제 실패에서 뽑은 평가셋 <b>N</b>건과 OpenTelemetry 기반 tracing을 붙이고, 코드 채점기 <b>2</b>개와 사람 라벨로 검증한 LLM 채점기 <b>1</b>개(TPR <b>x%</b>/TNR <b>y%</b>)로 회귀 게이트를 만들어, 근거 일치율을 <b>a%</b>에서 <b>b%</b>로, 3회 연속 성공률(pass^3)을 <b>e%</b>에서 <b>f%</b>로 개선."</p></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>숫자만 쓰고 어떻게 쟀는지 빼기</li><li>공개 저장소에 회사 기록·숫자를 올리기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w6:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
 
-<h2><span class="h-num">2</span>실습: 회귀 평가 한 줄 실행 + 이력서 숫자</h2>
-<div class="card">
-<ol class="steps"><li>평가셋 전체를 돌려 결과를 JSONL(한 줄에 한 건)로 저장하는 명령을 하나로 묶습니다. 결과 파일 이름에 버전을 넣습니다.</li><li>프롬프트나 모델을 하나 바꾸고 같은 명령을 다시 돌립니다.</li><li>아래 비교 코드로 두 버전을 표로 비교합니다. 나빠진 건이 있으면 실패 코드로 끝나게 되어 있습니다.</li><li>6주 동안 나온 숫자를 한 장에 모읍니다: 평가셋 건수, 통과율, pass^3, 근거 일치율, 현업 수정률 전후.</li><li>아래 이력서 문장 틀에 숫자를 넣어 봅니다.</li></ol>
-<p class="result">🎯 <b>결과물</b> · 버전별 점수표 한 장 + 이력서 문장 1~2개</p>
-</div>
-<h3>시작 코드: 두 버전 결과 비교 (표준 라이브러리만, 가짜 데이터로 실행 확인)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 6주차 시작 코드: 두 버전의 평가 결과를 비교하는 표
-# 결과 파일은 한 줄에 한 건인 JSONL: {&quot;case&quot;: &quot;case_001&quot;, &quot;score&quot;: 0.8, &quot;passed&quot;: true}
-import json, sys
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<p class="muted small" style="margin-top:-4px">데이터와 코드는 저장소에 있습니다. PC에서 저장소를 내려받아(Code → Download ZIP) 맨 위 폴더에서 실행하세요. 끝낸 할 일은 체크해 두세요.</p>
 
-def load(path):
-    with open(path, encoding=&quot;utf-8&quot;) as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    return {r[&quot;case&quot;]: r for r in rows}
+<section class="task" id="p1">
+<h3>실습 1. 회귀 게이트 만들기</h3>
+<p class="muted" style="margin:0">세 버전의 평가 결과로 '비교해도 되나 → 회귀가 있나 → 무엇이 좋아졌나 → 무엇을 회귀 세트로 옮기나'를 명령 하나로 판정한다.</p>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w6_runs.json" target="_blank" rel="noopener"><code>data/w6_runs.json</code></a><span class="muted small">v1~v3의 프롬프트·모델·채점기·평가셋 버전</span><a class="fl" href="data/w6_runs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;v1&quot;: {
+  &quot;prompt&quot;: &quot;spec-prompt-3&quot;,
+  &quot;model&quot;: &quot;demo-large-2026-06&quot;,
+  &quot;judge_prompt&quot;: &quot;judge-1&quot;,
+  &quot;dataset&quot;: &quot;evalset-2&quot;
+ },
+ &quot;v2&quot;: {
+  &quot;prompt&quot;: &quot;spec-prompt-4&quot;,
+  &quot;model&quot;: &quot;demo-large-2026-06&quot;,
+  &quot;judge_prompt&quot;: &quot;judge-1&quot;,
+  &quot;dataset&quot;: &quot;evalset-2&quot;
+ },
+ &quot;v3&quot;: {
+  &quot;prompt&quot;: &quot;spec-prompt-4&quot;,
+  &quot;model&quot;: &quot;demo-large-2026-11&quot;,
+  &quot;judge_prompt&quot;: &quot;judge-2&quot;,
+  &quot;dataset&quot;: &quot;evalset-2&quot;
+ }
+}</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w6_results_v1.jsonl" target="_blank" rel="noopener"><code>data/w6_results_v1.jsonl</code></a><span class="muted small">v1 결과 20건 (회귀 12, 능력 8)</span><a class="fl" href="data/w6_results_v1.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;case&quot;: &quot;g01&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+{
+ &quot;case&quot;: &quot;g02&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+… 모두 20줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w6_results_v2.jsonl" target="_blank" rel="noopener"><code>data/w6_results_v2.jsonl</code></a><span class="muted small">v2 결과</span><a class="fl" href="data/w6_results_v2.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;case&quot;: &quot;g01&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+{
+ &quot;case&quot;: &quot;g02&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+… 모두 20줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w6_results_v3.jsonl" target="_blank" rel="noopener"><code>data/w6_results_v3.jsonl</code></a><span class="muted small">v3 결과</span><a class="fl" href="data/w6_results_v3.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;case&quot;: &quot;g01&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+{
+ &quot;case&quot;: &quot;g02&quot;,
+ &quot;suite&quot;: &quot;regression&quot;,
+ &quot;passed&quot;: true,
+ &quot;score&quot;: 0.95
+}
+… 모두 20줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="w6:pr1"><span class="sn">1</span><span class="st"><code>practice/w6_regression.py</code>의 TODO 1(비교 가능 확인), TODO 2(나빠진 건), TODO 3(게이트)을 채웁니다.</span></label></li><li><label><input type="checkbox" data-key="w6:pr2"><span class="sn">2</span><span class="st">실행해 자체 확인 5개가 '통과'인지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="w6:pr3"><span class="sn">3</span><span class="st">풀이 코드로 <code>v1 v2</code>, <code>v2 v3</code>를 각각 돌리고 끝 코드(0/1/2)를 확인합니다.</span></label></li><li><label><input type="checkbox" data-key="w6:pr4"><span class="sn">4</span><span class="st">6주 동안의 숫자를 아래 '이력서 문장 틀'에 넣어 봅니다. 사내 숫자가 아직 없으면 이 실습의 가짜 숫자로 연습합니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/w6_regression.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/w6_regression.py" target="_blank" rel="noopener"><code>practice/w6_regression.py</code></a> · <a href="practice/w6_regression.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;6주 실습: 버전 확인 -&gt; 회귀 게이트 (시작 코드). 데이터는 가짜(FAKE)입니다.
+실행: python practice/w6_regression.py v1 v2
+끝 코드: 0 = 통과, 1 = 회귀 있음, 2 = 비교하면 안 됨
+&quot;&quot;&quot;
+import json
+import pathlib
+import sys
 
-def compare(old_path, new_path):
-    old, new = load(old_path), load(new_path)
-    cases = sorted(set(old) | set(new))
-    print(f&quot;{&#x27;case&#x27;:&lt;10} {&#x27;old&#x27;:&gt;6} {&#x27;new&#x27;:&gt;6}  변화&quot;)
-    worse = 0
-    for c in cases:
-        o, n = old.get(c, {}).get(&quot;score&quot;), new.get(c, {}).get(&quot;score&quot;)
-        mark = &quot;&quot;
-        if o is not None and n is not None:
-            if n &lt; o: mark, worse = &quot;▼ 나빠짐&quot;, worse + 1
-            elif n &gt; o: mark = &quot;▲&quot;
-        print(f&quot;{c:&lt;10} {o if o is not None else &#x27;-&#x27;:&gt;6} {n if n is not None else &#x27;-&#x27;:&gt;6}  {mark}&quot;)
-    def rate(d): return sum(r[&quot;passed&quot;] for r in d.values()) / len(d) if d else 0
-    print(f&quot;\n통과율 {rate(old):.0%} → {rate(new):.0%}, 나빠진 건 {worse}건&quot;)
-    return worse
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+MUST_MATCH = [&quot;dataset&quot;, &quot;judge_prompt&quot;]
+REG_MIN = 0.95
+
+
+def load(ver):
+    with open(DATA / f&quot;w6_results_{ver}.jsonl&quot;, encoding=&quot;utf-8&quot;) as f:
+        return {r[&quot;case&quot;]: r for r in (json.loads(l) for l in f if l.strip())}
+
+
+def comparable(runs, old, new):
+    &quot;&quot;&quot;TODO 1: MUST_MATCH 항목 중 두 버전에서 값이 다른 이름 목록을 돌려주기 (빈 목록이면 비교 가능)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def regressed(a, b):
+    &quot;&quot;&quot;TODO 2: 예전(a)에서 통과했는데 새 버전(b)에서 실패한 case 목록&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def gate(a, b):
+    &quot;&quot;&quot;TODO 3: 회귀 세트(suite == regression)에서 나빠진 건이 하나라도 있거나
+    새 버전의 회귀 세트 통과율이 REG_MIN 보다 낮으면 1, 아니면 0&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def check():
+    runs = json.loads((DATA / &quot;w6_runs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    v1, v2 = load(&quot;v1&quot;), load(&quot;v2&quot;)
+    tests = [
+        (&quot;v1 -&gt; v2 는 비교 가능&quot;, lambda: comparable(runs, &quot;v1&quot;, &quot;v2&quot;) == []),
+        (&quot;v2 -&gt; v3 는 judge_prompt 때문에 비교 금지&quot;, lambda: comparable(runs, &quot;v2&quot;, &quot;v3&quot;) == [&quot;judge_prompt&quot;]),
+        (&quot;v1 -&gt; v2 나빠진 건 g07&quot;, lambda: regressed(v1, v2) == [&quot;g07&quot;]),
+        (&quot;v1 -&gt; v2 게이트 실패&quot;, lambda: gate(v1, v2) == 1),
+        (&quot;v1 -&gt; v1 게이트 통과&quot;, lambda: gate(v1, v1) == 0),
+    ]
+    for name, fn in tests:
+        try:
+            print(f&quot;{&#x27;통과&#x27; if fn() else &#x27;다시 보기&#x27;}  {name}&quot;)
+        except NotImplementedError:
+            print(f&quot;아직      {name}&quot;)
+
 
 if __name__ == &quot;__main__&quot;:
-    sys.exit(1 if compare(sys.argv[1], sys.argv[2]) else 0)   # 나빠진 건이 있으면 실패 코드
+    check()
 </code></pre></div>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>v1 → v2: 회귀 세트 100% → 92%, 나빠진 건 g07, 게이트 실패(끝 코드 1)</li><li>v2 → v3: judge_prompt가 달라 비교 중단(끝 코드 2)</li><li>회귀 세트로 옮길 후보: k01, k03, k07</li></ul></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: v3는 능력 세트가 더 좋아 보이지만 채점 프롬프트가 judge-2로 바뀌어 v2와 나란히 놓으면 안 됩니다. v2 결과를 judge-2로 다시 채점하거나 v3를 judge-1로 채점한 뒤 비교해야 합니다. 끝 코드를 0/1/2로 나눠 두면 CI에서 '실패'와 '비교 불가'를 구분해 알릴 수 있습니다.</p>
+<div class="sub-h">실행 결과 (실제로 돌린 출력)</div><div class="runline">$ <code>python solutions/w6_regression.py v1 v2</code></div><pre class="out">v1 -&gt; v2 바뀐 것: prompt spec-prompt-3-&gt;spec-prompt-4
+회귀 세트 통과율 100% -&gt; 92% | 능력 세트 통과율 38% -&gt; 75%
+나빠진 건: g07(regression)
+좋아진 건: k02, k04, k06
+회귀 세트로 옮길 후보 (두 버전 연속 통과한 능력 문제): k01, k03, k07
+게이트: 실패 (회귀 세트에서 나빠진 건 1건, 통과율 92% / 하한 95%)
+(끝 코드 1)</pre><div class="runline">$ <code>python solutions/w6_regression.py v2 v3</code></div><pre class="out">v2 -&gt; v3 바뀐 것: model demo-large-2026-06-&gt;demo-large-2026-11, judge_prompt judge-1-&gt;judge-2
+비교 중단: judge_prompt 이(가) 달라 점수를 나란히 놓을 수 없습니다.
+  -&gt; 예전 결과를 새 채점기로 다시 채점하거나, 채점기를 되돌려 새 버전을 다시 채점하세요.
+(끝 코드 2)</pre>
+<div class="sub-h">풀이 코드</div><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/w6_regression.py" target="_blank" rel="noopener"><code>solutions/w6_regression.py</code></a> · <a href="solutions/w6_regression.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;6주 풀이: 버전 확인 -&gt; 회귀 게이트 -&gt; 능력 향상 -&gt; 회귀 세트로 옮길 후보. 데이터는 가짜(FAKE)입니다.
+실행: python solutions/w6_regression.py v1 v2      (v2 v3 도 돌려 보세요)
+끝 코드: 0 = 통과, 1 = 회귀 있음, 2 = 비교하면 안 됨
+&quot;&quot;&quot;
+import json
+import pathlib
+import sys
 
-<h3>이력서 문장 틀</h3>
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+MUST_MATCH = [&quot;dataset&quot;, &quot;judge_prompt&quot;]   # 다르면 점수 비교 자체가 의미 없음
+REG_MIN = 0.95                              # 회귀 세트 통과율 하한
+
+
+def load(ver):
+    with open(DATA / f&quot;w6_results_{ver}.jsonl&quot;, encoding=&quot;utf-8&quot;) as f:
+        return {r[&quot;case&quot;]: r for r in (json.loads(l) for l in f if l.strip())}
+
+
+def rate(rows, suite):
+    xs = [r[&quot;passed&quot;] for r in rows.values() if r[&quot;suite&quot;] == suite]
+    return sum(xs) / len(xs)
+
+
+def main(old, new):
+    runs = json.loads((DATA / &quot;w6_runs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    diff = {k: (runs[old][k], runs[new][k]) for k in runs[old] if runs[old][k] != runs[new][k]}
+    print(f&quot;{old} -&gt; {new} 바뀐 것: &quot; + (&quot;, &quot;.join(f&quot;{k} {a}-&gt;{b}&quot; for k, (a, b) in diff.items()) or &quot;없음&quot;))
+    blocked = [k for k in MUST_MATCH if k in diff]
+    if blocked:
+        print(f&quot;비교 중단: {&#x27;, &#x27;.join(blocked)} 이(가) 달라 점수를 나란히 놓을 수 없습니다.&quot;)
+        print(&quot;  -&gt; 예전 결과를 새 채점기로 다시 채점하거나, 채점기를 되돌려 새 버전을 다시 채점하세요.&quot;)
+        return 2
+
+    a, b = load(old), load(new)
+    reg_a, reg_b = rate(a, &quot;regression&quot;), rate(b, &quot;regression&quot;)
+    cap_a, cap_b = rate(a, &quot;capability&quot;), rate(b, &quot;capability&quot;)
+    print(f&quot;회귀 세트 통과율 {reg_a:.0%} -&gt; {reg_b:.0%} | 능력 세트 통과율 {cap_a:.0%} -&gt; {cap_b:.0%}&quot;)
+    regressed = [c for c in a if a[c][&quot;passed&quot;] and not b[c][&quot;passed&quot;]]
+    improved = [c for c in a if not a[c][&quot;passed&quot;] and b[c][&quot;passed&quot;]]
+    print(&quot;나빠진 건:&quot;, &quot;, &quot;.join(f&quot;{c}({a[c][&#x27;suite&#x27;]})&quot; for c in regressed) or &quot;없음&quot;)
+    print(&quot;좋아진 건:&quot;, &quot;, &quot;.join(improved) or &quot;없음&quot;)
+    grads = [c for c in b if b[c][&quot;suite&quot;] == &quot;capability&quot; and a[c][&quot;passed&quot;] and b[c][&quot;passed&quot;]]
+    print(&quot;회귀 세트로 옮길 후보 (두 버전 연속 통과한 능력 문제):&quot;, &quot;, &quot;.join(grads) or &quot;없음&quot;)
+
+    reg_broken = [c for c in regressed if a[c][&quot;suite&quot;] == &quot;regression&quot;]
+    if reg_broken or reg_b &lt; REG_MIN:
+        print(f&quot;게이트: 실패 (회귀 세트에서 나빠진 건 {len(reg_broken)}건, 통과율 {reg_b:.0%} / 하한 {REG_MIN:.0%})&quot;)
+        return 1
+    print(&quot;게이트: 통과&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    old, new = (sys.argv[1:3] if len(sys.argv) &gt;= 3 else (&quot;v1&quot;, &quot;v2&quot;))
+    sys.exit(main(old, new))
+</code></pre></div>
+</div></details>
+
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
 <div class="card">
-<p style="margin:0">"사내 자료 생성 agent에 평가셋 <b>N</b>건과 OpenTelemetry 기반 tracing을 붙여, 근거 일치율을 <b>a%</b>에서 <b>b%</b>로, 현업 수정률을 <b>c%</b>에서 <b>d%</b>로 개선. 같은 요청 3회 연속 성공률(pass^3) <b>e%</b> → <b>f%</b>."</p>
-<p class="muted small" style="margin:8px 0 0">숫자는 회사 안에서 잰 값으로 채우고, 공개할 때는 회사가 허락한 범위만 씁니다.</p>
-</div>
-
-
-<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
-<div class="card">
-<div class="progress-head" data-progress="w6"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
-<ul class="checklist" data-checklist="w6"><li><label><input type="checkbox"><span class="ck-t"><span>회귀 평가를 돌릴 때 함께 기록해야 할 버전 네 가지(프롬프트, 모델, 채점 프롬프트, 평가셋)를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>능력 평가 문제를 언제 회귀 평가로 옮기는지 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>오프라인 평가와 온라인 평가가 서로 어떻게 이어지는지(실사용 실패 → 평가셋) 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>현업 수정률 같은 사람 신호를 온라인 평가에 쓰는 법을 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>명령 하나로 평가셋을 다시 돌리고 이전 버전과 비교해 봤다</span><small>이 주의 실습 결과</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>전후 숫자로 이력서 문장을 하나 썼다</span></span></label></li></ul>
+<div class="progress-head" data-progress="ck"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="w6:ck1"><span class="ck-t"><span>회귀 평가를 돌릴 때 함께 기록해야 할 버전 네 가지(프롬프트, 모델, 채점 프롬프트, 평가셋)를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w6:ck2"><span class="ck-t"><span>능력 평가 문제를 언제 회귀 평가로 옮기는지 안다</span></span></label></li><li><label><input type="checkbox" data-key="w6:ck3"><span class="ck-t"><span>오프라인 평가와 온라인 평가가 서로 어떻게 이어지는지(실사용 실패 → 평가셋) 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w6:ck4"><span class="ck-t"><span>현업 수정률 같은 사람 신호를 온라인 평가에 쓰는 법을 안다</span></span></label></li><li><label><input type="checkbox" data-key="w6:ck5"><span class="ck-t"><span>명령 하나로 평가셋을 다시 돌리고 이전 버전과 비교해 봤다</span><small>이 주의 실습 결과</small></span></label></li><li><label><input type="checkbox" data-key="w6:ck6"><span class="ck-t"><span>전후 숫자로 이력서 문장을 하나 썼다</span></span></label></li></ul>
 <p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w6">이 주 체크 지우기</button></p>
 </div>
-
-<h2><span class="h-num">4</span>확인 문제</h2>
+<h3>확인 문제</h3>
 <p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
-<div class="quiz" data-quiz="w6"><details><summary><span class="qn">Q1</span><span class="q">모델만 바꿨는데 점수가 3%p 떨어졌다. 진짜 나빠진 건지 확인하려면?</span><span class="chev">›</span></summary><div class="ans"><p>① 같은 평가셋·같은 채점 프롬프트인지 버전부터 확인 ② 여러 번 돌려 흔들림(pass^k, 점수 분산)이 3%p보다 큰지 보기 ③ 나빠진 건만 골라 trace를 열어 실제로 틀렸는지 읽기. 평가셋이 작으면 몇 건 차이로도 몇 %p가 움직입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">채점 LLM의 프롬프트를 바꿨다. 지난달 점수와 이번 달 점수를 그대로 비교해도 되나?</span><span class="chev">›</span></summary><div class="ans"><p>안 됩니다. 자(채점기)가 바뀌었으니 같은 출력에도 점수가 달라질 수 있습니다. 이전 버전 결과를 새 채점기로 다시 채점하거나, 바꾸기 전후 채점기를 같은 샘플에 돌려 차이를 먼저 잽니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">온라인 평가에서 찾은 새 실패는 어디로 가야 하나?</span><span class="chev">›</span></summary><div class="ans"><p>오프라인 평가셋으로 들어갑니다. 고친 뒤에는 그 건이 회귀 평가에 남아 다시 나빠지지 않는지 계속 지켜봅니다. 이 고리가 도는 것이 평가 체계의 핵심입니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">회귀 평가를 CI(코드 올릴 때 자동 검사)에 넣을 때 기준을 '평균 점수'로만 두면 생기는 문제는?</span><span class="chev">›</span></summary><div class="ans"><p>평균은 그대로인데 일부 중요한 건이 나빠지는 것을 놓칩니다. 그래서 '나빠진 건 수'나 '반드시 통과해야 하는 건 목록'을 같이 기준으로 둡니다. 시작 코드도 나빠진 건이 하나라도 있으면 실패로 끝납니다.</p></div></details></div>
+<div class="quiz" data-quiz="w6"><details><summary><span class="qn">Q1</span><span class="q">모델만 바꿨는데 점수가 3%p 떨어졌다. 진짜 나빠진 건지 확인하려면?</span><span class="chev">›</span></summary><div class="ans"><p>① 같은 평가셋·같은 채점 프롬프트인지 버전부터 확인 ② 여러 번 돌려 흔들림(pass^k, 점수 분산)이 3%p보다 큰지 보기 ③ 나빠진 건만 골라 trace를 열어 실제로 틀렸는지 읽기. 평가셋이 작으면 몇 건 차이로도 몇 %p가 움직입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">채점 LLM의 프롬프트를 바꿨다. 지난달 점수와 이번 달 점수를 그대로 비교해도 되나?</span><span class="chev">›</span></summary><div class="ans"><p>안 됩니다. 자(채점기)가 바뀌었으니 같은 출력에도 점수가 달라질 수 있습니다. 이전 버전 결과를 새 채점기로 다시 채점하거나, 바꾸기 전후 채점기를 같은 샘플에 돌려 차이를 먼저 잽니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">온라인 평가에서 찾은 새 실패는 어디로 가야 하나?</span><span class="chev">›</span></summary><div class="ans"><p>오프라인 평가셋으로 들어갑니다. 고친 뒤에는 그 건이 회귀 평가에 남아 다시 나빠지지 않는지 계속 지켜봅니다. 이 고리가 도는 것이 평가 체계의 핵심입니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">회귀 평가를 CI(코드 올릴 때 자동 검사)에 넣을 때 기준을 '평균 점수'로만 두면 생기는 문제는?</span><span class="chev">›</span></summary><div class="ans"><p>평균은 그대로인데 일부 중요한 건이 나빠지는 것을 놓칩니다. 그래서 '나빠진 건 수'나 '반드시 통과해야 하는 건 목록'을 같이 기준으로 둡니다. 시작 코드도 나빠진 건이 하나라도 있으면 실패로 끝납니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">v3가 능력 세트 점수는 가장 높은데 v2와 비교할 수 없는 이유는?</span><span class="chev">›</span></summary><div class="ans"><p>채점 프롬프트가 judge-1에서 judge-2로 바뀌었기 때문입니다. 자가 바뀌면 같은 출력도 점수가 달라지므로, 한쪽을 같은 채점기로 다시 채점한 뒤 비교해야 합니다.</p></div></details></div>
 
-<h2><span class="h-num">5</span>내 메모</h2>
-<textarea class="note" data-note="w6" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<h3>내 메모</h3>
+<textarea class="note" data-note="w6" placeholder="이번 주에 막힌 점, 알게 된 점, 회사 agent에 적용할 것"></textarea>
 <div class="saved" data-saved="w6"></div>
+
+<h2><span class="h-num">📚</span>출처와 더 읽기</h2>
+<div class="card"><ul class="srcs"><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents (능력·회귀, 포화, 여러 방법 겹치기)</a></li><li><a href="https://langfuse.com/docs/evaluation/experiments/datasets" target="_blank" rel="noopener">Langfuse: Datasets와 실험</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel Husain: AI Evals FAQ (실사용 기록 검토 주기)</a></li></ul>
+<p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
 <div class="pager"><a href="w5.html"><small>← 이전</small>5주 Agent다운 평가 만들기</a><a class="next" href="index.html"><small>끝 →</small>전체 계획으로</a></div>
 
 </main>
-<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

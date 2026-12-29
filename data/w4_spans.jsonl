@@ -1,0 +1,53 @@
+{"trace_id": "tr01", "span_id": "tr01-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3575}
+{"trace_id": "tr01", "span_id": "tr01-1", "parent_id": "tr01-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr01", "span_id": "tr01-2", "parent_id": "tr01-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 655}
+{"trace_id": "tr01", "span_id": "tr01-3", "parent_id": "tr01-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 665, "end_ms": 3565, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr02", "span_id": "tr02-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3785}
+{"trace_id": "tr02", "span_id": "tr02-1", "parent_id": "tr02-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr02", "span_id": "tr02-2", "parent_id": "tr02-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 665}
+{"trace_id": "tr02", "span_id": "tr02-3", "parent_id": "tr02-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 675, "end_ms": 3775, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr03", "span_id": "tr03-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3665}
+{"trace_id": "tr03", "span_id": "tr03-1", "parent_id": "tr03-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr03", "span_id": "tr03-2", "parent_id": "tr03-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 645, "error": "not_found"}
+{"trace_id": "tr03", "span_id": "tr03-3", "parent_id": "tr03-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 655, "end_ms": 3655, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr04", "span_id": "tr04-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3455}
+{"trace_id": "tr04", "span_id": "tr04-1", "parent_id": "tr04-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr04", "span_id": "tr04-2", "parent_id": "tr04-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 635}
+{"trace_id": "tr04", "span_id": "tr04-3", "parent_id": "tr04-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 645, "end_ms": 3445, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr05", "span_id": "tr05-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 7105}
+{"trace_id": "tr05", "span_id": "tr05-1", "parent_id": "tr05-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr05", "span_id": "tr05-2", "parent_id": "tr05-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 675}
+{"trace_id": "tr05", "span_id": "tr05-3", "parent_id": "tr05-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 685, "end_ms": 835}
+{"trace_id": "tr05", "span_id": "tr05-4", "parent_id": "tr05-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 845, "end_ms": 985}
+{"trace_id": "tr05", "span_id": "tr05-5", "parent_id": "tr05-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 995, "end_ms": 7095, "input_tokens": 1500, "output_tokens": 175}
+{"trace_id": "tr06", "span_id": "tr06-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3875}
+{"trace_id": "tr06", "span_id": "tr06-1", "parent_id": "tr06-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr06", "span_id": "tr06-2", "parent_id": "tr06-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 655, "error": "not_found"}
+{"trace_id": "tr06", "span_id": "tr06-3", "parent_id": "tr06-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 665, "end_ms": 3865, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr07", "span_id": "tr07-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 1565}
+{"trace_id": "tr07", "span_id": "tr07-1", "parent_id": "tr07-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr07", "span_id": "tr07-2", "parent_id": "tr07-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 645}
+{"trace_id": "tr07", "span_id": "tr07-3", "parent_id": "tr07-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 655, "end_ms": 1555, "input_tokens": 600, "output_tokens": 120}
+{"trace_id": "tr08", "span_id": "tr08-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3620}
+{"trace_id": "tr08", "span_id": "tr08-1", "parent_id": "tr08-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr08", "span_id": "tr08-2", "parent_id": "tr08-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 650}
+{"trace_id": "tr08", "span_id": "tr08-3", "parent_id": "tr08-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 660, "end_ms": 3610, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr09", "span_id": "tr09-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 5585}
+{"trace_id": "tr09", "span_id": "tr09-1", "parent_id": "tr09-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr09", "span_id": "tr09-2", "parent_id": "tr09-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 2515, "error": "timeout"}
+{"trace_id": "tr09", "span_id": "tr09-3", "parent_id": "tr09-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 2525, "end_ms": 5575, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr10", "span_id": "tr10-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3360}
+{"trace_id": "tr10", "span_id": "tr10-1", "parent_id": "tr10-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr10", "span_id": "tr10-2", "parent_id": "tr10-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 640}
+{"trace_id": "tr10", "span_id": "tr10-3", "parent_id": "tr10-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 650, "end_ms": 3350, "input_tokens": 600, "output_tokens": 170}
+{"trace_id": "tr11", "span_id": "tr11-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 6950}
+{"trace_id": "tr11", "span_id": "tr11-1", "parent_id": "tr11-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr11", "span_id": "tr11-2", "parent_id": "tr11-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 665}
+{"trace_id": "tr11", "span_id": "tr11-3", "parent_id": "tr11-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 675, "end_ms": 820}
+{"trace_id": "tr11", "span_id": "tr11-4", "parent_id": "tr11-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 830, "end_ms": 980}
+{"trace_id": "tr11", "span_id": "tr11-5", "parent_id": "tr11-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 990, "end_ms": 1130}
+{"trace_id": "tr11", "span_id": "tr11-6", "parent_id": "tr11-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 1140, "end_ms": 6940, "input_tokens": 1900, "output_tokens": 170}
+{"trace_id": "tr12", "span_id": "tr12-0", "parent_id": null, "name": "invoke_workflow spec-helper", "op": "invoke_workflow", "start_ms": 0, "end_ms": 3835}
+{"trace_id": "tr12", "span_id": "tr12-1", "parent_id": "tr12-0", "name": "chat demo-mini", "op": "chat", "model": "demo-mini", "start_ms": 5, "end_ms": 505, "input_tokens": 210, "output_tokens": 10}
+{"trace_id": "tr12", "span_id": "tr12-2", "parent_id": "tr12-0", "name": "execute_tool search_spec", "op": "execute_tool", "tool": "search_spec", "start_ms": 515, "end_ms": 665, "error": "not_found"}
+{"trace_id": "tr12", "span_id": "tr12-3", "parent_id": "tr12-0", "name": "chat demo-large", "op": "chat", "model": "demo-large", "start_ms": 675, "end_ms": 3825, "input_tokens": 600, "output_tokens": 170}

@@ -1,0 +1,107 @@
+"""저장소 점검: 풀이 코드를 돌리고, 시작 코드의 자체 확인이 풀이로 채웠을 때 모두 '통과'하는지 봅니다.
+실행: python tools/verify.py        (3주 항목은 opentelemetry-sdk 가 있어야 돌아감)
+"""
+import contextlib
+import importlib.util
+import io
+import json
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def mod(path):
+    spec = importlib.util.spec_from_file_location(path.stem + "_" + path.parent.name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def run_check(m, *args):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        m.check(*args)
+    out = buf.getvalue()
+    bad = [l for l in out.splitlines() if l.startswith(("다시 보기", "아직"))]
+    return out, bad
+
+
+def main():
+    fails = 0
+    py = sys.executable
+    for f in sorted((ROOT / "solutions").glob("w*.py")):
+        args = ["v1", "v2"] if f.stem == "w6_regression" else []
+        r = subprocess.run([py, str(f), *args], capture_output=True, text=True)
+        ok = r.returncode in (0, 1) and not r.stderr.strip()
+        print(f"{'OK ' if ok else 'ERR'} 풀이 실행 {f.name}")
+        if not ok:
+            fails += 1
+            print(r.stderr[-800:])
+
+    P, S = ROOT / "practice", ROOT / "solutions"
+    patches = {}
+    s2 = mod(S / "w2_router_eval.py")
+    patches["w2_router_eval"] = dict(route_accuracy=s2.route_accuracy, per_route=s2.per_route,
+                                     param_accuracy=s2.param_accuracy,
+                                     grounded=lambda r: s2.grounded(r)[0],
+                                     required_fields=lambda r: s2.required_fields(r)[0])
+    s1 = mod(S / "w1_count.py")
+    patches["w1_count"] = dict(count=s1.count)
+    s4 = mod(S / "w4_trace_report.py")
+    patches["w4_trace_report"] = dict(build_traces=s4.build_traces, cost_usd=s4.cost_usd, summarize=s4.summarize)
+    s5 = mod(S / "w5_tool_eval.py")
+    patches["w5_tool_eval"] = dict(tool_scores=s5.tool_scores,
+                                   pass_at_k=lambda ts: any(t["passed"] for t in ts),
+                                   pass_hat_k=lambda ts: all(t["passed"] for t in ts))
+    s5j = mod(S / "w5_judge_check.py")
+    patches["w5_judge_check"] = dict(rates=s5j.rates, corrected_fail_rate=s5j.corrected_fail_rate)
+    s6 = mod(S / "w6_regression.py")
+
+    def comparable(runs, old, new):
+        return [k for k in s6.MUST_MATCH if runs[old][k] != runs[new][k]]
+
+    def regressed(a, b):
+        return [c for c in a if a[c]["passed"] and not b[c]["passed"]]
+
+    def gate(a, b):
+        broken = [c for c in regressed(a, b) if a[c]["suite"] == "regression"]
+        return 1 if broken or s6.rate(b, "regression") < s6.REG_MIN else 0
+
+    patches["w6_regression"] = dict(comparable=comparable, regressed=regressed, gate=gate)
+
+    for name, fns in patches.items():
+        m = mod(P / f"{name}.py")
+        for k, v in fns.items():
+            setattr(m, k, v)
+        out, bad = run_check(m)
+        print(f"{'OK ' if not bad else 'ERR'} 시작 코드 자체 확인 {name}.py")
+        if bad:
+            fails += 1
+            print(out)
+
+    try:
+        import opentelemetry.sdk  # noqa: F401
+        from opentelemetry.sdk.trace import TracerProvider
+        from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+        from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+        m = mod(P / "w3_otel_export.py")
+        s3 = mod(S / "w3_otel_export.py")
+        exp = InMemorySpanExporter()
+        prov = TracerProvider()
+        prov.add_span_processor(SimpleSpanProcessor(exp))
+        s3.export_run(json.loads((ROOT / "data" / "w3_run.json").read_text(encoding="utf-8")), prov.get_tracer("t"))
+        out, bad = run_check(m, exp.get_finished_spans())
+        print(f"{'OK ' if not bad else 'ERR'} 시작 코드 자체 확인 w3_otel_export.py")
+        if bad:
+            fails += 1
+            print(out)
+    except ImportError:
+        print("SKIP 3주 (opentelemetry-sdk 없음)")
+    print("\n모두 통과" if not fails else f"\n문제 {fails}건")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

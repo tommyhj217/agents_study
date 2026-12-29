@@ -1,0 +1,10 @@
+{"id": "s01", "model": "AP-100", "tool_result": {"model": "AP-100", "power_w": 25, "noise_db": 24, "area_m2": 33, "weight_kg": 4.2, "filter": "H13"}, "answer": "AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13"}
+{"id": "s02", "model": "AP-200", "tool_result": {"model": "AP-200", "power_w": 38, "noise_db": 27, "area_m2": 50, "weight_kg": 5.8, "filter": "H13"}, "answer": "AP-200: 소비전력 38W, 소음 27dB, 적용면적 55㎡, 무게 5.8kg, 필터 H13"}
+{"id": "s03", "model": "AP-300", "tool_result": {"model": "AP-300", "power_w": 45, "noise_db": 29, "area_m2": 66, "weight_kg": 7.1, "filter": "H14"}, "answer": "AP-300: 소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14"}
+{"id": "s04", "model": "AP-500", "tool_result": {"model": "AP-500", "power_w": 60, "noise_db": 31, "area_m2": 99, "weight_kg": 9.6, "filter": "H14"}, "answer": "AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡"}
+{"id": "s05", "model": "AP-700", "tool_result": {"model": "AP-700", "power_w": 72, "noise_db": 33, "area_m2": 115, "weight_kg": 11.3, "filter": "H14"}, "answer": "AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡, 무게 11.3kg, 필터 H14"}
+{"id": "s06", "model": "AP-100", "tool_result": {"model": "AP-100", "power_w": 25, "noise_db": 24, "area_m2": 33, "weight_kg": 4.2, "filter": "H13"}, "answer": "AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H14"}
+{"id": "s07", "model": "AP-300", "tool_result": {"model": "AP-300", "power_w": 45, "noise_db": 29, "area_m2": 66, "weight_kg": 7.1, "filter": "H14"}, "answer": "AP-300: 소비전력 45W, 소음 29dB, 적용면적 20평, 무게 7.1kg, 필터 H14"}
+{"id": "s08", "model": "AP-500", "tool_result": {"model": "AP-500", "power_w": 60, "noise_db": 31, "area_m2": 99, "weight_kg": 9.6, "filter": "H14"}, "answer": "AP-500: 소비전력 60W, 소음 31dB, 적용면적 99㎡, 무게 9.6kg, 필터 H14"}
+{"id": "s09", "model": "AP-200", "tool_result": {"model": "AP-200", "power_w": 38, "noise_db": 27, "area_m2": 50, "weight_kg": 5.8, "filter": "H13"}, "answer": "AP-200: 소비전력 38W, 소음 27dB, 무게 5.8kg, 필터 H13"}
+{"id": "s10", "model": "AP-700", "tool_result": {"model": "AP-700", "power_w": 72, "noise_db": 33, "area_m2": 115, "weight_kg": 11.3, "filter": "H14"}, "answer": "AP-700: 소비전력 72W, 소음 33dB, 적용면적 115㎡, 무게 13.1kg, 필터 H14"}

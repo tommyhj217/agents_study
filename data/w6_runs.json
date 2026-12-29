@@ -1,0 +1,20 @@
+{
+ "v1": {
+  "prompt": "spec-prompt-3",
+  "model": "demo-large-2026-06",
+  "judge_prompt": "judge-1",
+  "dataset": "evalset-2"
+ },
+ "v2": {
+  "prompt": "spec-prompt-4",
+  "model": "demo-large-2026-06",
+  "judge_prompt": "judge-1",
+  "dataset": "evalset-2"
+ },
+ "v3": {
+  "prompt": "spec-prompt-4",
+  "model": "demo-large-2026-11",
+  "judge_prompt": "judge-2",
+  "dataset": "evalset-2"
+ }
+}

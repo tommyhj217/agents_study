@@ -4,68 +4,391 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4주차 · Tracing 도구 쓰기 | Agent 평가·tracing 공부</title>
-<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-week="w4">
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6" class="on">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6" class="on">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a></nav></div></header>
 <main>
 
 <section class="hero">
 <div class="eyebrow">4주차 · 1/12(월) ~ 1/18(일)</div>
 <h1>Tracing 도구 쓰기</h1>
 <p class="lead">Langfuse를 내 PC에 띄우고 점수 붙이기</p>
-<div class="meta"><span class="pill">⏱ <b>약 6시간</b></span><span class="pill">📚 자료 <b>4</b>개</span><span class="pill">🛠 실습 <b>3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>4</b>개</span></div>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · Langfuse를 로컬 Docker로 띄워 OTel trace를 보고, 평가 점수를 trace에 붙여 '점수 낮은 실행 → 그 기록'으로 바로 넘어갈 수 있다.</p></div>
+<nav class="stepper" aria-label="이번 주 순서">
+<a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
+<a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a>
+<a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">체크 <span data-num>0/6</span></span></a>
+</nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<p class="muted small" style="margin-top:-4px">순서대로 읽고, 다 읽은 레슨은 맨 아래 체크를 눌러 두세요. 바로가기: <a href="#l1">1. tracing 도구가 해 주는 일</a> · <a href="#l2">2. 기록을 도구로 보내기: OTLP와 Collector</a> · <a href="#l3">3. 점수를 trace에 붙이기</a> · <a href="#l4">4. 비용과 지연 읽기</a> · <a href="#l5">5. 사내에 설치할 때 지킬 것</a></p>
+
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>tracing 도구가 해 주는 일</h3></div>
+<p class="keyline">모으고, 나무로 보여 주고, 걸러 주고, 합계를 내고, 점수를 붙인다</p>
+<div class="body">
+<p>Langfuse, MLflow, Arize Phoenix 같은 도구는 이름은 달라도 하는 일이 비슷합니다.</p>
+<ul class="plain">
+<li><b>저장</b>: OTel 등으로 보낸 span을 받아 쌓기</li>
+<li><b>나무 보기</b>: trace 하나를 단계 트리로 펼쳐 입력·출력·시간 보기</li>
+<li><b>검색과 필터</b>: 오류 난 실행, 느린 실행, 특정 사용자·세션만 보기</li>
+<li><b>집계</b>: 토큰, 비용, 지연(중앙값, p95)을 날짜·모델별로</li>
+<li><b>점수</b>: trace나 단계에 숫자·범주·참거짓 점수를 붙이고 점수로 거르기</li>
+<li><b>데이터셋과 실험</b>: 평가셋을 올려 두고 버전별 결과를 나란히 비교 (6주)</li>
+<li><b>사람 라벨</b>: 화면에서 사람이 판정을 붙이는 작업 대기열</li>
+</ul>
+<p>Langfuse의 기본 단위는 <b>trace</b>(요청 하나), 그 안의 <b>observation</b>(단계: span, generation=LLM 호출, event), 여러 trace를 묶는 <b>session</b>, 요청한 <b>user</b>입니다. OTel의 trace·span과 거의 그대로 대응합니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>도구를 고르기 전에 '도구가 대신해 주는 일'을 알면, 도구가 없을 때도 같은 일을 할 수 있고 도구를 바꿀 때 무엇을 비교해야 하는지 압니다. 이번 주 실습은 이 일들을 표준 라이브러리로 직접 해 봅니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<div class="tablewrap"><table><thead><tr><th>사내에 이미…</th><th>고를 만한 것</th></tr></thead><tbody>
+<tr><td>MLflow 서버가 있다</td><td>MLflow Tracing (OTel 호환, 설치·권한·백업 그대로)</td></tr>
+<tr><td>아무것도 없다, Docker는 된다</td><td>Langfuse 사내 설치 (MIT, /ee 폴더 제외)</td></tr>
+<tr><td>Azure AI Foundry 프로젝트를 쓴다</td><td>Application Insights + Foundry 평가기를 같이</td></tr>
+<tr><td>2주 강좌 실습을 그대로 따라 하고 싶다</td><td>Arize Phoenix (Elastic License 2.0, 사내용은 무료)</td></tr>
+</tbody></table></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>도구를 먼저 고르고 '무엇을 볼지'는 나중에 정하기</li><li>기록 형식을 특정 도구 SDK에만 맞춰서 도구를 바꿀 때 기록 코드를 다시 짜기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w4:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>기록을 도구로 보내기: OTLP와 Collector</h3></div>
+<p class="keyline">내 코드 → (Collector) → 저장소, 전송 방식은 OTLP</p>
+<div class="body">
+<p>OTel 기록을 서버로 보내는 표준 전송 방식이 <b>OTLP</b>입니다. HTTP와 gRPC 두 가지가 있는데, Langfuse의 OTel 수신 주소는 <b>HTTP만</b> 받습니다(protobuf 또는 JSON).</p>
+<ul class="plain">
+<li><b>바로 보내기</b>: 내 코드의 OTLP exporter가 tracing 도구 주소로 직접 보냅니다. 가장 간단합니다.</li>
+<li><b>Collector 거치기</b>: 중간에 OTel Collector를 두면 가리기, 이름 바꾸기, 표본 추출, 여러 곳으로 나눠 보내기를 한곳에서 합니다.</li>
+</ul>
+<p>Langfuse를 사내에 설치하면 수신 주소는 <code>http://(서버):3000/api/public/otel</code>이고, trace만 보내는 주소는 끝에 <code>/v1/traces</code>가 붙습니다. 인증 헤더 넣는 방법은 버전에 따라 바뀌므로 공식 문서 그대로 따릅니다.</p>
+<p>운영에서는 <b>BatchSpanProcessor</b>로 모아 보내고, 짧은 스크립트(평가 실행 등)는 끝나기 전에 <code>force_flush()</code>를 불러야 마지막 기록이 빠지지 않습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>'아무것도 안 보인다'는 문제의 대부분은 주소, 전송 방식(gRPC로 보냄), 인증 헤더, flush 네 가지 중 하나입니다. 흐름을 알면 순서대로 점검할 수 있습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">agent 코드 ──OTLP/HTTP──► Langfuse  :3000/api/public/otel
+   │                          (trace 트리, 토큰, 비용, 점수)
+   └─ 평가 스크립트 ──점수──► 같은 trace_id 로 score 등록</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>OTLP gRPC exporter(4317 포트)로 Langfuse에 보내기</li><li>평가 스크립트가 끝날 때 flush를 안 해 마지막 몇 건이 빠지기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w4:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>점수를 trace에 붙이기</h3></div>
+<p class="keyline">점수는 trace_id로 기록에 묶어야 '낮은 점수 → 원인 단계'로 바로 간다</p>
+<div class="body">
+<p>점수를 엑셀에만 모아 두면 "근거 일치율 60%"는 알아도 어떤 실행이 왜 틀렸는지 보려면 다시 찾아야 합니다. 점수를 <b>trace_id에 붙여</b> 두면 점수로 정렬해 바로 그 실행의 단계 트리를 열 수 있습니다.</p>
+<ul class="plain">
+<li><b>점수 종류</b>: 숫자(0~1, 1~5), 범주("도구 인자 오류"), 참거짓(통과/실패)</li>
+<li><b>붙이는 위치</b>: trace 전체(최종 답 채점), 특정 단계(도구 호출 채점), session(대화 전체)</li>
+<li><b>누가 매겼나</b>: 코드, LLM 채점기, 사람. 점수 이름이나 출처 필드로 구분해 둡니다. 나중에 LLM 점수와 사람 점수를 비교(5주)할 때 필요합니다.</li>
+</ul>
+<p>Langfuse Python SDK는 <code>create_score(trace_id=..., name=..., value=...)</code>로 점수를 붙입니다. OTel 규약 쪽에서는 3주에 본 <code>gen_ai.evaluation.result</code> 이벤트가 같은 역할입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>평가의 목적은 숫자가 아니라 고치는 것입니다. 점수와 기록이 이어져 있어야 1주의 '실패 읽기'를 점수 낮은 순으로 효율 있게 할 수 있습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">tr06  grounding 0.2  required_fields 0
+    chat demo-mini                 500ms
+    execute_tool search_spec       140ms  <- not_found
+    chat demo-large               3200ms</pre>
+<p>점수 낮은 실행을 열자마자 도구가 not_found를 냈는데 그대로 답을 쓴 것이 보입니다. (실습 결과의 일부)</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>점수만 따로 저장하고 trace_id를 안 남기기</li><li>코드 점수와 LLM 점수와 사람 점수를 같은 이름으로 섞어 저장하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w4:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>비용과 지연 읽기</h3></div>
+<p class="keyline">평균보다 중앙값과 p95, 그리고 '단계 수'를 같이 본다</p>
+<div class="body">
+<ul class="plain">
+<li><b>비용</b> = 단계별 (입력 토큰 × 입력 단가 + 출력 토큰 × 출력 단가)의 합. 모델마다 단가가 다르므로 모델 이름을 꼭 남깁니다.</li>
+<li><b>지연</b>: 평균은 아주 느린 몇 건에 끌려갑니다. 보통의 경험은 <b>중앙값(p50)</b>, 느린 쪽 경험은 <b>p95</b>(100건 중 95번째로 빠른 값)로 봅니다.</li>
+<li><b>가장 느린 단계</b>: trace 트리에서 시간을 가장 많이 쓰는 단계. 보통 긴 답을 쓰는 LLM 호출이거나, 응답이 늦은 도구입니다.</li>
+<li><b>단계 수</b>: 실행 하나에서 LLM·도구 호출 수가 늘면 맴돌기(루프) 신호입니다. 규약에도 <code>gen_ai.invoke_agent.tool_calls</code> 같은 지표가 있습니다.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>같은 도구를 네 번 부른 실행은 답이 맞아서 점수로는 안 보입니다. 그러나 비용과 지연은 두 배가 됩니다. 품질 점수와 비용·지연을 같이 봐야 '맞지만 비싼' 문제를 찾습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>실습 데이터 12건 기준: 지연 중앙값 3725ms, p95 7105ms. p95를 만든 실행은 search_spec을 세 번 부른 tr05였습니다. 점수는 1.0으로 만점이었습니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>평균 지연만 보고 '4초 정도'라고 보고하기</li><li>단가를 모델 구분 없이 하나로 계산하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w4:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>사내에 설치할 때 지킬 것</h3></div>
+<p class="keyline">사내 서버에, 외부 통신 없이, 내용 기록 정책과 보관 기간을 정해서</p>
+<div class="body">
+<ul class="plain">
+<li><b>사내 설치(self-host)</b>: 회사 데이터는 사내 서버에만. 클라우드 판(Langfuse Cloud 등)에는 보내지 않습니다.</li>
+<li><b>외부 통신 확인</b>: 설치 후 바깥으로 나가는 통신(사용 통계 등)이 없는지, 끌 수 있는지 문서와 설정에서 확인합니다.</li>
+<li><b>내용 기록 정책</b>: 3주에 정한 대로 환경별로 다르게.</li>
+<li><b>보관 기간과 권한</b>: 며칠 보관할지, 누가 내용을 열 수 있는지.</li>
+<li><b>설치 흐름 (Langfuse Docker Compose)</b>: 저장소 받기 → <code>.env</code>에 비밀값 만들기 → <code>docker compose up -d</code> → 2~3분 뒤 <code>http://localhost:3000</code>에서 첫 사용자 만들기(기본 로그인 없음). <code>docker compose down</code>은 끄기, <code>down -v</code>는 저장된 데이터까지 지움.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>tracing은 agent의 모든 입력과 출력을 모으는 일이라, 보안 검토를 통과해야 계속 쓸 수 있습니다. 위 다섯 가지를 먼저 정리해 두면 검토를 쉽게 넘깁니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">사내 tracing 운영안 (한 장 요약 예)
+- 설치: 사내 리눅스 서버 1대, Docker Compose, 외부 통신 차단 확인
+- 수집: 개발·검증 환경만 내용 포함, 운영은 메타데이터만
+- 보관: 30일, 이후 점수·집계만 남김
+- 권한: agent 개발 담당만 내용 열람</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>잠깐 끄려고 down -v를 실행해 데이터를 날리기</li><li>테스트한다고 실제 업무 데이터를 개인 PC의 도구에 쌓기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w4:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<p class="muted small" style="margin-top:-4px">데이터와 코드는 저장소에 있습니다. PC에서 저장소를 내려받아(Code → Download ZIP) 맨 위 폴더에서 실행하세요. 끝낸 할 일은 체크해 두세요.</p>
+
+<section class="task" id="p1">
+<h3>실습 1. 점수 낮은 실행에서 원인 단계 찾기 (도구 없이 직접)</h3>
+<p class="muted" style="margin:0">span 53개(실행 12건)와 점수 24개를 묶어 비용·지연·점수 보고서를 만들고, 점수 낮은 실행의 공통점과 '맞지만 비싼' 실행을 찾는다.</p>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w4_spans.jsonl" target="_blank" rel="noopener"><code>data/w4_spans.jsonl</code></a><span class="muted small">span 53개 (trace_id, span_id, parent_id, 이름, op, 시각, 모델, 토큰, 오류)</span><a class="fl" href="data/w4_spans.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;trace_id&quot;: &quot;tr01&quot;,
+ &quot;span_id&quot;: &quot;tr01-0&quot;,
+ &quot;parent_id&quot;: null,
+ &quot;name&quot;: &quot;invoke_workflow spec-helper&quot;,
+ &quot;op&quot;: &quot;invoke_workflow&quot;,
+ &quot;start_ms&quot;: 0,
+ &quot;end_ms&quot;: 3575
+}
+{
+ &quot;trace_id&quot;: &quot;tr01&quot;,
+ &quot;span_id&quot;: &quot;tr01-1&quot;,
+ &quot;parent_id&quot;: &quot;tr01-0&quot;,
+ &quot;name&quot;: &quot;chat demo-mini&quot;,
+ &quot;op&quot;: &quot;chat&quot;,
+ &quot;model&quot;: &quot;demo-mini&quot;,
+ &quot;start_ms&quot;: 5,
+ &quot;end_ms&quot;: 505,
+ &quot;input_tokens&quot;: 210,
+ &quot;output_tokens&quot;: 10
+}
+… 모두 53줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w4_scores.jsonl" target="_blank" rel="noopener"><code>data/w4_scores.jsonl</code></a><span class="muted small">실행마다 grounding(0~1), required_fields(0/1) 점수</span><a class="fl" href="data/w4_scores.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;trace_id&quot;: &quot;tr01&quot;,
+ &quot;name&quot;: &quot;grounding&quot;,
+ &quot;value&quot;: 1.0,
+ &quot;source&quot;: &quot;code&quot;
+}
+{
+ &quot;trace_id&quot;: &quot;tr01&quot;,
+ &quot;name&quot;: &quot;required_fields&quot;,
+ &quot;value&quot;: 1,
+ &quot;source&quot;: &quot;code&quot;
+}
+… 모두 24줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="w4:pr1"><span class="sn">1</span><span class="st"><code>practice/w4_trace_report.py</code>의 TODO 1~3을 채웁니다: trace 묶기, 비용 계산, 실행 요약.</span></label></li><li><label><input type="checkbox" data-key="w4:pr2"><span class="sn">2</span><span class="st"><code>python practice/w4_trace_report.py</code>로 자체 확인 6개가 '통과'인지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="w4:pr3"><span class="sn">3</span><span class="st">TODO 4: 점수 파일을 읽어 grounding 낮은 순으로 3건을 고르고, 각 실행의 자식 span을 출력합니다.</span></label></li><li><label><input type="checkbox" data-key="w4:pr4"><span class="sn">4</span><span class="st">점수 낮은 실행들의 공통점을 한 줄로 적습니다. 점수는 만점인데 느리고 비싼 실행도 찾아봅니다.</span></label></li><li><label><input type="checkbox" data-key="w4:pr5"><span class="sn">5</span><span class="st">(선택, 사내 PC) Langfuse를 띄울 수 있다면 아래 '선택 과제'로 3주 span을 실제로 보내 봅니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/w4_trace_report.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/w4_trace_report.py" target="_blank" rel="noopener"><code>practice/w4_trace_report.py</code></a> · <a href="practice/w4_trace_report.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;4주 실습: span 목록과 점수를 묶어 &#x27;점수 낮은 실행 -&gt; 그 실행의 단계&#x27;로 넘어가기 (시작 코드).
+tracing 도구가 화면으로 해 주는 일을 표준 라이브러리로 직접 해 봅니다. 데이터는 가짜(FAKE)입니다.
+실행: python practice/w4_trace_report.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+from collections import defaultdict
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+PRICE = {&quot;demo-mini&quot;: (0.10, 0.40), &quot;demo-large&quot;: (2.00, 8.00)}  # 가짜 단가: 100만 토큰당 달러 (입력, 출력)
+
+
+def load(name):
+    with open(DATA / name, encoding=&quot;utf-8&quot;) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def build_traces(spans):
+    &quot;&quot;&quot;TODO 1: trace_id -&gt; {&quot;root&quot;: 뿌리 span(parent_id 가 None), &quot;children&quot;: 자식 span 목록(start_ms 순)}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def cost_usd(span):
+    &quot;&quot;&quot;TODO 2: op 가 chat 인 span 만 (입력 토큰 x 입력 단가 + 출력 토큰 x 출력 단가) / 1,000,000, 나머지는 0&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def summarize(t):
+    &quot;&quot;&quot;TODO 3: {&quot;latency_ms&quot;: 뿌리 end-start, &quot;tokens&quot;: 자식 토큰 합, &quot;cost&quot;: 자식 비용 합,
+               &quot;tool_calls&quot;: op 가 execute_tool 인 자식 수, &quot;errors&quot;: 자식의 error 값 목록}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def p95(values):
+    &quot;&quot;&quot;가장 가까운 순위 방식: 작은 값부터 세어 ceil(0.95 x n)번째 값&quot;&quot;&quot;
+    v = sorted(values)
+    return v[math.ceil(0.95 * len(v)) - 1]
+
+
+def check():
+    try:
+        traces = build_traces(load(&quot;w4_spans.jsonl&quot;))
+        rows = {tid: summarize(t) for tid, t in traces.items()}
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;실행 12건&quot;, len(traces) == 12),
+        (&quot;tr05 지연 7105ms&quot;, rows[&quot;tr05&quot;][&quot;latency_ms&quot;] == 7105),
+        (&quot;tr11 도구 호출 4회&quot;, rows[&quot;tr11&quot;][&quot;tool_calls&quot;] == 4),
+        (&quot;tr09 오류 timeout&quot;, rows[&quot;tr09&quot;][&quot;errors&quot;] == [&quot;timeout&quot;]),
+        (&quot;총비용 $0.0330&quot;, round(sum(r[&quot;cost&quot;] for r in rows.values()), 4) == 0.0330),
+        (&quot;p95 7105ms&quot;, p95([r[&quot;latency_ms&quot;] for r in rows.values()]) == 7105),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n다음 단계 TODO 4: data/w4_scores.jsonl 의 grounding 점수로 정렬해 낮은 3건의 자식 span 을 출력하고,&quot;)
+    print(&quot;               낮은 점수 실행들의 공통점을 한 줄로 적어 보세요.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>실행 12건, 총비용 $0.0330, 지연 p95 7105ms</li><li>grounding 낮은 3건: tr06(0.2), tr03(0.4), tr09(0.4)</li><li>grounding 0.8 미만 4건 모두 도구 오류가 있음</li></ul></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 점수 낮은 4건 모두 search_spec이 not_found 또는 timeout을 냈는데 agent가 다시 시도하거나 '찾지 못했다'고 말하지 않고 답을 썼습니다. 고칠 점은 '도구 오류 시 재시도 1회, 그래도 실패면 모른다고 답하기'입니다. tr05와 tr11은 점수 1.0이지만 search_spec을 3~4번 불러 지연이 7초 가까이, 비용이 1.7~2배였습니다. 이것은 점수만으로는 절대 안 보이는 문제입니다.</p>
+<div class="sub-h">실행 결과 (실제로 돌린 출력)</div><div class="runline">$ <code>python solutions/w4_trace_report.py</code></div><pre class="out">실행 12건 | 지연 중앙값 3725ms, p95 7105ms | 총비용 $0.0330
+
+[점수 낮은 3건과 그 단계]
+tr06  grounding 0.2  required_fields 0  3875ms  $0.0026
+    chat demo-mini                 500ms
+    execute_tool search_spec       140ms  &lt;- not_found
+    chat demo-large               3200ms
+tr03  grounding 0.4  required_fields 1  3665ms  $0.0026
+    chat demo-mini                 500ms
+    execute_tool search_spec       130ms  &lt;- not_found
+    chat demo-large               3000ms
+tr09  grounding 0.4  required_fields 1  5585ms  $0.0026
+    chat demo-mini                 500ms
+    execute_tool search_spec      2000ms  &lt;- timeout
+    chat demo-large               3050ms
+
+[공통점] grounding &lt; 0.8 인 4건 중 4건에 도구 오류가 있음: tr03(not_found), tr06(not_found), tr09(timeout), tr12(not_found)
+  -&gt; 도구가 실패했는데 다시 시도하거나 &#x27;모른다&#x27;고 하지 않고 답을 써 버린 것
+
+[느리고 비싼 실행] 같은 도구를 3번 이상 부른 실행: tr05(3회, 7105ms, $0.0044), tr11(4회, 6950ms, $0.0052)
+  -&gt; 점수는 1.0이라 점수만 보면 안 보임. 지연·비용·도구 호출 수를 같이 봐야 찾을 수 있음</pre>
+<div class="sub-h">풀이 코드</div><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/w4_trace_report.py" target="_blank" rel="noopener"><code>solutions/w4_trace_report.py</code></a> · <a href="solutions/w4_trace_report.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;4주 풀이: span 목록과 점수를 묶어 &#x27;점수 낮은 실행 -&gt; 그 실행의 단계&#x27;로 바로 넘어가는 보고서.
+tracing 도구(Langfuse, MLflow 등)가 화면으로 해 주는 일을 표준 라이브러리로 직접 해 봅니다.
+데이터는 가짜(FAKE)입니다. 실행: python solutions/w4_trace_report.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+from collections import defaultdict
+from statistics import median
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+# 가짜 단가: 100만 토큰당 달러 (입력, 출력)
+PRICE = {&quot;demo-mini&quot;: (0.10, 0.40), &quot;demo-large&quot;: (2.00, 8.00)}
+
+
+def load(name):
+    with open(DATA / name, encoding=&quot;utf-8&quot;) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def build_traces(spans):
+    &quot;&quot;&quot;trace_id -&gt; {&quot;root&quot;: span, &quot;children&quot;: [span...]} (시작 시각 순)&quot;&quot;&quot;
+    traces = defaultdict(lambda: {&quot;root&quot;: None, &quot;children&quot;: []})
+    for s in spans:
+        t = traces[s[&quot;trace_id&quot;]]
+        if s[&quot;parent_id&quot;] is None:
+            t[&quot;root&quot;] = s
+        else:
+            t[&quot;children&quot;].append(s)
+    for t in traces.values():
+        t[&quot;children&quot;].sort(key=lambda s: s[&quot;start_ms&quot;])
+    return dict(traces)
+
+
+def cost_usd(span):
+    if span.get(&quot;op&quot;) != &quot;chat&quot;:
+        return 0.0
+    pin, pout = PRICE[span[&quot;model&quot;]]
+    return (span[&quot;input_tokens&quot;] * pin + span[&quot;output_tokens&quot;] * pout) / 1_000_000
+
+
+def summarize(t):
+    kids = t[&quot;children&quot;]
+    return {
+        &quot;latency_ms&quot;: t[&quot;root&quot;][&quot;end_ms&quot;] - t[&quot;root&quot;][&quot;start_ms&quot;],
+        &quot;tokens&quot;: sum(s.get(&quot;input_tokens&quot;, 0) + s.get(&quot;output_tokens&quot;, 0) for s in kids),
+        &quot;cost&quot;: sum(cost_usd(s) for s in kids),
+        &quot;tool_calls&quot;: sum(s[&quot;op&quot;] == &quot;execute_tool&quot; for s in kids),
+        &quot;errors&quot;: [s[&quot;error&quot;] for s in kids if s.get(&quot;error&quot;)],
+    }
+
+
+def p95(values):
+    &quot;&quot;&quot;가장 가까운 순위(nearest-rank) 방식: 작은 값부터 세어 ceil(0.95 x n)번째 값&quot;&quot;&quot;
+    v = sorted(values)
+    return v[math.ceil(0.95 * len(v)) - 1]
+
+
+def main():
+    traces = build_traces(load(&quot;w4_spans.jsonl&quot;))
+    scores = defaultdict(dict)
+    for sc in load(&quot;w4_scores.jsonl&quot;):
+        scores[sc[&quot;trace_id&quot;]][sc[&quot;name&quot;]] = sc[&quot;value&quot;]
+
+    rows = {tid: {**summarize(t), **scores[tid]} for tid, t in sorted(traces.items())}
+    lat = [r[&quot;latency_ms&quot;] for r in rows.values()]
+    print(f&quot;실행 {len(rows)}건 | 지연 중앙값 {median(lat):.0f}ms, p95 {p95(lat)}ms | &quot;
+          f&quot;총비용 ${sum(r[&#x27;cost&#x27;] for r in rows.values()):.4f}&quot;)
+
+    print(&quot;\n[점수 낮은 3건과 그 단계]&quot;)
+    worst = sorted(rows.items(), key=lambda kv: (kv[1][&quot;grounding&quot;], kv[1][&quot;required_fields&quot;]))[:3]
+    for tid, r in worst:
+        print(f&quot;{tid}  grounding {r[&#x27;grounding&#x27;]}  required_fields {r[&#x27;required_fields&#x27;]}  &quot;
+              f&quot;{r[&#x27;latency_ms&#x27;]}ms  ${r[&#x27;cost&#x27;]:.4f}&quot;)
+        for s in traces[tid][&quot;children&quot;]:
+            err = f&quot;  &lt;- {s[&#x27;error&#x27;]}&quot; if s.get(&quot;error&quot;) else &quot;&quot;
+            print(f&quot;    {s[&#x27;name&#x27;]:&lt;28} {s[&#x27;end_ms&#x27;] - s[&#x27;start_ms&#x27;]:&gt;5}ms{err}&quot;)
+
+    low = [tid for tid, r in rows.items() if r[&quot;grounding&quot;] &lt; 0.8]
+    with_err = [tid for tid in low if rows[tid][&quot;errors&quot;]]
+    print(f&quot;\n[공통점] grounding &lt; 0.8 인 {len(low)}건 중 {len(with_err)}건에 도구 오류가 있음: &quot;
+          + &quot;, &quot;.join(f&quot;{t}({rows[t][&#x27;errors&#x27;][0]})&quot; for t in with_err))
+    print(&quot;  -&gt; 도구가 실패했는데 다시 시도하거나 &#x27;모른다&#x27;고 하지 않고 답을 써 버린 것&quot;)
+
+    many = [tid for tid, r in rows.items() if r[&quot;tool_calls&quot;] &gt;= 3]
+    print(f&quot;\n[느리고 비싼 실행] 같은 도구를 3번 이상 부른 실행: &quot;
+          + &quot;, &quot;.join(f&quot;{t}({rows[t][&#x27;tool_calls&#x27;]}회, {rows[t][&#x27;latency_ms&#x27;]}ms, ${rows[t][&#x27;cost&#x27;]:.4f})&quot; for t in many))
+    print(&quot;  -&gt; 점수는 1.0이라 점수만 보면 안 보임. 지연·비용·도구 호출 수를 같이 봐야 찾을 수 있음&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div>
+</div></details>
+
+<h3>선택 과제: 실제 Langfuse로 보내기 (사내 PC, 직접 돌려 보지 못한 코드)</h3>
+<div class="callout warn"><p>이 부분은 Langfuse 서버가 없는 환경에서 만들어 실행 확인을 하지 못했습니다. 주소와 인증 헤더는 <a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse OpenTelemetry 문서</a>를 그대로 따르세요.</p></div>
+<ol class="plain">
+<li><code>pip install opentelemetry-exporter-otlp-proto-http langfuse</code></li>
+<li>3주 풀이의 <code>InMemorySpanExporter</code>를 <code>OTLPSpanExporter(endpoint="http://localhost:3000/api/public/otel/v1/traces", headers={...문서대로...})</code>로 바꾸고 <code>provider.force_flush()</code>를 부릅니다.</li>
+<li>Langfuse 화면에서 trace 트리를 확인하고, 그 trace_id로 <code>langfuse.create_score(trace_id=..., name="grounding", value=0.4)</code>를 부른 뒤 <code>langfuse.flush()</code>.</li>
+<li>점수로 걸러서 방금 그 trace가 보이면 성공입니다.</li>
+</ol>
 </section>
 
-<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · Langfuse를 로컬 Docker로 띄워 OTel trace를 보고, 평가 점수를 trace에 붙여 '점수 낮은 실행 → 그 기록'으로 바로 넘어갈 수 있다.</p></div>
-
-<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
-<div class="card"><div class="res"><div class="time">1시간</div><div class="body"><div class="t"><a href="https://langfuse.com/self-hosting/deployment/docker-compose" target="_blank" rel="noopener">Langfuse: Docker Compose로 설치</a><span class="tag">공식 문서</span></div><div class="why">git clone → .env 비밀값 만들기 → docker compose up -d → http://localhost:3000 에서 첫 사용자 만들기. 기본 로그인은 없음.</div></div></div><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse: OpenTelemetry로 보내기</a><span class="tag">공식 문서</span></div><div class="why">OTLP 주소는 /api/public/otel, HTTP만 되고 gRPC는 안 됨. gen_ai.* 속성이 Langfuse 화면의 어디로 가는지 표 보기. 인증 헤더는 문서 그대로 따라 하기.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk" target="_blank" rel="noopener">Langfuse: Scores via API/SDK</a><span class="tag">공식 문서</span></div><div class="why">create_score(trace_id=…)로 trace에 점수 붙이기. 숫자·범주·참거짓 점수.</div></div></div><div class="res"><div class="time">20분</div><div class="body"><div class="t"><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a><span class="tag">대안</span></div><div class="why">회사에 MLflow가 이미 있다면 이쪽이 1순위. @mlflow.trace 데코레이터와 OTel 호환만 확인.</div></div></div></div>
-
-<h2><span class="h-num">2</span>실습: 로컬 Langfuse에 trace와 점수 보내기</h2>
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
 <div class="card">
-<ol class="steps"><li>Docker Compose 문서대로 Langfuse를 띄우고, 프로젝트를 하나 만들어 키를 받습니다.</li><li>3주 시작 코드의 ConsoleSpanExporter를 OTLP HTTP exporter로 바꾸고 주소를 로컬 Langfuse로 맞춥니다.</li><li>Langfuse 화면에서 invoke_agent 아래 단계들이 트리로 보이는지 확인합니다.</li><li>가짜 평가 점수(예: 근거 일치율 0.6)를 같은 trace_id로 붙이고, 점수로 정렬해 낮은 trace를 열어 봅니다.</li></ol>
-<p class="result">🎯 <b>결과물</b> · Langfuse 화면 캡처: 점수가 붙은 trace와 그 단계 트리 (가짜 데이터)</p>
-</div>
-<h3>점수 붙이기 예시 (Langfuse 문서의 create_score 기준, 실제 서버에는 돌려 보지 않음)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 4주차 예시: 평가 점수를 trace에 붙이기
-# Langfuse 문서(Scores via API/SDK)의 create_score 기준입니다. 로컬 서버가 있어야 돌아갑니다.
-# pip install langfuse   /  키와 주소는 환경 변수(LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST)로
-from langfuse import get_client
-
-langfuse = get_client()
-
-def attach_scores(trace_id: str, scores: dict):
-    &quot;&quot;&quot;scores 예: {&quot;grounding&quot;: 0.6, &quot;required_fields&quot;: 1.0, &quot;judge_accuracy&quot;: 3}&quot;&quot;&quot;
-    for name, value in scores.items():
-        langfuse.create_score(trace_id=trace_id, name=name, value=value)
-    langfuse.flush()   # 짧은 스크립트는 끝나기 전에 꼭 보내기
-
-# 평가 스크립트에서: 실행할 때 받은 trace_id와 내 채점 결과를 함께 넘김
-# attach_scores(trace_id, {&quot;grounding&quot;: 0.6, &quot;required_fields&quot;: 1.0})
-</code></pre></div>
-
-
-<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
-<div class="card">
-<div class="progress-head" data-progress="w4"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
-<ul class="checklist" data-checklist="w4"><li><label><input type="checkbox"><span class="ck-t"><span>Langfuse를 Docker로 띄우고 끄는 명령(up -d, down, down -v의 차이)을 안다</span><small>down -v는 데이터까지 지움</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>OTLP 주소와 '/api/public/otel'이 HTTP만 받는다는 걸 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>점수를 trace_id에 붙이는 방법과 점수 종류(숫자, 범주, 참거짓)를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>회사 데이터는 사내 설치판에만 보내고 클라우드 판에는 보내지 않는 원칙을 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>Langfuse와 MLflow 중 무엇을 고를지 기준을 말할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>점수 낮은 trace에서 단계 기록으로 바로 넘어가 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<div class="progress-head" data-progress="ck"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="w4:ck1"><span class="ck-t"><span>Langfuse를 Docker로 띄우고 끄는 명령(up -d, down, down -v의 차이)을 안다</span><small>down -v는 데이터까지 지움</small></span></label></li><li><label><input type="checkbox" data-key="w4:ck2"><span class="ck-t"><span>OTLP 주소와 '/api/public/otel'이 HTTP만 받는다는 걸 안다</span></span></label></li><li><label><input type="checkbox" data-key="w4:ck3"><span class="ck-t"><span>점수를 trace_id에 붙이는 방법과 점수 종류(숫자, 범주, 참거짓)를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w4:ck4"><span class="ck-t"><span>회사 데이터는 사내 설치판에만 보내고 클라우드 판에는 보내지 않는 원칙을 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w4:ck5"><span class="ck-t"><span>Langfuse와 MLflow 중 무엇을 고를지 기준을 말할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w4:ck6"><span class="ck-t"><span>점수 낮은 trace에서 단계 기록으로 바로 넘어가 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
 <p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w4">이 주 체크 지우기</button></p>
 </div>
-
-<h2><span class="h-num">4</span>확인 문제</h2>
+<h3>확인 문제</h3>
 <p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
-<div class="quiz" data-quiz="w4"><details><summary><span class="qn">Q1</span><span class="q">점수를 trace에 붙여 두면 무엇이 쉬워지나?</span><span class="chev">›</span></summary><div class="ans"><p>점수가 낮은 실행만 골라 그 실행의 단계 기록을 바로 열 수 있습니다. 숫자(얼마나 나쁜지)와 원인(어디서 나빠졌는지)이 한 화면에서 이어집니다. 1주의 실패 읽기를 점수 순으로 할 수 있게 됩니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">Langfuse에 OTel로 보냈는데 아무것도 안 보인다. 먼저 확인할 세 가지는?</span><span class="chev">›</span></summary><div class="ans"><p>① exporter가 gRPC가 아니라 <b>HTTP</b>(protobuf 또는 JSON)인지 ② 주소가 <code>…/api/public/otel</code>(신호별이면 <code>/v1/traces</code>)인지 ③ 인증 헤더가 문서대로 들어갔는지. 그 다음으로 span이 실제로 flush(내보내기 완료)됐는지 봅니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">사내에서 tracing 도구를 고를 때 Langfuse보다 MLflow가 나은 경우는?</span><span class="chev">›</span></summary><div class="ans"><p>회사에 MLflow 서버가 이미 운영되고 있을 때입니다. 설치·권한·백업을 새로 만들 필요가 없고, MLflow도 OTel 호환이라 기록 형식은 그대로 둘 수 있습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q"><code>docker compose down -v</code>를 실행하면 무슨 일이 생기나?</span><span class="chev">›</span></summary><div class="ans"><p>컨테이너와 함께 <b>볼륨(저장된 trace, 점수, 사용자)까지 모두 삭제</b>됩니다. 잠깐 끄려면 <code>down</code>만 씁니다.</p></div></details></div>
+<div class="quiz" data-quiz="w4"><details><summary><span class="qn">Q1</span><span class="q">점수를 trace에 붙여 두면 무엇이 쉬워지나?</span><span class="chev">›</span></summary><div class="ans"><p>점수가 낮은 실행만 골라 그 실행의 단계 기록을 바로 열 수 있습니다. 숫자(얼마나 나쁜지)와 원인(어디서 나빠졌는지)이 한 화면에서 이어집니다. 1주의 실패 읽기를 점수 순으로 할 수 있게 됩니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">Langfuse에 OTel로 보냈는데 아무것도 안 보인다. 먼저 확인할 세 가지는?</span><span class="chev">›</span></summary><div class="ans"><p>① exporter가 gRPC가 아니라 <b>HTTP</b>(protobuf 또는 JSON)인지 ② 주소가 <code>…/api/public/otel</code>(신호별이면 <code>/v1/traces</code>)인지 ③ 인증 헤더가 문서대로 들어갔는지. 그 다음으로 span이 실제로 flush(내보내기 완료)됐는지 봅니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">사내에서 tracing 도구를 고를 때 Langfuse보다 MLflow가 나은 경우는?</span><span class="chev">›</span></summary><div class="ans"><p>회사에 MLflow 서버가 이미 운영되고 있을 때입니다. 설치·권한·백업을 새로 만들 필요가 없고, MLflow도 OTel 호환이라 기록 형식은 그대로 둘 수 있습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q"><code>docker compose down -v</code>를 실행하면 무슨 일이 생기나?</span><span class="chev">›</span></summary><div class="ans"><p>컨테이너와 함께 <b>볼륨(저장된 trace, 점수, 사용자)까지 모두 삭제</b>됩니다. 잠깐 끄려면 <code>down</code>만 씁니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">점수가 모두 1.0인데 비용이 두 배인 실행은 어떻게 찾나?</span><span class="chev">›</span></summary><div class="ans"><p>점수 말고 <b>도구 호출 수, 지연, 토큰</b>을 같이 봅니다. 같은 도구를 여러 번 부른 실행을 세면 바로 나옵니다(실습의 tr05, tr11).</p></div></details></div>
 
-<h2><span class="h-num">5</span>내 메모</h2>
-<textarea class="note" data-note="w4" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<h3>내 메모</h3>
+<textarea class="note" data-note="w4" placeholder="이번 주에 막힌 점, 알게 된 점, 회사 agent에 적용할 것"></textarea>
 <div class="saved" data-saved="w4"></div>
+
+<h2><span class="h-num">📚</span>출처와 더 읽기</h2>
+<div class="card"><ul class="srcs"><li><a href="https://langfuse.com/docs/observability/data-model" target="_blank" rel="noopener">Langfuse: Observability data model (trace, observation, session)</a></li><li><a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse: OpenTelemetry로 보내기</a></li><li><a href="https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk" target="_blank" rel="noopener">Langfuse: Scores via API/SDK</a></li><li><a href="https://langfuse.com/self-hosting/deployment/docker-compose" target="_blank" rel="noopener">Langfuse: Docker Compose로 설치</a></li><li><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">Dash0: GenAI 지표(토큰, 지연, agent 호출 수)</a></li><li><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a></li></ul>
+<p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
 <div class="pager"><a href="w3.html"><small>← 이전</small>3주 Tracing 표준 익히기</a><a class="next" href="w5.html"><small>다음 →</small>5주 Agent다운 평가 만들기</a></div>
 
 </main>
-<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

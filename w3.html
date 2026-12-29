@@ -4,89 +4,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3주차 · Tracing 표준 익히기 | Agent 평가·tracing 공부</title>
-<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-week="w3">
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6">2주</a><a href="w3.html" data-week="w3" data-total="6" class="on">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6" class="on">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a></nav></div></header>
 <main>
 
 <section class="hero">
 <div class="eyebrow">3주차 · 1/5(월) ~ 1/11(일)</div>
 <h1>Tracing 표준 익히기</h1>
 <p class="lead">OpenTelemetry와 GenAI 규약</p>
-<div class="meta"><span class="pill">⏱ <b>약 6시간</b></span><span class="pill">📚 자료 <b>3</b>개</span><span class="pill">🛠 실습 <b>3시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>6</b>개</span></div>
 </section>
+<div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · 내 agent의 단계 기록을 OpenTelemetry span으로 내보내고, GenAI 규약 이름(chat, execute_tool, invoke_agent)을 붙일 수 있다.</p></div>
+<nav class="stepper" aria-label="이번 주 순서">
+<a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
+<a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a>
+<a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">체크 <span data-num>0/6</span></span></a>
+</nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16</span></div>
 
-<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · 내 agent의 단계 기록을 OpenTelemetry span으로 내보내고, GenAI 규약 이름(chat, execute_tool, invoke_agent)을 붙일 수 있다.</p></div>
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<p class="muted small" style="margin-top:-4px">순서대로 읽고, 다 읽은 레슨은 맨 아래 체크를 눌러 두세요. 바로가기: <a href="#l1">1. OpenTelemetry의 기본 부품</a> · <a href="#l2">2. GenAI 규약 지도: 어떤 이름을 붙이나</a> · <a href="#l3">3. 내용 기록과 개인정보</a> · <a href="#l4">4. 아직 Development 단계인 규약 다루기</a> · <a href="#l5">5. 시간과 오류를 제대로 남기기</a></p>
 
-<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
-<div class="card"><div class="res"><div class="time">40분</div><div class="body"><div class="t"><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">OpenTelemetry GenAI semantic conventions explained</a><span class="tag">Dash0 해설</span></div><div class="why">span 종류(chat, invoke_agent, execute_tool, retrieval 등), 필수 속성, 프롬프트 내용 기록이 기본으로 꺼진 이유.</div></div></div><div class="res"><div class="time">1시간</div><div class="body"><div class="t"><a href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">OpenTelemetry Python: Getting Started by Example</a><span class="tag">공식 문서</span></div><div class="why">trace, span, 부모-자식, exporter의 기본. 작은 예제를 따라 콘솔에 span을 찍어 보기.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t"><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">semantic-conventions-genai 저장소</a><span class="tag">GitHub</span></div><div class="why">GenAI 규약은 이 저장소로 옮겨졌고 아직 Development 단계. docs 폴더에서 agent span 문서를 찾아 속성 이름만 훑기.</div></div></div></div>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>OpenTelemetry의 기본 부품</h3></div>
+<p class="keyline">trace는 span의 나무이고, span은 이름·시간·속성·상태를 가진 한 단계다</p>
+<div class="body">
+<p>OpenTelemetry(줄여서 OTel)는 프로그램이 무슨 일을 했는지 기록하는 방법의 공개 표준입니다. 어느 회사 도구로든 같은 모양의 기록을 보낼 수 있게 해 줍니다.</p>
+<ul class="plain">
+<li><b>trace</b>: 요청 하나가 처리되는 동안의 전체 기록. 모든 span이 같은 <code>trace_id</code>를 가집니다.</li>
+<li><b>span</b>: 그 안의 한 단계. 이름, 시작·끝 시각, 자기 <code>span_id</code>, 부모 span id를 가집니다. 부모가 없는 span이 뿌리(root)입니다.</li>
+<li><b>attribute (속성)</b>: span에 붙이는 키-값. 모델 이름, 토큰 수, 도구 이름 등.</li>
+<li><b>status</b>: 정상(OK, UNSET)인지 오류(ERROR)인지.</li>
+<li><b>span kind</b>: 이 단계가 바깥 서비스를 부르는 쪽(CLIENT)인지, 내 프로그램 안의 작업(INTERNAL)인지 등.</li>
+<li><b>event</b>: span 안에서 특정 순간에 일어난 일 (예외, 평가 결과 등).</li>
+</ul>
+<p>코드 쪽 부품은 세 개입니다. <b>TracerProvider</b>(전체 설정), <b>SpanProcessor</b>(끝난 span을 모아 보내는 방식, 하나씩 보내는 Simple과 묶어 보내는 Batch), <b>Exporter</b>(보낼 곳: 콘솔, 메모리, OTLP로 서버).</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>기록 형식을 표준에 맞추면 Langfuse, MLflow, Phoenix, Azure Application Insights 중 무엇을 쓰든 기록 코드를 다시 짜지 않아도 됩니다. 도구는 바뀌어도 기록은 남습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">trace_id = 499b...bec7
+└─ invoke_workflow spec-helper      INTERNAL  4120ms   (뿌리, parent 없음)
+   ├─ chat demo-mini                CLIENT     600ms   gen_ai.usage.input_tokens=220
+   ├─ execute_tool search_spec      INTERNAL   140ms   ERROR error.type=not_found
+   ├─ execute_tool search_spec      INTERNAL   130ms
+   ├─ chat demo-large               CLIENT    2990ms
+   └─ gate human_approval           INTERNAL   200ms   (규약 밖 단계)</pre>
+<p>실습에서 직접 만들게 될 trace입니다. 자식 span 다섯 개가 모두 같은 부모를 가리킵니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>span마다 새 trace를 시작해 부모-자식 관계가 끊기기 (부모 span을 context로 넘겨야 함)</li><li>짧은 스크립트에서 BatchSpanProcessor를 쓰고 끝나기 전에 flush하지 않아 기록이 사라지기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w3:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>GenAI 규약 지도: 어떤 이름을 붙이나</h3></div>
+<p class="keyline">chat {모델}, execute_tool {도구}, invoke_agent 또는 invoke_workflow {이름}</p>
+<div class="body">
+<p>OTel에는 생성형 AI용 규약(GenAI semantic conventions)이 따로 있습니다. 지금은 <code>semantic-conventions-genai</code> 저장소에서 관리하고, 상태는 아직 <b>Development</b>입니다. 핵심만 추리면:</p>
+<div class="tablewrap"><table><thead><tr><th>단계</th><th>gen_ai.operation.name</th><th>span 이름</th><th>kind</th></tr></thead><tbody>
+<tr><td>LLM 호출</td><td>chat (또는 generate_content 등)</td><td>chat {gen_ai.request.model}</td><td>CLIENT</td></tr>
+<tr><td>도구 실행</td><td>execute_tool</td><td>execute_tool {gen_ai.tool.name}</td><td>INTERNAL</td></tr>
+<tr><td>LLM이 흐름을 정하는 agent 실행</td><td>invoke_agent</td><td>invoke_agent {gen_ai.agent.name}</td><td>INTERNAL</td></tr>
+<tr><td>앱 코드가 흐름을 정하는 실행</td><td>invoke_workflow</td><td>invoke_workflow {이름}</td><td>INTERNAL</td></tr>
+<tr><td>검색, 임베딩, 계획, 기억</td><td>retrieval, embeddings, plan, create/search/upsert_memory</td><td>…</td><td>…</td></tr>
+</tbody></table></div>
+<p>자주 쓰는 속성: <code>gen_ai.provider.name</code>(Azure OpenAI는 <code>azure.ai.openai</code>), <code>gen_ai.request.model</code>, <code>gen_ai.response.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>, <code>gen_ai.conversation.id</code>, <code>gen_ai.tool.name</code>, <code>gen_ai.tool.call.id</code>, 실패하면 <code>error.type</code>.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>이름과 속성을 규약대로 붙이면 tracing 도구가 알아서 'LLM 호출', '도구 호출'로 나눠 보여 주고 토큰·비용을 계산해 줍니다. 내 마음대로 이름을 붙이면 도구가 알아보지 못합니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p><b>invoke_agent와 invoke_workflow 고르기</b>: 규약은 LLM이 도구 호출로 흐름을 끌고 가면 invoke_agent, 앱이 정한 흐름(그래프, 고정 파이프라인)이면 invoke_workflow를 쓰라고 합니다. plain Python으로 "분류 → 조회 → 작성"을 정해 둔 사양 도우미는 <b>invoke_workflow</b>가 맞습니다. 같은 사양 도우미를 "LLM이 필요한 도구를 스스로 골라 부르는 반복문"으로 바꾸면 invoke_agent가 됩니다.</p>
+<p>규약에 없는 단계(사람 승인 대기 등)는 억지로 끼워 넣지 말고, 내 접두어(<code>myagent.step.kind</code>)를 쓴 속성으로 남깁니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 LLM 호출 span 이름을 'llm'처럼 내 이름으로 붙이기</li><li>provider 이름을 'azure'처럼 마음대로 쓰기 (규약 값 azure.ai.openai를 씀)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w3:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>내용 기록과 개인정보</h3></div>
+<p class="keyline">프롬프트와 답 내용은 기본으로 기록하지 않는다. 켜려면 일부러 켠다</p>
+<div class="body">
+<p>규약에서 <code>gen_ai.input.messages</code>, <code>gen_ai.output.messages</code>, <code>gen_ai.system_instructions</code>, <code>gen_ai.tool.call.arguments</code>, <code>gen_ai.tool.call.result</code> 같은 <b>내용</b> 속성은 모두 <b>Opt-In</b>입니다. 기본으로 꺼져 있고, 기록하고 싶으면 계측 라이브러리 설정으로 켭니다. 켜는 방법(환경 변수 이름 등)은 라이브러리마다 다릅니다.</p>
+<p>이유는 내용에 개인정보와 사내 정보가 들어가기 쉽고, span 속성은 색인되고 크기 제한이 있어 큰 글을 넣기에 맞지 않기 때문입니다. 규약에는 내용을 다른 저장소에 두고 주소만 남기는 <code>*_ref</code> 속성도 있습니다.</p>
+<p>현실적인 운영 방법:</p>
+<ul class="plain">
+<li>개발·검증 환경: 내용까지 켜서 원인 찾기</li>
+<li>운영 환경: 메타데이터(모델, 토큰, 시간, 오류)만 남기거나, 가린 내용만 남기기</li>
+<li>가리기는 보내는 쪽(내 코드)에서 하기: 받는 쪽에서 지우는 것보다 안전</li>
+<li>내용을 남긴다면 사내 서버에만, 보관 기간과 접근 권한을 정해서</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>평가에는 내용이 필요하지만, 내용을 아무 데나 쌓으면 보안 사고가 됩니다. 처음부터 '어디에 무엇을 얼마 동안' 남길지 정해 두면 사내에서 tracing을 허락받기도 쉬워집니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">개발 PC      : 내용 O  (gen_ai.input.messages, output.messages)
+사내 검증 서버: 내용 O, 사번·이름은 가려서, 30일 보관
+운영          : 내용 X, 모델·토큰·지연·오류만, 실패한 건만 별도 승인 후 열람</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>개발 때 켜 둔 내용 기록을 그대로 운영에 올리기</li><li>외부 클라우드 판 tracing 서비스에 회사 데이터를 보내기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w3:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>아직 Development 단계인 규약 다루기</h3></div>
+<p class="keyline">버전을 고정하고, 이름은 한곳에 모으고, 바뀌면 한 번에 고친다</p>
+<div class="body">
+<p>GenAI 규약은 계속 바뀌는 중이라 속성 이름이 달라질 수 있습니다. 대비하는 방법:</p>
+<ul class="plain">
+<li><b>버전 고정</b>: 계측 라이브러리와 SDK 버전을 requirements에 고정하고, 어떤 규약 버전을 따르는지 적어 둡니다.</li>
+<li><b>이름은 상수로 한곳에</b>: <code>IN_TOK = "gen_ai.usage.input_tokens"</code>처럼 모아 두면 이름이 바뀌어도 한 줄만 고칩니다. 실습 풀이 코드가 이렇게 되어 있습니다.</li>
+<li><b>받는 쪽에서 맞추기</b>: OTel Collector를 쓴다면 예전 이름을 새 이름으로 바꾸는 처리를 Collector에 둘 수 있습니다.</li>
+<li><b>새 모양 선택</b>: 일부 계측 라이브러리는 <code>OTEL_SEMCONV_STABILITY_OPT_IN</code> 같은 설정으로 새 속성 모양을 고르게 합니다. 쓰는 라이브러리 문서를 확인합니다.</li>
+</ul>
+<p>규약에는 평가 결과를 남기는 이벤트 <code>gen_ai.evaluation.result</code>도 있습니다. 평가 이름(<code>gen_ai.evaluation.name</code>), 점수(<code>gen_ai.evaluation.score.value</code>), 라벨(<code>score.label</code>), 설명(<code>explanation</code>)을 담고, 평가한 span의 자식으로 붙이라고 합니다. 4주에 점수를 trace에 붙일 때 이 생각과 같습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>규약이 바뀔 때마다 코드 여기저기를 고치면 결국 기록 형식이 섞여서, 지난달 기록과 이번 달 기록을 같이 볼 수 없게 됩니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram"># requirements.txt
+opentelemetry-sdk==1.46.2      # 2026-12 기준, 고정
 
-<h2><span class="h-num">2</span>실습: 내 단계 기록을 OTel span으로</h2>
-<div class="card">
-<ol class="steps"><li>아래 시작 코드를 복사해 콘솔에 span이 찍히는지 봅니다 (가짜 단계 4개).</li><li>내 agent의 실제 단계 기록 형식에 맞게 Step 부분만 바꿉니다.</li><li>모델 이름, 입력·출력 토큰 수, 오류를 규약 속성(gen_ai.request.model, gen_ai.usage.*, error.type)으로 붙입니다.</li><li>콘솔 출력에서 모든 단계의 parent가 invoke_agent span을 가리키는지 확인합니다.</li></ol>
-<p class="result">🎯 <b>결과물</b> · invoke_agent 아래에 chat·execute_tool span이 달린 trace 출력</p>
-</div>
-<h3>시작 코드: 단계 기록 → OTel span (opentelemetry-sdk 1.46.2로 가짜 단계 실행 확인)</h3><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 3주차 시작 코드: 내 agent의 단계 기록을 OpenTelemetry span으로 내보내기
-# pip install opentelemetry-sdk   (사내에서는 승인된 패키지 경로로)
-from dataclasses import dataclass
+# otel_names.py  (규약 이름은 여기서만)
+OP = "gen_ai.operation.name"
+IN_TOK = "gen_ai.usage.input_tokens"
+OUT_TOK = "gen_ai.usage.output_tokens"</pre></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>블로그 예제마다 다른 속성 이름(gen_ai.prompt, gen_ai.input.messages 등)을 섞어 쓰기</li><li>버전을 안 고정해서 어느 날 갑자기 속성 이름이 바뀌기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w3:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>시간과 오류를 제대로 남기기</h3></div>
+<p class="keyline">단계를 실행할 때 span을 열고 닫는다. 끝난 기록을 옮길 땐 시각을 직접 넣는다</p>
+<div class="body">
+<p>span의 길이는 열고 닫은 시각의 차이입니다. 그래서 가장 좋은 방법은 단계를 실행하는 코드를 span으로 감싸는 것입니다.</p>
+<pre class="diagram">with tracer.start_as_current_span("execute_tool search_spec") as sp:
+    sp.set_attribute("gen_ai.operation.name", "execute_tool")
+    result = search_spec(model)          # 이 시간이 span 길이가 됨</pre>
+<p>이미 끝난 실행 기록(로그, JSON)을 나중에 span으로 옮길 때는 <code>start_span(..., start_time=나노초)</code>와 <code>span.end(end_time=나노초)</code>로 시각을 직접 넣어야 합니다. 그렇지 않으면 옮기는 순간의 시각이 들어가 모든 span이 0ms에 가깝게 나옵니다.</p>
+<p>오류가 나면 세 가지를 남깁니다: <code>error.type</code> 속성(오류 종류), span status를 ERROR로, 예외라면 <code>record_exception</code>. 이렇게 남기면 tracing 도구에서 오류 난 실행만 골라 볼 수 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>지연 시간은 agent 품질의 큰 부분이고, 비용 다음으로 현업이 바로 느끼는 문제입니다. 시간이 틀리게 남으면 '어느 단계가 느린가'를 찾을 수 없습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>실습 데이터의 두 번째 단계는 모델명을 AP-30으로 잘못 넣어 <code>not_found</code>가 난 도구 호출입니다. 이 span에 <code>error.type = "not_found"</code>와 ERROR 상태를 붙이면, 4주에 '점수 낮은 실행에는 도구 오류가 있다'는 공통점을 바로 찾을 수 있습니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>오류를 span 이름이나 일반 속성 문자열에만 적어 두기 (도구가 오류로 못 알아봄)</li><li>끝난 기록을 옮기면서 시각을 안 넣기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w3:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<p class="muted small" style="margin-top:-4px">데이터와 코드는 저장소에 있습니다. PC에서 저장소를 내려받아(Code → Download ZIP) 맨 위 폴더에서 실행하세요. 끝낸 할 일은 체크해 두세요.</p>
+
+<section class="task" id="p1">
+<h3>실습 1. 실행 기록 1건을 OTel span으로 내보내기</h3>
+<p class="muted" style="margin:0">data/w3_run.json의 실행 기록을 GenAI 규약 이름·속성·시각·오류가 맞는 span 6개로 만든다.</p>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w3_run.json" target="_blank" rel="noopener"><code>data/w3_run.json</code></a><span class="muted small">사양 도우미 실행 1건: 단계 5개, 시각(ms), 토큰, 오류 1건</span><a class="fl" href="data/w3_run.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;run_id&quot;: &quot;run-0042&quot;,
+ &quot;workflow&quot;: &quot;spec-helper&quot;,
+ &quot;conversation_id&quot;: &quot;conv-demo-7&quot;,
+ &quot;request&quot;: &quot;AP-300 사양 정리해 줘&quot;,
+ &quot;start_ms&quot;: 0,
+ &quot;end_ms&quot;: 4120,
+ &quot;steps&quot;: [
+  {
+   &quot;kind&quot;: &quot;llm&quot;,
+   &quot;name&quot;: &quot;route&quot;,
+   &quot;model&quot;: &quot;demo-mini&quot;,
+   &quot;start_ms&quot;: 10,
+   &quot;end_ms&quot;: 610,
+   &quot;input_tokens&quot;: 220,
+   &quot;output_tokens&quot;: 12
+  },
+  {
+   &quot;kind&quot;: &quot;tool&quot;,
+   &quot;name&quot;: &quot;search_spec&quot;,
+   &quot;call_id&quot;: &quot;call-1&quot;,
+   &quot;start_ms&quot;: 620,
+   &quot;end_ms&quot;: 760,
+   &quot;args&quot;: {
+    &quot;model&quot;: &quot;AP-30&quot;
+   },
+   &quot;error&quot;: &quot;not_found&quot;
+  },
+…</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="w3:pr1"><span class="sn">1</span><span class="st"><code>pip install opentelemetry-sdk</code> (사내에서는 승인된 패키지 경로로). 실습 코드는 1.46.2에서 확인했습니다.</span></label></li><li><label><input type="checkbox" data-key="w3:pr2"><span class="sn">2</span><span class="st"><code>data/w3_run.json</code>을 열어 단계 다섯 개(route, search_spec 두 번, write, human_approval)를 읽습니다.</span></label></li><li><label><input type="checkbox" data-key="w3:pr3"><span class="sn">3</span><span class="st"><code>practice/w3_otel_export.py</code>의 <code>export_run()</code> TODO 1~4를 채웁니다. 메모리 exporter를 쓰므로 서버는 필요 없습니다.</span></label></li><li><label><input type="checkbox" data-key="w3:pr4"><span class="sn">4</span><span class="st"><code>python practice/w3_otel_export.py</code>로 자체 확인 7개가 모두 '통과'인지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="w3:pr5"><span class="sn">5</span><span class="st">더 해 보기: exporter를 ConsoleSpanExporter로 바꿔 JSON 모양을 직접 읽어 봅니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/w3_otel_export.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/w3_otel_export.py" target="_blank" rel="noopener"><code>practice/w3_otel_export.py</code></a> · <a href="practice/w3_otel_export.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;3주 실습: 실행 기록 1건을 OpenTelemetry GenAI 규약 span으로 내보내기 (시작 코드). 데이터는 가짜(FAKE)입니다.
+준비: pip install opentelemetry-sdk   (사내에서는 승인된 패키지 경로로)
+실행: python practice/w3_otel_export.py
+&quot;&quot;&quot;
+import json
+import pathlib
+
 from opentelemetry import trace
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExporter
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from opentelemetry.trace import SpanKind, Status, StatusCode
 
-trace.set_tracer_provider(TracerProvider())
-trace.get_tracer_provider().add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
-tracer = trace.get_tracer(&quot;my-agent&quot;)
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+BASE_NS = 1_767_225_600_000_000_000  # 기준 시각 (임의의 고정값)
 
-@dataclass
-class Step:            # 지금 쓰는 단계 기록 형식이라고 가정 (가짜 예시)
-    kind: str          # &quot;llm&quot;, &quot;tool&quot;, &quot;gate&quot; ...
-    name: str
-    ms: int
 
-GENAI_OP = {&quot;llm&quot;: &quot;chat&quot;, &quot;tool&quot;: &quot;execute_tool&quot;}   # 내 kind -&gt; GenAI 규약 이름
+def ns(ms):
+    &quot;&quot;&quot;실행 시작부터 ms -&gt; OTel 이 쓰는 나노초 시각&quot;&quot;&quot;
+    return BASE_NS + ms * 1_000_000
 
-def export(steps, agent_name=&quot;spec-writer&quot;):
-    with tracer.start_as_current_span(f&quot;invoke_agent {agent_name}&quot;) as root:
-        root.set_attribute(&quot;gen_ai.operation.name&quot;, &quot;invoke_agent&quot;)
-        root.set_attribute(&quot;gen_ai.agent.name&quot;, agent_name)
-        for s in steps:
-            op = GENAI_OP.get(s.kind)
-            with tracer.start_as_current_span(f&quot;{op or s.kind} {s.name}&quot;) as sp:
-                if op:
-                    sp.set_attribute(&quot;gen_ai.operation.name&quot;, op)
-                if s.kind == &quot;tool&quot;:
-                    sp.set_attribute(&quot;gen_ai.tool.name&quot;, s.name)
-                sp.set_attribute(&quot;myagent.step.kind&quot;, s.kind)   # 규약에 없는 단계는 내 접두어로
-                sp.set_attribute(&quot;myagent.duration_ms&quot;, s.ms)
+
+def export_run(run, tracer):
+    &quot;&quot;&quot;run(data/w3_run.json)을 span 으로 내보내기.
+    TODO 1: 뿌리 span &#x27;invoke_workflow spec-helper&#x27; (kind INTERNAL, start_time=ns(run[&quot;start_ms&quot;]))
+            속성 gen_ai.operation.name=invoke_workflow, gen_ai.agent.name, gen_ai.conversation.id
+    TODO 2: steps 를 돌며 뿌리의 자식 span 만들기 (context=trace.set_span_in_context(root))
+            llm  -&gt; 이름 &#x27;chat {model}&#x27;, kind CLIENT, 속성 operation=chat, gen_ai.provider.name=azure.ai.openai,
+                    gen_ai.request.model, gen_ai.usage.input_tokens, gen_ai.usage.output_tokens
+            tool -&gt; 이름 &#x27;execute_tool {name}&#x27;, kind INTERNAL, 속성 operation=execute_tool, gen_ai.tool.name, gen_ai.tool.call.id
+            그 밖(gate) -&gt; 이름 &#x27;{kind} {name}&#x27;, 속성 myagent.step.kind
+    TODO 3: error 가 있으면 error.type 속성 + set_status(Status(StatusCode.ERROR, ...))
+    TODO 4: 각 span 은 end(end_time=ns(step[&quot;end_ms&quot;])), 뿌리는 마지막에 end(end_time=ns(run[&quot;end_ms&quot;]))
+    &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO: export_run() 을 채우세요&quot;)
+
+
+def check(spans):
+    by = {s.name: s for s in spans}
+    root = next((s for s in spans if s.parent is None), None)
+    tool_err = [s for s in spans if s.name == &quot;execute_tool search_spec&quot; and s.status.status_code == StatusCode.ERROR]
+    tests = [
+        (&quot;span 6개&quot;, len(spans) == 6),
+        (&quot;뿌리 이름&quot;, root is not None and root.name == &quot;invoke_workflow spec-helper&quot;),
+        (&quot;자식 5개가 모두 뿌리 아래&quot;, root is not None and all(s.parent and s.parent.span_id == root.context.span_id
+                                                    for s in spans if s is not root)),
+        (&quot;chat 은 CLIENT&quot;, by.get(&quot;chat demo-large&quot;) is not None and by[&quot;chat demo-large&quot;].kind == SpanKind.CLIENT),
+        (&quot;토큰 속성&quot;, by.get(&quot;chat demo-large&quot;) is not None and by[&quot;chat demo-large&quot;].attributes.get(&quot;gen_ai.usage.input_tokens&quot;) == 640),
+        (&quot;도구 오류 1건 표시&quot;, len(tool_err) == 1 and tool_err[0].attributes.get(&quot;error.type&quot;) == &quot;not_found&quot;),
+        (&quot;뿌리 길이 4120ms&quot;, root is not None and (root.end_time - root.start_time) == 4120 * 1_000_000),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+
 
 if __name__ == &quot;__main__&quot;:
-    export([Step(&quot;llm&quot;, &quot;plan&quot;, 820), Step(&quot;tool&quot;, &quot;search_spec&quot;, 140),
-            Step(&quot;llm&quot;, &quot;write&quot;, 1900), Step(&quot;gate&quot;, &quot;human_approval&quot;, 0)])
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    run = json.loads((DATA / &quot;w3_run.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    try:
+        export_run(run, provider.get_tracer(&quot;spec-helper&quot;))
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+    check(exporter.get_finished_spans())
 </code></pre></div>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>span 6개, 뿌리 이름 invoke_workflow spec-helper, 뿌리 길이 4120ms</li><li>chat span은 CLIENT, 나머지는 INTERNAL</li><li>도구 오류 span 1개에 error.type=not_found</li></ul></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 뿌리를 <code>start_span</code>으로 만들고 <code>trace.set_span_in_context(root)</code>를 자식의 context로 넘기는 것이 부모-자식 관계의 핵심입니다. 시각은 모두 <code>start_time</code>/<code>end_time</code>으로 넣었기 때문에 데이터의 ms 값과 span 길이가 같게 나옵니다. trace_id는 실행할 때마다 바뀝니다.</p>
+<div class="sub-h">실행 결과 (실제로 돌린 출력)</div><div class="runline">$ <code>python solutions/w3_otel_export.py</code></div><pre class="out">span 6개, trace_id (실행마다 다름)
+invoke_workflow spec-helper      INTERNAL   4120ms
+  chat demo-mini                   CLIENT      600ms
+  execute_tool search_spec         INTERNAL    140ms  [ERROR not_found]
+  execute_tool search_spec         INTERNAL    130ms
+  chat demo-large                  CLIENT     2990ms
+  gate human_approval              INTERNAL    200ms
+입력 토큰 합 860, 출력 토큰 합 192</pre>
+<div class="sub-h">풀이 코드</div><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/w3_otel_export.py" target="_blank" rel="noopener"><code>solutions/w3_otel_export.py</code></a> · <a href="solutions/w3_otel_export.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;3주 풀이: 실행 기록 1건을 OpenTelemetry GenAI 규약 span으로 내보내기. 데이터는 가짜(FAKE)입니다.
+준비: pip install opentelemetry-sdk   (사내에서는 승인된 패키지 경로로)
+실행: python solutions/w3_otel_export.py
+&quot;&quot;&quot;
+import json
+import pathlib
+
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from opentelemetry.trace import SpanKind, Status, StatusCode
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+# 규약 이름은 한곳에 모아 둔다 (규약이 바뀌면 여기만 고침)
+OP = &quot;gen_ai.operation.name&quot;
+PROVIDER = &quot;gen_ai.provider.name&quot;
+REQ_MODEL = &quot;gen_ai.request.model&quot;
+IN_TOK = &quot;gen_ai.usage.input_tokens&quot;
+OUT_TOK = &quot;gen_ai.usage.output_tokens&quot;
+AGENT = &quot;gen_ai.agent.name&quot;
+CONV = &quot;gen_ai.conversation.id&quot;
+TOOL = &quot;gen_ai.tool.name&quot;
+TOOL_CALL = &quot;gen_ai.tool.call.id&quot;
+ERROR_TYPE = &quot;error.type&quot;
+
+BASE_NS = 1_767_225_600_000_000_000  # 기준 시각 (임의의 고정값)
 
 
-<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
+def ns(ms):
+    return BASE_NS + ms * 1_000_000
+
+
+def export_run(run, tracer):
+    # 앱 코드가 흐름을 정하는 고정 파이프라인이면 invoke_workflow, LLM이 도구 호출 흐름을 정하면 invoke_agent
+    root = tracer.start_span(f&quot;invoke_workflow {run[&#x27;workflow&#x27;]}&quot;, kind=SpanKind.INTERNAL,
+                             start_time=ns(run[&quot;start_ms&quot;]),
+                             attributes={OP: &quot;invoke_workflow&quot;, AGENT: run[&quot;workflow&quot;],
+                                         CONV: run[&quot;conversation_id&quot;]})
+    ctx = trace.set_span_in_context(root)
+    for s in run[&quot;steps&quot;]:
+        if s[&quot;kind&quot;] == &quot;llm&quot;:
+            name, kind = f&quot;chat {s[&#x27;model&#x27;]}&quot;, SpanKind.CLIENT
+            attrs = {OP: &quot;chat&quot;, PROVIDER: &quot;azure.ai.openai&quot;, REQ_MODEL: s[&quot;model&quot;],
+                     IN_TOK: s[&quot;input_tokens&quot;], OUT_TOK: s[&quot;output_tokens&quot;], &quot;myagent.step&quot;: s[&quot;name&quot;]}
+        elif s[&quot;kind&quot;] == &quot;tool&quot;:
+            name, kind = f&quot;execute_tool {s[&#x27;name&#x27;]}&quot;, SpanKind.INTERNAL
+            attrs = {OP: &quot;execute_tool&quot;, TOOL: s[&quot;name&quot;], TOOL_CALL: s[&quot;call_id&quot;]}
+        else:  # 규약에 없는 단계는 내 접두어로
+            name, kind = f&quot;{s[&#x27;kind&#x27;]} {s[&#x27;name&#x27;]}&quot;, SpanKind.INTERNAL
+            attrs = {&quot;myagent.step.kind&quot;: s[&quot;kind&quot;]}
+        sp = tracer.start_span(name, context=ctx, kind=kind, start_time=ns(s[&quot;start_ms&quot;]), attributes=attrs)
+        if s.get(&quot;error&quot;):
+            sp.set_attribute(ERROR_TYPE, s[&quot;error&quot;])
+            sp.set_status(Status(StatusCode.ERROR, s[&quot;error&quot;]))
+        sp.end(end_time=ns(s[&quot;end_ms&quot;]))
+    root.end(end_time=ns(run[&quot;end_ms&quot;]))
+
+
+def main():
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    tracer = provider.get_tracer(&quot;spec-helper&quot;)
+
+    run = json.loads((DATA / &quot;w3_run.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    export_run(run, tracer)
+
+    spans = exporter.get_finished_spans()
+    root = next(s for s in spans if s.parent is None)
+    print(f&quot;span {len(spans)}개, trace_id {root.context.trace_id:032x}&quot;)
+    for s in sorted(spans, key=lambda x: x.start_time):
+        depth = &quot;  &quot; if s.parent else &quot;&quot;
+        ms = (s.end_time - s.start_time) / 1e6
+        err = f&quot;  [ERROR {s.attributes.get(ERROR_TYPE)}]&quot; if s.status.status_code == StatusCode.ERROR else &quot;&quot;
+        print(f&quot;{depth}{s.name:&lt;32} {s.kind.name:&lt;8} {ms:&gt;6.0f}ms{err}&quot;)
+    total_in = sum(s.attributes.get(IN_TOK, 0) for s in spans)
+    total_out = sum(s.attributes.get(OUT_TOK, 0) for s in spans)
+    print(f&quot;입력 토큰 합 {total_in}, 출력 토큰 합 {total_out}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div>
+</div></details>
+
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
 <div class="card">
-<div class="progress-head" data-progress="w3"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
-<ul class="checklist" data-checklist="w3"><li><label><input type="checkbox"><span class="ck-t"><span>trace, span, attribute, 부모-자식 관계를 그림으로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>gen_ai.operation.name 값 네 가지 이상(chat, invoke_agent, execute_tool, retrieval …)을 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>프롬프트·답 내용이 기본으로 기록되지 않는 이유와 켜는 방법이 라이브러리마다 다르다는 걸 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>규약이 Development 단계라 속성 이름이 바뀔 수 있음을 알고, 버전을 고정하는 이유를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>규약에 없는 내 단계는 내 접두어 속성으로 남기는 법을 안다</span><small>예: myagent.step.kind</small></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>시작 코드를 내 기록 형식으로 바꿔 돌려 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<div class="progress-head" data-progress="ck"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="w3:ck1"><span class="ck-t"><span>trace, span, attribute, 부모-자식 관계를 그림으로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w3:ck2"><span class="ck-t"><span>gen_ai.operation.name 값 네 가지 이상(chat, invoke_agent, execute_tool, retrieval …)을 안다</span></span></label></li><li><label><input type="checkbox" data-key="w3:ck3"><span class="ck-t"><span>프롬프트·답 내용이 기본으로 기록되지 않는 이유와 켜는 방법이 라이브러리마다 다르다는 걸 안다</span></span></label></li><li><label><input type="checkbox" data-key="w3:ck4"><span class="ck-t"><span>규약이 Development 단계라 속성 이름이 바뀔 수 있음을 알고, 버전을 고정하는 이유를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w3:ck5"><span class="ck-t"><span>규약에 없는 내 단계는 내 접두어 속성으로 남기는 법을 안다</span><small>예: myagent.step.kind</small></span></label></li><li><label><input type="checkbox" data-key="w3:ck6"><span class="ck-t"><span>시작 코드를 내 기록 형식으로 바꿔 돌려 봤다</span><small>이 주의 실습 결과</small></span></label></li></ul>
 <p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w3">이 주 체크 지우기</button></p>
 </div>
-
-<h2><span class="h-num">4</span>확인 문제</h2>
+<h3>확인 문제</h3>
 <p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
-<div class="quiz" data-quiz="w3"><details><summary><span class="qn">Q1</span><span class="q">span 이름 'chat gpt-4o'는 어떤 규칙으로 만들어졌나?</span><span class="chev">›</span></summary><div class="ans"><p>GenAI 추론 span은 <b>{operation} {model}</b> 형식입니다. operation은 gen_ai.operation.name 값(chat), 뒤는 요청한 모델 이름입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">agent 한 번 실행, 그 안의 LLM 호출 2번, 도구 호출 1번. span 트리를 그려 보자.</span><span class="chev">›</span></summary><div class="ans"><p><code>invoke_agent</code>가 뿌리(부모)이고, 그 아래 자식으로 <code>chat</code> 두 개와 <code>execute_tool</code> 하나가 실행 순서대로 달립니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">회사 데이터로 tracing할 때 프롬프트·답 내용을 기록할지 정하는 기준은?</span><span class="chev">›</span></summary><div class="ans"><p>내용에는 개인정보·사내 정보가 들어가기 쉬워서 규약은 기본으로 끕니다. 개발·검증 환경에서는 켜서 원인을 찾고, 운영에서는 끄거나 가린 상태로 두며, 켜더라도 기록은 사내 서버에만 둡니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">GenAI 규약이 아직 Development 단계라는 건 실무에서 무엇을 뜻하나?</span><span class="chev">›</span></summary><div class="ans"><p>속성 이름이나 구조가 바뀔 수 있다는 뜻입니다. 쓰는 계측 라이브러리 버전을 고정하고, 내 코드에서 규약 이름을 한곳(표나 상수)에 모아 두면 바뀔 때 고치기 쉽습니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">콘솔에 span이 찍혔는데 시간이 모두 0에 가깝다. 왜 그럴까?</span><span class="chev">›</span></summary><div class="ans"><p>이미 끝난 기록을 나중에 span으로 옮기면 span이 열리고 닫히는 순간이 실제 실행 시간과 다릅니다. 실제로는 각 단계를 <b>실행할 때</b> span을 열고 닫아야 시간이 제대로 남습니다. 시작 코드는 연습용이라 걸린 시간을 속성으로 따로 붙였습니다.</p></div></details></div>
+<div class="quiz" data-quiz="w3"><details><summary><span class="qn">Q1</span><span class="q">span 이름 'chat gpt-4o'는 어떤 규칙으로 만들어졌나?</span><span class="chev">›</span></summary><div class="ans"><p>GenAI 추론 span은 <b>{operation} {model}</b> 형식입니다. operation은 gen_ai.operation.name 값(chat), 뒤는 요청한 모델 이름입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">agent 한 번 실행, 그 안의 LLM 호출 2번, 도구 호출 1번. span 트리를 그려 보자.</span><span class="chev">›</span></summary><div class="ans"><p><code>invoke_agent</code>가 뿌리(부모)이고, 그 아래 자식으로 <code>chat</code> 두 개와 <code>execute_tool</code> 하나가 실행 순서대로 달립니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">회사 데이터로 tracing할 때 프롬프트·답 내용을 기록할지 정하는 기준은?</span><span class="chev">›</span></summary><div class="ans"><p>내용에는 개인정보·사내 정보가 들어가기 쉬워서 규약은 기본으로 끕니다. 개발·검증 환경에서는 켜서 원인을 찾고, 운영에서는 끄거나 가린 상태로 두며, 켜더라도 기록은 사내 서버에만 둡니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">GenAI 규약이 아직 Development 단계라는 건 실무에서 무엇을 뜻하나?</span><span class="chev">›</span></summary><div class="ans"><p>속성 이름이나 구조가 바뀔 수 있다는 뜻입니다. 쓰는 계측 라이브러리 버전을 고정하고, 내 코드에서 규약 이름을 한곳(표나 상수)에 모아 두면 바뀔 때 고치기 쉽습니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">콘솔에 span이 찍혔는데 시간이 모두 0에 가깝다. 왜 그럴까?</span><span class="chev">›</span></summary><div class="ans"><p>이미 끝난 기록을 나중에 span으로 옮기면 span이 열리고 닫히는 순간이 실제 실행 시간과 다릅니다. 실제로는 각 단계를 <b>실행할 때</b> span을 열고 닫아야 시간이 제대로 남습니다. 시작 코드는 연습용이라 걸린 시간을 속성으로 따로 붙였습니다.</p></div></details><details><summary><span class="qn">Q6</span><span class="q">plain Python으로 '분류 → 조회 → 작성'을 정해 둔 agent의 뿌리 span에는 invoke_agent와 invoke_workflow 중 무엇이 맞나?</span><span class="chev">›</span></summary><div class="ans"><p><b>invoke_workflow</b>입니다. 규약은 앱 코드가 흐름을 정하면 invoke_workflow, LLM이 도구 호출로 흐름을 끌고 가면 invoke_agent를 쓰라고 합니다.</p></div></details></div>
 
-<h2><span class="h-num">5</span>내 메모</h2>
-<textarea class="note" data-note="w3" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<h3>내 메모</h3>
+<textarea class="note" data-note="w3" placeholder="이번 주에 막힌 점, 알게 된 점, 회사 agent에 적용할 것"></textarea>
 <div class="saved" data-saved="w3"></div>
+
+<h2><span class="h-num">📚</span>출처와 더 읽기</h2>
+<div class="card"><ul class="srcs"><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">OpenTelemetry semantic-conventions-genai 저장소 (invoke_agent, execute_tool, inference span 문서와 평가 결과 이벤트)</a></li><li><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">Dash0: OpenTelemetry GenAI semantic conventions explained</a></li><li><a href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">OpenTelemetry Python: Getting Started by Example</a></li></ul>
+<p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
 <div class="pager"><a href="w2.html"><small>← 이전</small>2주 강좌로 전체 흐름 보기</a><a class="next" href="w4.html"><small>다음 →</small>4주 Tracing 도구 쓰기</a></div>
 
 </main>
-<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

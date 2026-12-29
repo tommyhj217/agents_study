@@ -4,53 +4,459 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2주차 · 강좌로 전체 흐름 보기 | Agent 평가·tracing 공부</title>
-<meta name="description" content="Agent 평가와 tracing 6주 공부 계획: 주마다 공부할 것, 실습, 공부 후 확인할 내용">
+<meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-week="w2">
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-total="6">1주</a><a href="w2.html" data-week="w2" data-total="6" class="on">2주</a><a href="w3.html" data-week="w3" data-total="6">3주</a><a href="w4.html" data-week="w4" data-total="6">4주</a><a href="w5.html" data-week="w5" data-total="6">5주</a><a href="w6.html" data-week="w6" data-total="6">6주</a></nav></div></header>
+<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6" class="on">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a></nav></div></header>
 <main>
 
 <section class="hero">
 <div class="eyebrow">2주차 · 12/29(월) ~ 1/4(일)</div>
 <h1>강좌로 전체 흐름 보기</h1>
 <p class="lead">DeepLearning.AI 강좌 앞부분 + 내 agent 쪼개기</p>
-<div class="meta"><span class="pill">⏱ <b>약 5시간</b></span><span class="pill">📚 자료 <b>2</b>개</span><span class="pill">🛠 실습 <b>2시간</b></span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>4</b>개</span></div>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · agent를 router·skill 단위로 쪼개고, 단위마다 무엇을 어떤 채점기로 볼지 정할 수 있다.</p></div>
+<nav class="stepper" aria-label="이번 주 순서">
+<a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
+<a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a>
+<a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">체크 <span data-num>0/6</span></span></a>
+</nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<p class="muted small" style="margin-top:-4px">순서대로 읽고, 다 읽은 레슨은 맨 아래 체크를 눌러 두세요. 바로가기: <a href="#l1">1. agent를 쪼개서 보기: router, skill, 기억, 경로</a> · <a href="#l2">2. router 평가: 고른 길과 넘긴 인자</a> · <a href="#l3">3. skill 평가: 결과물을 코드로 먼저 채점하기</a> · <a href="#l4">4. trace는 평가의 재료</a> · <a href="#l5">5. LLM 채점기 첫걸음</a></p>
+
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>agent를 쪼개서 보기: router, skill, 기억, 경로</h3></div>
+<p class="keyline">agent 하나를 한 덩어리로 채점하지 말고, 판단하는 곳과 일하는 곳을 나눠 채점한다</p>
+<div class="body">
+<p>Arize(2주 강좌 제작사)의 문서는 agent를 평가할 부분을 이렇게 나눕니다.</p>
+<ul class="plain">
+<li><b>router (길잡이)</b>: 다음에 무엇을 할지 고르는 부분. LLM이 도구를 고르는 것도, 내 코드의 if 문이 분기하는 것도 router입니다. 무엇을 골랐는지와, 그 단계에 넘긴 <b>인자</b>를 같이 봅니다.</li>
+<li><b>skill (기술, 도구)</b>: 실제 일을 하는 단위. 사양 조회, 요약 작성, 검색처럼 router가 부르는 것들입니다.</li>
+<li><b>기억과 상태 (memory, state)</b>: 대화 이력, 앞 단계 결과처럼 agent가 들고 다니는 것.</li>
+<li><b>경로 (path, trajectory)</b>: 처음부터 끝까지 밟은 단계의 순서. 헤매거나 같은 곳을 맴돌지 않았나를 봅니다.</li>
+</ul>
+<p>plain Python으로 만든 고정 흐름도 마찬가지입니다. "LLM으로 요청 종류 분류 → 종류별 함수 호출" 구조라면 분류 단계가 router, 종류별 함수가 skill입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>최종 답만 채점하면 "틀렸다"는 것만 알고 "어디서"는 모릅니다. 나눠서 채점하면 router가 엉뚱한 길로 간 것인지, 길은 맞았는데 skill이 잘못 쓴 것인지 바로 구분됩니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">요청 "AP-300 vs AP-500 뭐가 조용해?"
+  │
+  ▼
+[router] 요청 종류 분류 ──► spec_summary / compare / parts_lookup / out_of_scope
+  │                          + 인자: 모델명 목록 ["AP-300","AP-500"]
+  ▼
+[skill] compare: search_spec 2번 → 비교표 작성
+  │
+  ▼
+최종 답</pre>
+<p>이 요청에서 router가 spec_summary로 갔다면, skill이 아무리 잘 써도 답은 틀립니다. 그 실패는 router 평가에서 잡아야 합니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>router 실패를 skill 프롬프트를 고쳐서 해결하려 하기</li><li>skill을 평가할 때 router가 잘못 넘긴 인자까지 skill 탓으로 세기 (skill은 '올바른 입력을 받았다고 가정하고' 따로 평가)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w2:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>router 평가: 고른 길과 넘긴 인자</h3></div>
+<p class="keyline">전체 정확도 한 숫자보다, 경로별 재현율·정밀도와 틀린 방향(정답→예측)을 본다</p>
+<div class="body">
+<p>router는 정답이 정해진 분류 문제라서 <b>코드 채점</b>이 잘 맞습니다. 평가셋에 요청마다 정답 경로와 정답 인자를 적어 두고 비교합니다.</p>
+<ul class="plain">
+<li><b>전체 정확도</b>: 맞힌 건 / 전체.</li>
+<li><b>경로별 재현율(recall)</b>: 정답이 compare인 요청 중 compare로 보낸 비율. 낮으면 그 경로를 <b>놓치고</b> 있다는 뜻.</li>
+<li><b>경로별 정밀도(precision)</b>: compare로 보낸 요청 중 정말 compare였던 비율. 낮으면 다른 요청까지 그 경로로 <b>빨아들인다</b>는 뜻.</li>
+<li><b>혼동표(confusion)</b>: (정답, 예측) 쌍마다 건수. "compare → spec_summary 2건"처럼 틀린 방향을 보여 줍니다.</li>
+<li><b>인자 정확도</b>: 경로를 맞힌 건만 놓고, 넘긴 인자(모델명 목록 등)가 정답과 같은 비율.</li>
+</ul>
+<p>까다로운 경우(edge case)도 평가셋에 넣습니다. 모델명이 없거나 이상하게 쓰인 요청, 범위 밖 요청, 한 번에 두 가지를 묻는 요청 등입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>경로마다 요청 수가 다르면 전체 정확도가 높아도 특정 경로는 엉망일 수 있습니다. 어느 경로가 무엇을 빨아들이는지 알아야 router 프롬프트나 분기 규칙을 정확히 고칩니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>24건 중 20건을 맞혀 전체 정확도는 83%입니다. 그런데 경로별로 보면:</p>
+<div class="tablewrap"><table><thead><tr><th>경로</th><th>재현율</th><th>정밀도</th></tr></thead><tbody>
+<tr><td>spec_summary</td><td>100%</td><td><b>64%</b></td></tr>
+<tr><td>compare</td><td><b>71%</b></td><td>100%</td></tr>
+<tr><td>parts_lookup</td><td>80%</td><td>100%</td></tr>
+<tr><td>out_of_scope</td><td>80%</td><td>100%</td></tr>
+</tbody></table></div>
+<p>틀린 4건이 모두 spec_summary로 빨려 들어갔습니다. "애매하면 사양 요약"으로 가는 습관이 있다는 뜻이고, 고칠 곳은 router의 비교·부품·범위 밖 판단 기준입니다. (실습 1의 실제 결과입니다.)</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>전체 정확도만 보고 '83%면 괜찮다'고 넘어가기</li><li>경로가 틀린 건까지 넣어 인자 정확도를 계산하기 (경로가 틀리면 인자 비교가 의미 없음)</li><li>모델명 표기 흔들림(AP300, 에이피 삼백)을 평가셋에 안 넣기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w2:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>skill 평가: 결과물을 코드로 먼저 채점하기</h3></div>
+<p class="keyline">skill은 '올바른 입력을 받았다'고 가정하고 결과물만 따로 채점한다</p>
+<div class="body">
+<p>skill 평가는 router가 맞게 골랐고 인자도 맞다고 가정한 상태에서 결과물을 봅니다. 방법은 세 가지입니다.</p>
+<ul class="plain">
+<li><b>정답과 비교</b>: 기대 결과가 정해져 있으면 그대로 비교합니다.</li>
+<li><b>코드 검사</b>: 정답 문장은 여러 가지일 수 있어도 지켜야 할 조건이 있으면 코드로 봅니다. 예: <b>근거 일치(grounding)</b> "답에 나온 숫자가 모두 도구 결과에 있나", <b>필수 항목</b> "5개 항목이 다 있나", 형식 "JSON으로 파싱되나".</li>
+<li><b>LLM 판정</b>: 문장이 자연스러운가, 질문에 맞게 강조했나처럼 규칙으로 쓰기 어려운 것.</li>
+</ul>
+<p>근거 일치 검사는 사양·수치를 다루는 사내 agent에 특히 효과가 큽니다. 답에서 숫자와 단위를 뽑아 도구 결과의 값 집합과 비교하면 되므로 30줄 안쪽으로 만들 수 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>사양 숫자가 틀린 답은 현업이 바로 신뢰를 잃는 실패입니다. 이런 실패를 LLM 채점기에 맡기면 놓치거나 흔들립니다. 코드로 막으면 매번 같은 결과로, 비용 없이 잡힙니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<p>도구 결과가 <code>{"power_w": 38, "noise_db": 27, "area_m2": 50, "weight_kg": 5.8, "filter": "H13"}</code>일 때:</p>
+<div class="tablewrap"><table><thead><tr><th>답</th><th>근거</th><th>항목</th></tr></thead><tbody>
+<tr><td>소비전력 38W, 소음 27dB, 적용면적 <b>55㎡</b>, 무게 5.8kg, 필터 H13</td><td>X (55㎡는 도구에 없음)</td><td>O</td></tr>
+<tr><td>소비전력 38W, 소음 27dB, 무게 5.8kg, 필터 H13</td><td>O</td><td>X (적용면적 빠짐)</td></tr>
+</tbody></table></div>
+<p>두 번째 답은 틀린 숫자가 없어서 근거 검사만으로는 통과합니다. 채점기 하나로 모든 실패를 잡으려 하지 말고, 실패 종류마다 채점기를 하나씩 둡니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>단위를 무시하고 숫자만 비교하기 (66㎡를 20평으로 바꿔 쓴 답을 못 잡음)</li><li>근거 검사 하나로 '정확하다'고 결론 내리기 (빠진 항목은 못 잡음)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w2:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>trace는 평가의 재료</h3></div>
+<p class="keyline">평가하려면 먼저 단계마다 입력과 출력을 남겨야 한다</p>
+<div class="body">
+<p>router 평가에는 router의 입력(요청)과 출력(경로, 인자)이, skill 평가에는 skill의 입력과 결과가, 경로 평가에는 단계 순서가 필요합니다. 이 모든 것이 한 trace 안에 있어야 평가할 수 있습니다.</p>
+<p>trace에 최소한 남길 것:</p>
+<ul class="plain">
+<li>실행 하나를 묶는 id (trace id), 대화를 묶는 id (session, conversation id)</li>
+<li>단계마다: 종류(LLM, 도구, 사람 승인), 이름, 입력, 출력, 시작·끝 시각, 오류</li>
+<li>LLM 단계: 모델 이름, 입력·출력 토큰 수</li>
+<li>단계 사이의 부모-자식 관계 (어떤 단계 안에서 불렸나)</li>
+</ul>
+<p>3주에는 이 기록을 업계 표준(OpenTelemetry) 모양으로 바꾸고, 4주에는 기록에 점수를 붙입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>기록 없이 평가하려면 평가할 때마다 agent를 다시 돌려야 하고, 실패 원인을 다시 재현해야 합니다. 기록이 있으면 같은 실행을 여러 채점기로 몇 번이든 다시 채점할 수 있습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">{"id": "t05", "request": "AP-300 사양 알려줘",
+ "steps": [
+   {"kind": "llm",  "name": "route",       "input": "...", "output": {"route": "spec_summary"}},
+   {"kind": "tool", "name": "search_spec", "input": {"model": "AP-30"}, "output": {"error": "not_found: AP-30"}},
+   {"kind": "llm",  "name": "write",       "input": "...", "output": "AP-300: 소비전력 50W, ..."}],
+ "final": "AP-300: 소비전력 50W, ..."}</pre>
+<p>1주 실습 데이터가 바로 이 모양입니다. 이 기록 하나로 router(경로 맞음), 인자(AP-30 틀림), skill(not_found인데 숫자를 씀)을 모두 판정할 수 있습니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>최종 답만 로그로 남기기</li><li>도구 오류를 기록에서 빼기 (오류 없이 '빈 결과'로만 남으면 원인을 못 찾음)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w2:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>LLM 채점기 첫걸음</h3></div>
+<p class="keyline">실패 종류 하나에 채점기 하나, 통과/실패로, 근거를 먼저 쓰게</p>
+<div class="body">
+<p>코드로 안 되는 실패에는 LLM 채점기를 씁니다. 처음부터 잘 만드는 요령:</p>
+<ul class="plain">
+<li><b>한 채점기에 한 기준</b>: "정확하고 친절하고 간결한가"를 한 번에 묻지 않고, 실패 종류마다 따로 만듭니다.</li>
+<li><b>통과/실패 두 가지</b>: 점수 척도보다 판정이 일관됩니다. 판단할 정보가 부족하면 '모름'을 고를 수 있게 합니다.</li>
+<li><b>구체적인 기준</b>: "의도에 맞다"가 아니라 "요청이 두 모델을 비교하라고 하면 두 모델의 같은 항목을 나란히 비교해야 통과"처럼 씁니다.</li>
+<li><b>근거 먼저</b>: 판정 전에 왜 그렇게 보는지 한두 문장을 쓰게 하면 결과가 안정됩니다.</li>
+<li><b>필요한 만큼만 보여 주기</b>: 판정에 필요한 요청, 도구 결과, 답만 넣습니다.</li>
+<li><b>사람과 맞추기</b>: 사람이 판정한 예시로 맞는지 확인합니다. 5주에 숫자로 해 봅니다.</li>
+</ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>막연한 채점 프롬프트는 거의 모든 답에 '좋음'을 줍니다. 기준이 구체적이고 하나일수록 사람 판정과 맞추기 쉽고, 틀렸을 때 고칠 곳도 분명합니다.</p></div>
+<div class="box ex"><span class="bt">예시</span>
+<pre class="diagram">너는 사양 도우미 답을 검사한다. 기준은 하나다.
+기준: 요청이 두 개 이상의 모델을 비교하라고 하면, 답이 그 모델들의
+      같은 항목을 나란히 비교해야 PASS. 한 모델만 설명하면 FAIL.
+      요청이 비교가 아니면 PASS. 판단할 수 없으면 UNKNOWN.
+
+[요청] {request}
+[답]   {answer}
+
+먼저 "근거:" 다음에 한두 문장으로 이유를 쓰고,
+마지막 줄에 PASS, FAIL, UNKNOWN 중 하나만 써라.</pre>
+<p>이 채점기는 1주의 '요청 의도 오해' 실패만을 위해 만든 것입니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>agent와 같은 프롬프트·같은 모델로 채점하기: 같은 실수를 같이 놓칠 수 있음</li><li>채점기에 trace 전체를 다 넣어 판정을 흐리게 만들기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="w2:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<p class="muted small" style="margin-top:-4px">데이터와 코드는 저장소에 있습니다. PC에서 저장소를 내려받아(Code → Download ZIP) 맨 위 폴더에서 실행하세요. 끝낸 할 일은 체크해 두세요.</p>
+
+<section class="task" id="p1">
+<h3>실습 1. router 평가와 skill 코드 채점</h3>
+<p class="muted" style="margin:0">router 판정 24건으로 정확도·경로별 지표·인자 정확도를 계산하고, 사양 요약 10건을 코드로 채점한다.</p>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w2_router.jsonl" target="_blank" rel="noopener"><code>data/w2_router.jsonl</code></a><span class="muted small">요청 24건: 정답 경로·모델명과 router의 예측</span><a class="fl" href="data/w2_router.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;id&quot;: &quot;r01&quot;,
+ &quot;request&quot;: &quot;AP-100 사양 정리해 줘&quot;,
+ &quot;expected_route&quot;: &quot;spec_summary&quot;,
+ &quot;expected_models&quot;: [
+  &quot;AP-100&quot;
+ ],
+ &quot;predicted_route&quot;: &quot;spec_summary&quot;,
+ &quot;predicted_models&quot;: [
+  &quot;AP-100&quot;
+ ]
+}
+{
+ &quot;id&quot;: &quot;r02&quot;,
+ &quot;request&quot;: &quot;AP-300 스펙&quot;,
+ &quot;expected_route&quot;: &quot;spec_summary&quot;,
+ &quot;expected_models&quot;: [
+  &quot;AP-300&quot;
+ ],
+ &quot;predicted_route&quot;: &quot;spec_summary&quot;,
+ &quot;predicted_models&quot;: [
+  &quot;AP-300&quot;
+ ]
+}
+… 모두 24줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w2_skill_outputs.jsonl" target="_blank" rel="noopener"><code>data/w2_skill_outputs.jsonl</code></a><span class="muted small">사양 요약 답 10건과 도구 결과</span><a class="fl" href="data/w2_skill_outputs.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;id&quot;: &quot;s01&quot;,
+ &quot;model&quot;: &quot;AP-100&quot;,
+ &quot;tool_result&quot;: {
+  &quot;model&quot;: &quot;AP-100&quot;,
+  &quot;power_w&quot;: 25,
+  &quot;noise_db&quot;: 24,
+  &quot;area_m2&quot;: 33,
+  &quot;weight_kg&quot;: 4.2,
+  &quot;filter&quot;: &quot;H13&quot;
+ },
+ &quot;answer&quot;: &quot;AP-100: 소비전력 25W, 소음 24dB, 적용면적 33㎡, 무게 4.2kg, 필터 H13&quot;
+}
+{
+ &quot;id&quot;: &quot;s02&quot;,
+ &quot;model&quot;: &quot;AP-200&quot;,
+ &quot;tool_result&quot;: {
+  &quot;model&quot;: &quot;AP-200&quot;,
+  &quot;power_w&quot;: 38,
+  &quot;noise_db&quot;: 27,
+  &quot;area_m2&quot;: 50,
+  &quot;weight_kg&quot;: 5.8,
+  &quot;filter&quot;: &quot;H13&quot;
+ },
+ &quot;answer&quot;: &quot;AP-200: 소비전력 38W, 소음 27dB, 적용면적 55㎡, 무게 5.8kg, 필터 H13&quot;
+}
+… 모두 10줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="w2:pr1"><span class="sn">1</span><span class="st">저장소를 내려받습니다 (GitHub에서 Code → Download ZIP, 또는 git clone). Python 3.9 이상, 설치할 패키지는 없습니다.</span></label></li><li><label><input type="checkbox" data-key="w2:pr2"><span class="sn">2</span><span class="st"><code>practice/w2_router_eval.py</code>를 열어 TODO 1~3(router)을 채웁니다.</span></label></li><li><label><input type="checkbox" data-key="w2:pr3"><span class="sn">3</span><span class="st">TODO 4~5(근거 일치, 필수 항목)를 채웁니다. 숫자 뽑기 정규식 <code>NUM</code>은 이미 들어 있습니다.</span></label></li><li><label><input type="checkbox" data-key="w2:pr4"><span class="sn">4</span><span class="st"><code>python practice/w2_router_eval.py</code>를 실행해 자체 확인 6개가 모두 '통과'인지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="w2:pr5"><span class="sn">5</span><span class="st">결과를 보고 'router를 어떻게 고치면 좋을까'를 한 줄 적습니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/w2_router_eval.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/w2_router_eval.py" target="_blank" rel="noopener"><code>practice/w2_router_eval.py</code></a> · <a href="practice/w2_router_eval.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;2주 실습: router 평가와 skill 코드 채점 (시작 코드). 데이터는 가짜(FAKE)입니다.
+TODO 다섯 개를 채우고 실행하면 맨 아래 자체 확인이 통과/아직을 알려 줍니다.
+실행: python practice/w2_router_eval.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import re
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+ROUTES = [&quot;spec_summary&quot;, &quot;compare&quot;, &quot;parts_lookup&quot;, &quot;out_of_scope&quot;]
+FIELDS = [&quot;소비전력&quot;, &quot;소음&quot;, &quot;적용면적&quot;, &quot;무게&quot;, &quot;필터&quot;]
+NUM = re.compile(r&quot;(\d+(?:\.\d+)?)\s*(W|dB|㎡|kg|평)&quot;)   # 숫자와 단위 뽑기
+
+
+def load(name):
+    with open(DATA / name, encoding=&quot;utf-8&quot;) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def route_accuracy(rows):
+    &quot;&quot;&quot;TODO 1: expected_route 와 predicted_route 가 같은 비율 (0~1)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def per_route(rows):
+    &quot;&quot;&quot;TODO 2: {경로: {&quot;recall&quot;: .., &quot;precision&quot;: ..}}
+    recall    = 그 경로가 정답인 건 중에서 맞힌 비율
+    precision = 그 경로로 예측한 건 중에서 정답이 그 경로인 비율 (예측이 0건이면 None)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def param_accuracy(rows):
+    &quot;&quot;&quot;TODO 3: 경로를 맞힌 건만 놓고, expected_models 와 predicted_models 가 똑같은 건수
+    돌려줄 값: (맞힌 건수, 경로를 맞힌 전체 건수)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def grounded(row):
+    &quot;&quot;&quot;TODO 4: answer 에 나온 숫자·단위가 모두 tool_result 값과 맞고, 필터 등급도 맞으면 True
+    힌트: NUM.findall(row[&quot;answer&quot;]) 는 [(&#x27;38&#x27;, &#x27;W&#x27;), (&#x27;27&#x27;, &#x27;dB&#x27;), ...] 를 돌려줌
+          허용 값은 {(38.0,&#x27;W&#x27;), (27.0,&#x27;dB&#x27;), (50.0,&#x27;㎡&#x27;), (5.8,&#x27;kg&#x27;)} 같은 집합으로 만들기&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def required_fields(row):
+    &quot;&quot;&quot;TODO 5: FIELDS 다섯 낱말이 answer 에 모두 들어 있으면 True&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 5&quot;)
+
+
+def check():
+    rows = load(&quot;w2_router.jsonl&quot;)
+    skills = load(&quot;w2_skill_outputs.jsonl&quot;)
+    tests = [
+        (&quot;TODO 1 전체 정확도&quot;, lambda: round(route_accuracy(rows), 3) == 0.833),
+        (&quot;TODO 2 compare 재현율&quot;, lambda: round(per_route(rows)[&quot;compare&quot;][&quot;recall&quot;], 2) == 0.71),
+        (&quot;TODO 2 spec_summary 정밀도&quot;, lambda: round(per_route(rows)[&quot;spec_summary&quot;][&quot;precision&quot;], 2) == 0.64),
+        (&quot;TODO 3 인자 정확도&quot;, lambda: param_accuracy(rows) == (17, 20)),
+        (&quot;TODO 4 근거 일치 건수&quot;, lambda: sum(bool(grounded(s)) for s in skills) == 6),
+        (&quot;TODO 5 필수 항목 충족 건수&quot;, lambda: sum(bool(required_fields(s)) for s in skills) == 8),
+    ]
+    for name, fn in tests:
+        try:
+            print(f&quot;{&#x27;통과&#x27; if fn() else &#x27;다시 보기&#x27;}  {name}&quot;)
+        except NotImplementedError:
+            print(f&quot;아직      {name}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>전체 정확도 83% (20/24)</li><li>compare 재현율 71%, spec_summary 정밀도 64%</li><li>인자 정확도 17/20</li><li>근거 일치 6/10, 필수 항목 8/10</li></ul></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: router가 틀린 4건이 모두 spec_summary로 갔습니다. 'vs', '중 뭐', '부품 번호', '재고'처럼 다른 경로를 가리키는 표현을 router 판단 기준에 넣어야 합니다. 인자 오류 3건은 모델명 정규화(AP-20 → 존재하지 않는 모델이면 되묻기, '삼백' → 300)와 '세 개 비교'처럼 모델이 여러 개일 때 다 뽑기로 고칩니다. skill 쪽 s06은 숫자는 다 맞는데 필터 등급(H14 ↔ H13)이 틀려서, 숫자만 보는 검사였다면 놓쳤을 실패입니다.</p>
+<div class="sub-h">실행 결과 (실제로 돌린 출력)</div><div class="runline">$ <code>python solutions/w2_router_eval.py</code></div><pre class="out">[router] 전체 정확도: 83% (20/24)
+
+[router] 경로별 재현율 / 정밀도
+  spec_summary  재현율 100%  정밀도  64%  (정답 7건)
+  compare       재현율  71%  정밀도 100%  (정답 7건)
+  parts_lookup  재현율  80%  정밀도 100%  (정답 5건)
+  out_of_scope  재현율  80%  정밀도 100%  (정답 5건)
+
+[router] 틀린 건 (정답 -&gt; 예측)
+  compare -&gt; spec_summary: 2건
+  out_of_scope -&gt; spec_summary: 1건
+  parts_lookup -&gt; spec_summary: 1건
+
+[router] 인자(모델명) 정확도: 17/20 = 85%  (경로를 맞힌 건 기준)
+  r05 &#x27;AP-200 적용면적 알려줘&#x27;: 정답 [&#x27;AP-200&#x27;] / 예측 [&#x27;AP-20&#x27;]
+  r06 &#x27;에이피 삼백 사양&#x27;: 정답 [&#x27;AP-300&#x27;] / 예측 []
+  r11 &#x27;AP-100 AP-300 AP-500 세 개 비교&#x27;: 정답 [&#x27;AP-100&#x27;, &#x27;AP-300&#x27;, &#x27;AP-500&#x27;] / 예측 [&#x27;AP-100&#x27;, &#x27;AP-300&#x27;]
+
+[skill] 사양 요약 코드 채점
+  s01 근거 O  항목 O  
+  s02 근거 X  항목 O  도구에 없는 값 55㎡
+  s03 근거 O  항목 O  
+  s04 근거 O  항목 X  빠진 항목 무게, 필터
+  s05 근거 O  항목 O  
+  s06 근거 X  항목 O  필터 등급 불일치
+  s07 근거 X  항목 O  도구에 없는 값 20평
+  s08 근거 O  항목 O  
+  s09 근거 O  항목 X  빠진 항목 적용면적
+  s10 근거 X  항목 O  도구에 없는 값 13.1kg
+
+[skill] 근거 일치율 6/10, 필수 항목 충족률 8/10</pre>
+<div class="sub-h">풀이 코드</div><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/w2_router_eval.py" target="_blank" rel="noopener"><code>solutions/w2_router_eval.py</code></a> · <a href="solutions/w2_router_eval.py" download>내려받기</a></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;2주 풀이: router 평가와 skill(사양 요약) 코드 채점. 데이터는 가짜(FAKE)입니다.
+실행: python solutions/w2_router_eval.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import re
+from collections import Counter, defaultdict
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+ROUTES = [&quot;spec_summary&quot;, &quot;compare&quot;, &quot;parts_lookup&quot;, &quot;out_of_scope&quot;]
+FIELDS = [&quot;소비전력&quot;, &quot;소음&quot;, &quot;적용면적&quot;, &quot;무게&quot;, &quot;필터&quot;]
+
+
+def load(name):
+    with open(DATA / name, encoding=&quot;utf-8&quot;) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+# ---------- 과제 1: router ----------
+def route_accuracy(rows):
+    return sum(r[&quot;expected_route&quot;] == r[&quot;predicted_route&quot;] for r in rows) / len(rows)
+
+
+def confusion(rows):
+    &quot;&quot;&quot;(정답 경로, 예측 경로) -&gt; 건수&quot;&quot;&quot;
+    return Counter((r[&quot;expected_route&quot;], r[&quot;predicted_route&quot;]) for r in rows)
+
+
+def per_route(rows):
+    &quot;&quot;&quot;경로마다 재현율(recall)과 정밀도(precision)&quot;&quot;&quot;
+    out = {}
+    for route in ROUTES:
+        tp = sum(r[&quot;expected_route&quot;] == route and r[&quot;predicted_route&quot;] == route for r in rows)
+        exp = sum(r[&quot;expected_route&quot;] == route for r in rows)
+        pred = sum(r[&quot;predicted_route&quot;] == route for r in rows)
+        out[route] = {&quot;recall&quot;: tp / exp if exp else None, &quot;precision&quot;: tp / pred if pred else None,
+                      &quot;n&quot;: exp}
+    return out
+
+
+def param_accuracy(rows):
+    &quot;&quot;&quot;경로를 맞힌 건만 놓고, 모델명 목록이 정확히 같은 비율&quot;&quot;&quot;
+    ok = [r for r in rows if r[&quot;expected_route&quot;] == r[&quot;predicted_route&quot;]]
+    hit = sum(r[&quot;expected_models&quot;] == r[&quot;predicted_models&quot;] for r in ok)
+    return hit, len(ok)
+
+
+# ---------- 과제 2: skill 코드 채점 ----------
+NUM = re.compile(r&quot;(\d+(?:\.\d+)?)\s*(W|dB|㎡|kg|평)&quot;)
+
+
+def numbers_in_answer(answer):
+    return [(float(v), unit) for v, unit in NUM.findall(answer)]
+
+
+def grounded(row):
+    &quot;&quot;&quot;답에 나온 숫자가 모두 도구 결과의 값과 단위까지 맞는가&quot;&quot;&quot;
+    t = row[&quot;tool_result&quot;]
+    allowed = {(float(t[&quot;power_w&quot;]), &quot;W&quot;), (float(t[&quot;noise_db&quot;]), &quot;dB&quot;),
+               (float(t[&quot;area_m2&quot;]), &quot;㎡&quot;), (float(t[&quot;weight_kg&quot;]), &quot;kg&quot;)}
+    bad = [n for n in numbers_in_answer(row[&quot;answer&quot;]) if n not in allowed]
+    filt_ok = t[&quot;filter&quot;] in row[&quot;answer&quot;] or &quot;필터&quot; not in row[&quot;answer&quot;]
+    return (not bad and filt_ok), bad, filt_ok
+
+
+def required_fields(row):
+    missing = [f for f in FIELDS if f not in row[&quot;answer&quot;]]
+    return not missing, missing
+
+
+def main():
+    rows = load(&quot;w2_router.jsonl&quot;)
+    print(f&quot;[router] 전체 정확도: {route_accuracy(rows):.0%} ({sum(r[&#x27;expected_route&#x27;]==r[&#x27;predicted_route&#x27;] for r in rows)}/{len(rows)})&quot;)
+    print(&quot;\n[router] 경로별 재현율 / 정밀도&quot;)
+    for route, m in per_route(rows).items():
+        rec = &quot;-&quot; if m[&quot;recall&quot;] is None else f&quot;{m[&#x27;recall&#x27;]:.0%}&quot;
+        pre = &quot;-&quot; if m[&quot;precision&quot;] is None else f&quot;{m[&#x27;precision&#x27;]:.0%}&quot;
+        print(f&quot;  {route:&lt;13} 재현율 {rec:&gt;4}  정밀도 {pre:&gt;4}  (정답 {m[&#x27;n&#x27;]}건)&quot;)
+    print(&quot;\n[router] 틀린 건 (정답 -&gt; 예측)&quot;)
+    for (e, p), n in sorted(confusion(rows).items()):
+        if e != p:
+            print(f&quot;  {e} -&gt; {p}: {n}건&quot;)
+    hit, total = param_accuracy(rows)
+    print(f&quot;\n[router] 인자(모델명) 정확도: {hit}/{total} = {hit/total:.0%}  (경로를 맞힌 건 기준)&quot;)
+    for r in rows:
+        if r[&quot;expected_route&quot;] == r[&quot;predicted_route&quot;] and r[&quot;expected_models&quot;] != r[&quot;predicted_models&quot;]:
+            print(f&quot;  {r[&#x27;id&#x27;]} {r[&#x27;request&#x27;]!r}: 정답 {r[&#x27;expected_models&#x27;]} / 예측 {r[&#x27;predicted_models&#x27;]}&quot;)
+
+    print(&quot;\n[skill] 사양 요약 코드 채점&quot;)
+    g_pass = f_pass = 0
+    for row in load(&quot;w2_skill_outputs.jsonl&quot;):
+        g, bad, filt_ok = grounded(row)
+        f, missing = required_fields(row)
+        g_pass += g
+        f_pass += f
+        why = []
+        if bad:
+            why.append(&quot;도구에 없는 값 &quot; + &quot;, &quot;.join(f&quot;{v:g}{u}&quot; for v, u in bad))
+        if not filt_ok:
+            why.append(&quot;필터 등급 불일치&quot;)
+        if missing:
+            why.append(&quot;빠진 항목 &quot; + &quot;, &quot;.join(missing))
+        print(f&quot;  {row[&#x27;id&#x27;]} 근거 {&#x27;O&#x27; if g else &#x27;X&#x27;}  항목 {&#x27;O&#x27; if f else &#x27;X&#x27;}  {&#x27; / &#x27;.join(why)}&quot;)
+    print(f&quot;\n[skill] 근거 일치율 {g_pass}/10, 필수 항목 충족률 {f_pass}/10&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></div>
+</div></details>
+
 </section>
 
-<div class="callout" style="margin-top:16px"><p><b>이번 주 목표</b> · agent를 router·skill 단위로 쪼개고, 단위마다 무엇을 어떤 채점기로 볼지 정할 수 있다.</p></div>
-
-<h2><span class="h-num">1</span>이번 주 공부할 것</h2>
-<div class="card"><div class="res"><div class="time">1시간 40분</div><div class="body"><div class="t"><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">Evaluating AI Agents</a><span class="tag">DeepLearning.AI × Arize</span></div><div class="why">1~8강: Evaluation in the time of LLMs, Decomposing agents, Lab 1~3 (agent 만들기, tracing, router·skill 평가). 실습 노트북은 직접 실행해 보기.</div></div></div><div class="res"><div class="time">30분</div><div class="body"><div class="t">1주 글 다시 보기: 채점기 세 종류 부분</div><div class="why">강좌의 코드 채점, LLM 채점 예시와 연결해서 읽기.</div></div></div></div>
-
-<h2><span class="h-num">2</span>실습: 내 agent 쪼개고 채점 기준 붙이기</h2>
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
 <div class="card">
-<ol class="steps"><li>내 agent 하나를 골라 router(어느 길로 갈지 정하는 부분), skill(도구·하위 작업), 최종 답으로 나눠 그립니다.</li><li>단위마다 "맞았다"의 기준을 한 줄씩 씁니다. 예: router는 '사양 질문이면 search_spec으로 간다'.</li><li>기준마다 채점 방법을 고릅니다: 코드(정확 일치·규칙), LLM 채점(기준표), 사람.</li><li>1주 실패 분류표의 상위 3개 실패가 어느 단위에서 생겼는지 표시합니다.</li></ol>
-<p class="result">🎯 <b>결과물</b> · agent 구조도 한 장 + 단위별 채점 기준표</p>
-</div>
-
-
-
-<h2><span class="h-num">3</span>공부하고 나면 알아야 할 것</h2>
-<div class="card">
-<div class="progress-head" data-progress="w2"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
-<ul class="checklist" data-checklist="w2"><li><label><input type="checkbox"><span class="ck-t"><span>agent를 router, skill, 최종 답으로 나눠 그릴 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>router 평가는 왜 코드 채점(정답 경로와 비교)이 잘 맞는지 설명할 수 있다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>trace를 모으면 무엇이 보이는지(단계, 입력·출력, 시간) 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>단위별 평가가 최종 결과 평가보다 원인 찾기에 좋은 이유를 안다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>강좌 Lab 1~3을 직접 실행해 봤다</span></span></label></li><li><label><input type="checkbox"><span class="ck-t"><span>내 agent의 단위별 채점 기준표를 만들었다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<div class="progress-head" data-progress="ck"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="w2:ck1"><span class="ck-t"><span>agent를 router, skill, 최종 답으로 나눠 그릴 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck2"><span class="ck-t"><span>router 평가는 왜 코드 채점(정답 경로와 비교)이 잘 맞는지 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck3"><span class="ck-t"><span>trace를 모으면 무엇이 보이는지(단계, 입력·출력, 시간) 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck4"><span class="ck-t"><span>단위별 평가가 최종 결과 평가보다 원인 찾기에 좋은 이유를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck5"><span class="ck-t"><span>강좌 Lab 1~3을 직접 실행해 봤다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck6"><span class="ck-t"><span>내 agent의 단위별 채점 기준표를 만들었다</span><small>이 주의 실습 결과</small></span></label></li></ul>
 <p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w2">이 주 체크 지우기</button></p>
 </div>
-
-<h2><span class="h-num">4</span>확인 문제</h2>
+<h3>확인 문제</h3>
 <p class="muted" style="margin-top:-4px">먼저 소리 내어 답해 보고, 그다음 펼쳐서 맞춰 보세요.</p>
-<div class="quiz" data-quiz="w2"><details><summary><span class="qn">Q1</span><span class="q">최종 답이 틀렸을 때 단위별 평가가 있으면 무엇이 좋아지나?</span><span class="chev">›</span></summary><div class="ans"><p>어느 단계에서 틀렸는지 바로 보입니다. router가 엉뚱한 길로 갔는지, 도구는 맞게 불렀는데 결과를 잘못 썼는지를 나눠서 고칠 수 있습니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">router의 판단을 LLM-as-judge로 채점하는 것보다 코드 채점이 나은 경우가 많은 이유는?</span><span class="chev">›</span></summary><div class="ans"><p>router 출력은 보통 '어느 도구/경로' 같은 <b>정해진 값</b>이라 정답과 정확히 비교할 수 있습니다. 코드 채점은 싸고 매번 같은 결과가 나와서 회귀 평가에도 바로 쓸 수 있습니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">trace 하나에는 보통 어떤 정보가 들어 있어야 원인 찾기에 쓸 수 있나? 세 가지 이상 말해 보자.</span><span class="chev">›</span></summary><div class="ans"><p>단계 이름과 종류(LLM 호출, 도구 호출), 각 단계의 입력과 출력, 걸린 시간, 모델 이름과 토큰 수, 오류, 단계 사이의 부모-자식 관계.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">같은 질문에 대해 '자료가 정확한가'와 '읽기 쉬운가'를 한 번의 LLM 채점으로 같이 묻는 것의 문제는?</span><span class="chev">›</span></summary><div class="ans"><p>두 기준이 서로 영향을 줘서 점수가 흐려집니다. 기준 하나씩 따로 묻고, 근거를 먼저 쓰게 한 뒤 점수를 매기게 하는 편이 일관됩니다.</p></div></details></div>
+<div class="quiz" data-quiz="w2"><details><summary><span class="qn">Q1</span><span class="q">최종 답이 틀렸을 때 단위별 평가가 있으면 무엇이 좋아지나?</span><span class="chev">›</span></summary><div class="ans"><p>어느 단계에서 틀렸는지 바로 보입니다. router가 엉뚱한 길로 갔는지, 도구는 맞게 불렀는데 결과를 잘못 썼는지를 나눠서 고칠 수 있습니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">router의 판단을 LLM-as-judge로 채점하는 것보다 코드 채점이 나은 경우가 많은 이유는?</span><span class="chev">›</span></summary><div class="ans"><p>router 출력은 보통 '어느 도구/경로' 같은 <b>정해진 값</b>이라 정답과 정확히 비교할 수 있습니다. 코드 채점은 싸고 매번 같은 결과가 나와서 회귀 평가에도 바로 쓸 수 있습니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">trace 하나에는 보통 어떤 정보가 들어 있어야 원인 찾기에 쓸 수 있나? 세 가지 이상 말해 보자.</span><span class="chev">›</span></summary><div class="ans"><p>단계 이름과 종류(LLM 호출, 도구 호출), 각 단계의 입력과 출력, 걸린 시간, 모델 이름과 토큰 수, 오류, 단계 사이의 부모-자식 관계.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">같은 질문에 대해 '자료가 정확한가'와 '읽기 쉬운가'를 한 번의 LLM 채점으로 같이 묻는 것의 문제는?</span><span class="chev">›</span></summary><div class="ans"><p>두 기준이 서로 영향을 줘서 점수가 흐려집니다. 기준 하나씩 따로 묻고, 근거를 먼저 쓰게 한 뒤 점수를 매기게 하는 편이 일관됩니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">router 정확도가 83%인데 spec_summary 정밀도만 64%다. 무슨 뜻이고 어디를 고치나?</span><span class="chev">›</span></summary><div class="ans"><p>다른 경로로 가야 할 요청이 spec_summary로 <b>빨려 들어가고</b> 있다는 뜻입니다. spec_summary 자체보다 비교·부품·범위 밖을 알아보는 router 기준을 고쳐야 합니다.</p></div></details></div>
 
-<h2><span class="h-num">5</span>내 메모</h2>
-<textarea class="note" data-note="w2" placeholder="이번 주에 막힌 점, 알게 된 점, 다음 주로 넘길 것"></textarea>
+<h3>내 메모</h3>
+<textarea class="note" data-note="w2" placeholder="이번 주에 막힌 점, 알게 된 점, 회사 agent에 적용할 것"></textarea>
 <div class="saved" data-saved="w2"></div>
+
+<h2><span class="h-num">📚</span>출처와 더 읽기</h2>
+<div class="card"><ul class="srcs"><li><a href="https://www.deeplearning.ai/short-courses/evaluating-ai-agents/" target="_blank" rel="noopener">DeepLearning.AI × Arize: Evaluating AI Agents (강좌 목차만 확인, 영상은 읽지 못함)</a></li><li><a href="https://arize.com/docs/phoenix/evaluation/llm-evals/agent-evaluation" target="_blank" rel="noopener">Arize Phoenix: Agent Evaluation (router, skill, path 평가)</a></li><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents (채점기 종류)</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel Husain: AI Evals FAQ (실패 종류별 채점기, 이진 판정)</a></li></ul>
+<p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
 <div class="pager"><a href="w1.html"><small>← 이전</small>1주 생각의 틀 잡기</a><a class="next" href="w3.html"><small>다음 →</small>3주 Tracing 표준 익히기</a></div>
 
 </main>
-<footer>링크·버전 확인: 2026-12-22 · 체크와 메모는 이 브라우저에만 저장됩니다 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
