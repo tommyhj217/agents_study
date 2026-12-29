@@ -33,6 +33,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>OpenTelemetry의 기본 부품</h3></div>
 <p class="keyline">trace는 span의 나무이고, span은 이름·시간·속성·상태를 가진 한 단계다</p>
+<figure class="vz"><div class="vz-gantt"><div class="row"><div class="nm"><span><code>invoke_workflow spec-helper</code> <span class="chip">뿌리</span></span><span class="ms">4120ms</span></div><div class="lane"><i class="root" style="left:0.00%;width:100.00%"></i></div></div><div class="row child"><div class="nm"><span><code>chat demo-mini</code> <span class="chip acc">CLIENT</span></span><span class="ms">600ms</span></div><div class="lane"><i class="" style="left:0.24%;width:14.56%"></i></div></div><div class="row child"><div class="nm"><span><code>execute_tool search_spec</code> <span class="chip bad">ERROR not_found</span></span><span class="ms">140ms</span></div><div class="lane"><i class="err" style="left:15.05%;width:3.40%"></i></div></div><div class="row child"><div class="nm"><span><code>execute_tool search_spec</code> </span><span class="ms">130ms</span></div><div class="lane"><i class="tool" style="left:18.69%;width:3.16%"></i></div></div><div class="row child"><div class="nm"><span><code>chat demo-large</code> <span class="chip acc">CLIENT</span></span><span class="ms">2990ms</span></div><div class="lane"><i class="" style="left:22.09%;width:72.57%"></i></div></div><div class="row child"><div class="nm"><span><code>gate human_approval</code> <span class="chip warn">규약 밖</span></span><span class="ms">200ms</span></div><div class="lane"><i class="gate" style="left:94.90%;width:4.85%"></i></div></div><div class="vz-axis"><span>0</span><span>1000</span><span>2000</span><span>3000</span><span>4120ms</span></div></div><div class="vz-legend"><span style="--sw:var(--muted)">뿌리 span</span><span style="--sw:var(--accent)">LLM 호출</span><span style="--sw:var(--violet)">도구 호출</span><span style="--sw:var(--bad)">오류</span><span style="--sw:var(--warn)">규약에 없는 단계</span></div><p class="vz-t">코드 쪽 부품 세 개</p><div class="vz-flow"><div class="vz-node "><span class="nm">TracerProvider</span><span class="d">전체 설정</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">SpanProcessor</span><span class="d">끝난 span 모으기 (Simple: 하나씩, Batch: 묶어서)</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">Exporter</span><span class="d">보낼 곳: 콘솔, 메모리, OTLP 서버</span></div></div><figcaption>그림: 실습에서 만들 trace를 시간 막대로 그린 것. 맨 위 뿌리 span 아래 자식 span 다섯 개가 모두 같은 부모를 가리키고, 막대의 위치와 길이가 시작 시각과 걸린 시간입니다(data/w3_run.json).</figcaption></figure>
 <div class="body">
 <p>OpenTelemetry(줄여서 OTel)는 프로그램이 무슨 일을 했는지 기록하는 방법의 공개 표준입니다. 어느 회사 도구로든 같은 모양의 기록을 보낼 수 있게 해 줍니다.</p>
 <ul class="plain">
@@ -46,13 +47,7 @@
 <p>코드 쪽 부품은 세 개입니다. <b>TracerProvider</b>(전체 설정), <b>SpanProcessor</b>(끝난 span을 모아 보내는 방식, 하나씩 보내는 Simple과 묶어 보내는 Batch), <b>Exporter</b>(보낼 곳: 콘솔, 메모리, OTLP로 서버).</p></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>기록 형식을 표준에 맞추면 Langfuse, MLflow, Phoenix, Azure Application Insights 중 무엇을 쓰든 기록 코드를 다시 짜지 않아도 됩니다. 도구는 바뀌어도 기록은 남습니다.</p></div>
 <div class="box ex"><span class="bt">예시</span>
-<pre class="diagram">trace_id = 499b...bec7
-└─ invoke_workflow spec-helper      INTERNAL  4120ms   (뿌리, parent 없음)
-   ├─ chat demo-mini                CLIENT     600ms   gen_ai.usage.input_tokens=220
-   ├─ execute_tool search_spec      INTERNAL   140ms   ERROR error.type=not_found
-   ├─ execute_tool search_spec      INTERNAL   130ms
-   ├─ chat demo-large               CLIENT    2990ms
-   └─ gate human_approval           INTERNAL   200ms   (규약 밖 단계)</pre>
+<p>위 그림의 trace에서 <code>chat demo-mini</code> span에는 <code>gen_ai.usage.input_tokens=220</code>이, 첫 <code>execute_tool search_spec</code> span에는 <code>error.type=not_found</code>와 ERROR 상태가 붙습니다.</p>
 <p>실습에서 직접 만들게 될 trace입니다. 자식 span 다섯 개가 모두 같은 부모를 가리킵니다.</p></div>
 <div class="box mis"><span class="bt">흔한 실수</span><ul><li>span마다 새 trace를 시작해 부모-자식 관계가 끊기기 (부모 span을 context로 넘겨야 함)</li><li>짧은 스크립트에서 BatchSpanProcessor를 쓰고 끝나기 전에 flush하지 않아 기록이 사라지기</li></ul></div>
 <label class="donebox"><input type="checkbox" data-key="w3:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
@@ -60,6 +55,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>GenAI 규약 지도: 어떤 이름을 붙이나</h3></div>
 <p class="keyline">chat {모델}, execute_tool {도구}, invoke_agent 또는 invoke_workflow {이름}</p>
+<figure class="vz"><p class="vz-t">흐름을 누가 정하나?</p><div class="vz-cols two"><div class="vz-node "><span class="ko">LLM이 정함</span><span class="nm">invoke_agent {이름}</span><span class="d">LLM이 도구 호출로 흐름을 끌고 감. 예: LLM이 필요한 도구를 스스로 골라 부르는 반복문</span></div><div class="vz-node hl"><span class="ko">앱 코드가 정함</span><span class="nm">invoke_workflow {이름}</span><span class="d">앱 코드가 정한 순서. 예: plain Python으로 "분류 → 조회 → 작성"을 정해 둔 사양 도우미</span></div></div><p class="vz-t">그 아래 단계</p><div class="vz-cols "><div class="vz-node soft"><span class="nm">chat {모델}</span><span class="d">LLM 호출 · CLIENT</span></div><div class="vz-node soft"><span class="nm">execute_tool {도구}</span><span class="d">도구 실행 · INTERNAL</span></div><div class="vz-node warn"><span class="nm">규약 밖 단계</span><span class="d">사람 승인 등 · 내 접두어 속성으로</span></div></div><figcaption>그림: span 이름 고르기. 맨 위 span은 흐름을 누가 정하는지에 따라 나뉘고, 그 아래는 LLM 호출과 도구 실행으로 나뉩니다.</figcaption></figure>
 <div class="body">
 <p>OTel에는 생성형 AI용 규약(GenAI semantic conventions)이 따로 있습니다. 지금은 <code>semantic-conventions-genai</code> 저장소에서 관리하고, 상태는 아직 <b>Development</b>입니다. 핵심만 추리면:</p>
 <div class="tablewrap"><table><thead><tr><th>단계</th><th>gen_ai.operation.name</th><th>span 이름</th><th>kind</th></tr></thead><tbody>
@@ -71,36 +67,31 @@
 </tbody></table></div>
 <p>자주 쓰는 속성: <code>gen_ai.provider.name</code>(Azure OpenAI는 <code>azure.ai.openai</code>), <code>gen_ai.request.model</code>, <code>gen_ai.response.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.usage.output_tokens</code>, <code>gen_ai.conversation.id</code>, <code>gen_ai.tool.name</code>, <code>gen_ai.tool.call.id</code>, 실패하면 <code>error.type</code>.</p></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>이름과 속성을 규약대로 붙이면 tracing 도구가 알아서 'LLM 호출', '도구 호출'로 나눠 보여 주고 토큰·비용을 계산해 줍니다. 내 마음대로 이름을 붙이면 도구가 알아보지 못합니다.</p></div>
-<div class="box ex"><span class="bt">예시</span>
-<p><b>invoke_agent와 invoke_workflow 고르기</b>: 규약은 LLM이 도구 호출로 흐름을 끌고 가면 invoke_agent, 앱이 정한 흐름(그래프, 고정 파이프라인)이면 invoke_workflow를 쓰라고 합니다. plain Python으로 "분류 → 조회 → 작성"을 정해 둔 사양 도우미는 <b>invoke_workflow</b>가 맞습니다. 같은 사양 도우미를 "LLM이 필요한 도구를 스스로 골라 부르는 반복문"으로 바꾸면 invoke_agent가 됩니다.</p>
-<p>규약에 없는 단계(사람 승인 대기 등)는 억지로 끼워 넣지 말고, 내 접두어(<code>myagent.step.kind</code>)를 쓴 속성으로 남깁니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><p>규약에 없는 단계(사람 승인 대기 등)는 억지로 끼워 넣지 말고, 내 접두어(<code>myagent.step.kind</code>)를 쓴 속성으로 남깁니다. 같은 사양 도우미도 "LLM이 도구를 스스로 고르는 반복문"으로 바꾸면 맨 위 span이 invoke_agent가 됩니다.</p></div>
 <div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 LLM 호출 span 이름을 'llm'처럼 내 이름으로 붙이기</li><li>provider 이름을 'azure'처럼 마음대로 쓰기 (규약 값 azure.ai.openai를 씀)</li></ul></div>
 <label class="donebox"><input type="checkbox" data-key="w3:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
 </article>
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>내용 기록과 개인정보</h3></div>
 <p class="keyline">프롬프트와 답 내용은 기본으로 기록하지 않는다. 켜려면 일부러 켠다</p>
+<figure class="vz"><div class="tablewrap "><table><thead><tr><th>환경</th><th>모델·토큰·지연·오류</th><th>프롬프트·답 내용</th><th>사번·이름</th><th>보관</th></tr></thead><tbody><tr><td>개발 PC</td><td><span class="chip good">남김</span></td><td><span class="chip good">남김</span></td><td><span class="chip good">남김</span></td><td>-</td></tr><tr><td>사내 검증 서버</td><td><span class="chip good">남김</span></td><td><span class="chip good">남김</span></td><td><span class="chip warn">가려서</span></td><td>30일</td></tr><tr><td>운영</td><td><span class="chip good">남김</span></td><td><span class="chip bad">안 남김</span><br><small>실패 건만 승인 후 열람</small></td><td><span class="chip bad">안 남김</span></td><td>정한 기간</td></tr></tbody></table></div><figcaption>그림: 환경별 기록 정책의 예. 메타데이터는 어디서나 남기고, 내용은 개발과 검증에서만 남깁니다.</figcaption></figure>
 <div class="body">
 <p>규약에서 <code>gen_ai.input.messages</code>, <code>gen_ai.output.messages</code>, <code>gen_ai.system_instructions</code>, <code>gen_ai.tool.call.arguments</code>, <code>gen_ai.tool.call.result</code> 같은 <b>내용</b> 속성은 모두 <b>Opt-In</b>입니다. 기본으로 꺼져 있고, 기록하고 싶으면 계측 라이브러리 설정으로 켭니다. 켜는 방법(환경 변수 이름 등)은 라이브러리마다 다릅니다.</p>
 <p>이유는 내용에 개인정보와 사내 정보가 들어가기 쉽고, span 속성은 색인되고 크기 제한이 있어 큰 글을 넣기에 맞지 않기 때문입니다. 규약에는 내용을 다른 저장소에 두고 주소만 남기는 <code>*_ref</code> 속성도 있습니다.</p>
 <p>현실적인 운영 방법:</p>
 <ul class="plain">
-<li>개발·검증 환경: 내용까지 켜서 원인 찾기</li>
-<li>운영 환경: 메타데이터(모델, 토큰, 시간, 오류)만 남기거나, 가린 내용만 남기기</li>
 <li>가리기는 보내는 쪽(내 코드)에서 하기: 받는 쪽에서 지우는 것보다 안전</li>
 <li>내용을 남긴다면 사내 서버에만, 보관 기간과 접근 권한을 정해서</li>
 </ul></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>평가에는 내용이 필요하지만, 내용을 아무 데나 쌓으면 보안 사고가 됩니다. 처음부터 '어디에 무엇을 얼마 동안' 남길지 정해 두면 사내에서 tracing을 허락받기도 쉬워집니다.</p></div>
-<div class="box ex"><span class="bt">예시</span>
-<pre class="diagram">개발 PC      : 내용 O  (gen_ai.input.messages, output.messages)
-사내 검증 서버: 내용 O, 사번·이름은 가려서, 30일 보관
-운영          : 내용 X, 모델·토큰·지연·오류만, 실패한 건만 별도 승인 후 열람</pre></div>
+
 <div class="box mis"><span class="bt">흔한 실수</span><ul><li>개발 때 켜 둔 내용 기록을 그대로 운영에 올리기</li><li>외부 클라우드 판 tracing 서비스에 회사 데이터를 보내기</li></ul></div>
 <label class="donebox"><input type="checkbox" data-key="w3:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
 </article>
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>아직 Development 단계인 규약 다루기</h3></div>
 <p class="keyline">버전을 고정하고, 이름은 한곳에 모으고, 바뀌면 한 번에 고친다</p>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node bad"><span class="nm">이름이 흩어져 있으면</span><span class="d">a.py, b.py, c.py 세 곳에 "gen_ai.usage.input_tokens"<br>→ 이름이 바뀌면 <b>세 곳</b>을 찾아 고침</span></div><div class="vz-node good"><span class="nm">한곳에 모으면</span><span class="d">a.py, b.py, c.py → otel_names.py의 IN_TOK<br>→ 이름이 바뀌면 <b>한 줄</b>만 고침</span></div></div><p class="vz-t">평가 결과를 span에 붙이는 이벤트</p><ul class="vz-tree"><li><span class="box2"><code>chat demo-large</code> span</span><ul><li><span class="box2"><code>gen_ai.evaluation.result</code> 이벤트<br><small class="muted">name · score.value · score.label · explanation</small></span></li></ul></li></ul><figcaption>그림: 아직 바뀌는 중인 규약에 대비하는 방법(이름을 상수 한곳에)과, 평가 결과를 평가한 span의 자식 이벤트로 붙이는 모양.</figcaption></figure>
 <div class="body">
 <p>GenAI 규약은 계속 바뀌는 중이라 속성 이름이 달라질 수 있습니다. 대비하는 방법:</p>
 <ul class="plain">
@@ -125,6 +116,7 @@ OUT_TOK = "gen_ai.usage.output_tokens"</pre></div>
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>시간과 오류를 제대로 남기기</h3></div>
 <p class="keyline">단계를 실행할 때 span을 열고 닫는다. 끝난 기록을 옮길 땐 시각을 직접 넣는다</p>
+<figure class="vz"><p class="vz-t">끝난 기록을 옮길 때 시각을 안 넣으면</p><div class="vz-gantt"><div class="row"><div class="nm"><span><code>chat demo-mini</code> </span><span class="ms">0ms</span></div><div class="lane"><i class="" style="left:0.00%;width:0.00%"></i></div></div><div class="row"><div class="nm"><span><code>execute_tool search_spec</code> </span><span class="ms">0ms</span></div><div class="lane"><i class="err" style="left:0.00%;width:0.00%"></i></div></div><div class="row"><div class="nm"><span><code>chat demo-large</code> </span><span class="ms">0ms</span></div><div class="lane"><i class="" style="left:0.00%;width:0.00%"></i></div></div><div class="vz-axis"><span>옮긴 순간에 모두 0ms 근처</span></div></div><p class="vz-t">start_time · end_time을 넣으면</p><div class="vz-gantt"><div class="row"><div class="nm"><span><code>chat demo-mini</code> </span><span class="ms">600ms</span></div><div class="lane"><i class="" style="left:0.24%;width:14.56%"></i></div></div><div class="row"><div class="nm"><span><code>execute_tool search_spec</code> </span><span class="ms">140ms</span></div><div class="lane"><i class="err" style="left:15.05%;width:3.40%"></i></div></div><div class="row"><div class="nm"><span><code>chat demo-large</code> </span><span class="ms">2990ms</span></div><div class="lane"><i class="" style="left:22.09%;width:72.57%"></i></div></div><div class="vz-axis"><span>0</span><span>2000</span><span>4120ms</span></div></div><p class="vz-t">오류가 나면 세 가지</p><div class="vz-cols "><div class="vz-node bad"><span class="nm">error.type</span><span class="d">"not_found" 같은 종류</span></div><div class="vz-node bad"><span class="nm">status = ERROR</span><span class="d">오류 난 실행만 골라 보기</span></div><div class="vz-node bad"><span class="nm">record_exception</span><span class="d">예외일 때</span></div></div><figcaption>그림: 같은 실행 기록을 옮길 때 시각을 넣지 않으면 모든 span이 0ms에 가깝게 나오고, 넣으면 실제 길이가 나옵니다(data/w3_run.json의 세 단계).</figcaption></figure>
 <div class="body">
 <p>span의 길이는 열고 닫은 시각의 차이입니다. 그래서 가장 좋은 방법은 단계를 실행하는 코드를 span으로 감싸는 것입니다.</p>
 <pre class="diagram">with tracer.start_as_current_span("execute_tool search_spec") as sp:
@@ -145,6 +137,7 @@ OUT_TOK = "gen_ai.usage.output_tokens"</pre></div>
 <section class="task" id="p1">
 <h3>실습 1. 실행 기록 1건을 OTel span으로 내보내기</h3>
 <p class="muted" style="margin:0">data/w3_run.json의 실행 기록을 GenAI 규약 이름·속성·시각·오류가 맞는 span 6개로 만든다.</p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">w3_run.json 1건<br>단계 5개, ms 단위 시각, 오류 1개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">규약 이름·속성을 붙이고, 기록의 시각을 넣어 span 만들기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">span 6개 (뿌리 1 + 자식 5)<br>메모리 exporter로 확인</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
 <div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w3_run.json" target="_blank" rel="noopener"><code>data/w3_run.json</code></a><span class="muted small">사양 도우미 실행 1건: 단계 5개, 시각(ms), 토큰, 오류 1건</span><a class="fl" href="data/w3_run.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
  &quot;run_id&quot;: &quot;run-0042&quot;,
  &quot;workflow&quot;: &quot;spec-helper&quot;,

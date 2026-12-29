@@ -33,6 +33,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>도구 호출 평가는 세 층: 이름, 인자, 순서</h3></div>
 <p class="keyline">맞는 도구를, 맞는 인자로, 맞는 차례에 불렀나 + 쓸데없는 호출은 없었나</p>
+<figure class="vz"><div class="vz-node soft"><span class="nm">기대한 호출</span><span class="d"><code>search_spec(model="AP-300")</code> 한 번</span></div><p class="vz-t">c04를 세 번 돌린 실제 호출</p><div class="tablewrap "><table><thead><tr><th>시도</th><th>실제 호출</th><th>이름</th><th>인자</th><th>순서</th><th>추가 호출</th></tr></thead><tbody><tr><td>1</td><td><code>search_spec("<mark class="bad">AP-30</mark>")</code> → <code>search_spec("AP-300")</code></td><td class="o">100%</td><td class="o">100%</td><td class="o">O</td><td class="hl">1</td></tr><tr><td>2</td><td><code>search_spec("AP-300")</code></td><td class="o">100%</td><td class="o">100%</td><td class="o">O</td><td>0</td></tr><tr><td>3</td><td><code>search_spec("<mark class="bad">AP-30</mark>")</code></td><td class="o">100%</td><td class="x">0%</td><td class="x">X</td><td class="hl">1</td></tr></tbody></table></div><p class="vz-t">네 층을 차례로</p><div class="vz-flow"><div class="vz-node "><span class="nm">이름</span><span class="d">불러야 할 도구를 불렀나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">인자</span><span class="d">이름이 맞은 호출 중 인자까지</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">순서</span><span class="d">기대한 차례대로</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">추가 호출</span><span class="d">실제 호출 수 − 맞은 호출 수</span></div></div><figcaption>그림: 세 번 모두 이름은 맞았지만, 인자와 추가 호출을 봐야 차이가 보입니다(실습 데이터 c04).</figcaption></figure>
 <div class="body">
 <ul class="plain">
 <li><b>이름</b>: 불러야 할 도구를 불렀나. 같은 도구를 두 번 불러야 하면 두 번까지 셉니다.</li>
@@ -43,20 +44,14 @@
 <p>오픈소스 DeepEval의 Tool Correctness 지표도 같은 구조입니다. 기본은 이름만 비교하고, 옵션으로 인자·출력까지 비교하거나 순서를 따지거나 완전 일치를 요구할 수 있습니다. 완전 일치를 켜면 순서 옵션보다 우선합니다.</p>
 <p>'도구를 부르지 말아야 하는' 문제(가격 문의 같은 범위 밖 요청)도 꼭 넣습니다. 이때는 아무것도 안 불러야 만점입니다.</p></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>답이 맞아도 도구를 잘못 쓰면 비용이 늘고, 다음번에는 틀릴 수 있습니다. 반대로 답이 틀렸을 때 도구 층을 보면 원인이 router·인자·skill 중 어디인지 바로 나뉩니다.</p></div>
-<div class="box ex"><span class="bt">예시</span>
-<p>기대: <code>search_spec(model="AP-300")</code> 한 번.</p>
-<div class="tablewrap"><table><thead><tr><th>실제 호출</th><th>이름</th><th>인자</th><th>순서</th><th>추가</th></tr></thead><tbody>
-<tr><td>search_spec("AP-30") → search_spec("AP-300")</td><td>100%</td><td>100%</td><td>O</td><td>1</td></tr>
-<tr><td>search_spec("AP-300")</td><td>100%</td><td>100%</td><td>O</td><td>0</td></tr>
-<tr><td>search_spec("AP-30")</td><td>100%</td><td>0%</td><td>X</td><td>1</td></tr>
-</tbody></table></div>
-<p>세 번 모두 이름은 맞지만, 인자와 추가 호출을 봐야 차이가 보입니다. (실습 c04)</p></div>
+
 <div class="box mis"><span class="bt">흔한 실수</span><ul><li>이름만 맞으면 통과로 보기</li><li>범위 밖 요청을 평가셋에 안 넣어 '아무 때나 도구를 부르는' 버릇을 못 잡기</li></ul></div>
 <label class="donebox"><input type="checkbox" data-key="w5:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
 </article>
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>trajectory(경로) 평가와 '결과 먼저' 원칙</h3></div>
 <p class="keyline">합격은 결과로 정하고, 경로는 원인을 찾고 낭비를 재는 데 쓴다</p>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node soft"><span class="nm">기대 경로</span><span class="d">search_spec → get_parts</span></div><div class="vz-node soft"><span class="nm">실제 경로 (c07 1회)</span><span class="d">get_parts → search_spec · 답은 맞음</span></div></div><div class="tablewrap "><table><thead><tr><th>비교 방법</th><th>판정</th></tr></thead><tbody><tr><td>완전 일치 (똑같아야 함)</td><td class="x">X</td></tr><tr><td>순서 일치 (차례대로, 중간 추가 허용)</td><td class="x">X</td></tr><tr><td>순서 무관 (모두 들어 있으면 됨)</td><td class="o">O</td></tr><tr><td><b>결과 (최종 답)</b></td><td class="o">O 합격</td></tr></tbody></table></div><p class="vz-t">경로 수렴도 (c05)</p><div class="vz-bars"><span class="lb">기대 호출</span><span class="tr"><i class="good" style="width:50.0%"></i></span><span class="v">1번</span><span class="lb">통과한 시도 평균<small>3, 1, 2번</small></span><span class="tr"><i class="warn" style="width:100.0%"></i></span><span class="v">2번</span></div><p style="margin:8px 0 0"><span class="chip warn">수렴도 = 1 ÷ 2 = 0.50</span></p><figcaption>그림: 위는 같은 시도를 네 방법으로 판정한 결과(c07). 경로가 달라도 답이 맞으면 합격으로 셉니다. 아래는 c05의 낭비: 답은 맞았지만 평균 두 배를 불렀습니다.</figcaption></figure>
 <div class="body">
 <p>경로를 비교하는 방법은 엄격한 순서로:</p>
 <ul class="plain">
@@ -68,15 +63,14 @@
 <p>Arize 문서는 효율을 숫자로 보는 <b>경로 수렴도(path convergence)</b>를 소개합니다: <b>최적 경로 길이 ÷ 비슷한 요청들의 평균 경로 길이</b>. 1에 가까우면 낭비가 없고, 낮을수록 헛걸음이 많습니다.</p>
 <p>Anthropic은 경로를 너무 엄격하게 채점하지 말라고 강조합니다. 같은 목표에 이르는 좋은 방법이 여러 개일 수 있기 때문입니다. 그래서 <b>합격 여부는 결과(outcome)로</b>, 경로는 맴돌기·헤매기를 찾고 효율을 재는 데 씁니다.</p></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>경로를 완전 일치로 채점하면 순서만 바꾼 좋은 답도 오답이 되어, 평가 숫자가 실제 품질보다 나쁘게 나오고 엉뚱한 곳을 고치게 됩니다.</p></div>
-<div class="box ex"><span class="bt">예시</span>
-<p>"AP-300 부품과 사양"을 물었을 때 기대 경로는 search_spec → get_parts였지만, 한 번은 get_parts → search_spec 순서로 불렀고 답은 맞았습니다. 완전 일치로는 실패, 결과로는 통과입니다. 이 시도를 실패로 세면 안 됩니다. (실습 c07)</p>
-<p>경로 수렴도: c05는 기대 호출 1번인데 통과한 시도들이 평균 2번(3, 1, 2번)을 불러 0.50입니다. 답은 다 맞았지만 절반이 낭비입니다.</p></div>
+
 <div class="box mis"><span class="bt">흔한 실수</span><ul><li>경로 점수를 합격 기준으로 쓰기</li><li>실패한 시도까지 넣어 경로 수렴도를 계산하기 (효율은 성공한 시도끼리 비교)</li></ul></div>
 <label class="donebox"><input type="checkbox" data-key="w5:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
 </article>
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>여러 번 돌리고 흔들림 찾기</h3></div>
 <p class="keyline">pass@3과 pass^3의 차이가 크면, 성공과 실패 기록을 나란히 놓고 처음 갈라지는 단계를 찾는다</p>
+<figure class="vz"><div class="vz-ox" style="grid-template-columns:2.6em repeat(3, 1fr) repeat(2, 1.3fr)"><span></span><span class="h">1회</span><span class="h">2회</span><span class="h">3회</span><span class="h">pass@3</span><span class="h">pass^3</span><span class="rl">c01</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">c02</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ">X</span><span class="c o ">O</span><span class="c x ring">X</span><span class="rl">c03</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">c04</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ">X</span><span class="c o ">O</span><span class="c x ring">X</span><span class="rl">c05</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">c06</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ">X</span><span class="c o ">O</span><span class="c x ring">X</span><span class="rl">c07</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">c08</span><span class="c x ">X</span><span class="c x ">X</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ring">X</span><span class="rl">c09</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">c10</span><span class="c o ">O</span><span class="c x ">X</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ring">X</span></div><p style="margin:10px 0 0;line-height:2"><span class="chip">한 번 통과율 24/30 = 80%</span> <span class="chip good">pass@3 10/10 = 100%</span> <span class="chip bad">pass^3 5/10 = 50%</span></p><figcaption>그림: 실습 데이터 10건을 세 번씩 돌린 통과(O)와 실패(X). 주황 테두리는 할 줄은 알지만 매번은 못 하는 '흔들리는 건'(c02, c04, c06, c08, c10)입니다.</figcaption></figure>
 <div class="body">
 <p>1주에 본 두 숫자를 실제로 써먹는 단계입니다.</p>
 <ul class="plain">
@@ -93,6 +87,7 @@
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>LLM 채점기를 믿을 수 있는지 재기: TPR과 TNR</h3></div>
 <p class="keyline">사람 라벨을 train/dev/test로 나누고, 실패를 잡는 비율(TPR)과 정상을 통과시키는 비율(TNR)을 본다</p>
+<figure class="vz"><p class="vz-t">test 20건: 사람 판정 × 채점기 판정</p><div class="vz-mx"><span></span><span class="h">채점기: fail</span><span class="h">채점기: pass</span><span class="r">사람: fail<br>8건</span><span class="q good"><b>5</b><small>잡음</small></span><span class="q bad"><b>3</b><small>놓침</small></span><span class="r">사람: pass<br>12건</span><span class="q bad"><b>2</b><small>괴롭힘</small></span><span class="q good"><b>10</b><small>통과시킴</small></span></div><p style="margin:10px 0 0;line-height:2"><span class="chip good">TPR = 5 ÷ 8 = 62.5%</span> <span class="chip good">TNR = 10 ÷ 12 = 83%</span></p><p class="vz-t">dev와 test 비교</p><div class="vz-bars"><span class="lb">TPR<small>dev</small></span><span class="tr"><i class="" style="width:75.0%"></i></span><span class="v">75%</span><span class="lb"><small>test</small></span><span class="tr"><i class="warn" style="width:62.5%"></i></span><span class="v">62.5%</span><span class="lb">TNR<small>dev</small></span><span class="tr"><i class="" style="width:91.7%"></i></span><span class="v">92%</span><span class="lb"><small>test</small></span><span class="tr"><i class="warn" style="width:83.3%"></i></span><span class="v">83%</span></div><p class="vz-t">사람 라벨 나누기</p><div class="vz-stack"><span style="flex:1;background:var(--muted)">train · 프롬프트 예시</span><span style="flex:1;background:var(--accent)">dev 20 · 고치며 비교</span><span style="flex:1;background:var(--violet)">test 20 · 마지막 한 번</span></div><figcaption>그림: 실습 데이터 test 20건의 2×2 표. TPR은 윗줄(사람이 fail이라 한 8건)에서, TNR은 아랫줄(사람이 pass라 한 12건)에서 계산합니다. test가 dev보다 낮은 것은 dev에 맞춰 너무 고쳤다는 신호입니다. 실습 데이터에는 train이 없어서 건수를 적지 않았습니다.</figcaption></figure>
 <div class="body">
 <p>Hamel Husain의 방법을 따르면, '양성(positive)'을 <b>문제 있음(fail)</b>으로 둡니다.</p>
 <ul class="plain">
@@ -111,13 +106,13 @@
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>오픈소스 agent 지표 고르기</h3></div>
 <p class="keyline">라이브러리 지표는 출발점일 뿐, 내 실패 종류에 맞는 지표가 먼저다</p>
+<figure class="vz"><div class="tablewrap "><table><thead><tr><th>라이브러리</th><th>도구 호출 정확도 축</th><th>목표 달성 축</th></tr></thead><tbody><tr><td>DeepEval</td><td>Tool Correctness, Argument Correctness</td><td>Task Completion</td></tr><tr><td>Ragas</td><td>Tool Call Accuracy</td><td>Agent Goal Accuracy</td></tr><tr><td>Azure AI Foundry</td><td>Tool Call Accuracy</td><td>Intent Resolution, Task Adherence</td></tr><tr><td><b>이번 주 실습</b></td><td><b>tool_scores (직접 만듦)</b></td><td><b>결과 통과 (직접 만듦)</b></td></tr></tbody></table></div><figcaption>그림: 세 라이브러리의 agent 지표를 두 축으로 나눈 표. 이번 주에 직접 만든 지표도 같은 두 축이라, 라이브러리를 써도 무엇을 재는지 바로 압니다.</figcaption></figure>
 <div class="body">
-<div class="tablewrap"><table><thead><tr><th>라이브러리</th><th>agent 지표 예</th><th>성격</th></tr></thead><tbody>
-<tr><td>DeepEval</td><td>Task Completion, Tool Correctness, Argument Correctness 등</td><td>pytest처럼 테스트로 작성, 일부는 LLM 판정</td></tr>
-<tr><td>Ragas</td><td>Tool Call Accuracy, Agent Goal Accuracy, Topic Adherence</td><td>RAG 지표가 중심, 아직 0.x</td></tr>
-<tr><td>Azure AI Foundry</td><td>Intent Resolution, Task Adherence, Tool Call Accuracy</td><td>Foundry 프로젝트 필요, 일부 preview</td></tr>
-</tbody></table></div>
-<p>세 라이브러리 모두 '도구 호출 정확도'와 '목표 달성' 두 축을 가지고 있습니다. 이번 주 실습에서 직접 만든 지표가 바로 그 두 축이므로, 라이브러리를 쓸 때도 무엇을 재는지 바로 알 수 있습니다.</p>
+<ul class="plain">
+<li><b>DeepEval</b>: pytest처럼 테스트로 작성, 일부 지표는 LLM 판정</li>
+<li><b>Ragas</b>: RAG 지표가 중심이고 Topic Adherence도 있음, 아직 0.x</li>
+<li><b>Azure AI Foundry</b>: Foundry 프로젝트가 필요하고 일부는 preview</li>
+</ul>
 <p>Hamel의 조언처럼 '도움됨', '일관성' 같은 범용 지표는 우리 agent의 실제 실패와 맞지 않을 수 있어 거짓 안심을 줍니다. 범용 지표는 '읽어 볼 기록을 고르는' 용도로 쓰고, 합격 기준은 1주에 찾은 실패 종류로 만듭니다.</p></div>
 <div class="box why"><span class="bt">왜 중요한가</span><p>라이브러리를 먼저 고르면 그 라이브러리가 재 주는 것만 보게 됩니다. 내 실패 종류에서 출발하면 라이브러리는 그중 일부를 빨리 만드는 도구가 됩니다.</p></div>
 <div class="box ex"><span class="bt">예시</span>
@@ -132,6 +127,7 @@
 <section class="task" id="p1">
 <h3>실습 1. 도구 호출 채점기와 pass^3</h3>
 <p class="muted" style="margin:0">10건 × 3회 실행 기록으로 도구 호출 점수, pass@3, pass^3, 흔들리는 건, 경로 수렴도를 계산한다.</p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">w5_tool_cases.jsonl<br>10건 × 3회 (기대 호출과 실제 호출)</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">층별 점수(이름·인자·순서·추가) → 시도마다 통과 판정 → 건별로 모으기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">통과율, pass@3, pass^3, 흔들리는 건, 경로 수렴도</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
 <div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w5_tool_cases.jsonl" target="_blank" rel="noopener"><code>data/w5_tool_cases.jsonl</code></a><span class="muted small">문제 10건: 기대 도구 호출과 3회 시도의 실제 호출·통과 여부</span><a class="fl" href="data/w5_tool_cases.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
  &quot;id&quot;: &quot;c01&quot;,
  &quot;request&quot;: &quot;AP-100 사양&quot;,
@@ -429,6 +425,7 @@ if __name__ == &quot;__main__&quot;:
 <section class="task" id="p2">
 <h3>실습 2. LLM 채점기 검증: TPR, TNR, 통과율 보정</h3>
 <p class="muted" style="margin:0">사람 라벨 40건(dev 20, test 20)과 채점기 판정을 비교해 TPR·TNR을 내고, 관측 실패율을 보정한다.</p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">w5_judge_labels.csv<br>40건 (dev 20, test 20), 사람과 채점기 판정</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">사람 판정 × 채점기 판정 2×2 세기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">dev·test의 TPR, TNR, 단순 일치율, 보정한 실패율</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
 <div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/w5_judge_labels.csv" target="_blank" rel="noopener"><code>data/w5_judge_labels.csv</code></a><span class="muted small">id, split(dev/test), human(pass/fail), judge(pass/fail)</span><a class="fl" href="data/w5_judge_labels.csv" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">id,split,human,judge
 j01,dev,fail,fail
 j02,dev,fail,fail
