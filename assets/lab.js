@@ -78,3 +78,12 @@
     document.body.appendChild(a); a.click(); a.remove();
   });
 })();
+(function () {
+  var btn = document.getElementById("clearlab");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    if (!window.confirm("실습실의 메모와 범주를 모두 지울까요?")) return;
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("agents_study:w1lab:") === 0) localStorage.removeItem(k); }); } catch (e) {}
+    location.reload();
+  });
+})();

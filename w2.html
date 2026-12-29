@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2주차 · 강좌로 전체 흐름 보기 | Agent 평가·tracing 공부</title>
+<title>2주차 · agent 쪼개서 평가하기 | Agent 평가·tracing 공부</title>
 <meta name="description" content="Agent 평가와 tracing 6주 학습: 레슨, 가짜 데이터로 하는 실습과 풀이, 확인 문제">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -15,8 +15,8 @@
 
 <section class="hero">
 <div class="eyebrow">2주차 · 12/29(월) ~ 1/4(일)</div>
-<h1>강좌로 전체 흐름 보기</h1>
-<p class="lead">DeepLearning.AI 강좌 앞부분 + 내 agent 쪼개기</p>
+<h1>agent 쪼개서 평가하기</h1>
+<p class="lead">router·skill 평가와 코드 채점기</p>
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · agent를 router·skill 단위로 쪼개고, 단위마다 무엇을 어떤 채점기로 볼지 정할 수 있다.</p></div>
@@ -329,7 +329,7 @@ if __name__ == &quot;__main__&quot;:
 import json
 import pathlib
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
 ROUTES = [&quot;spec_summary&quot;, &quot;compare&quot;, &quot;parts_lookup&quot;, &quot;out_of_scope&quot;]
@@ -439,7 +439,7 @@ if __name__ == &quot;__main__&quot;:
 <h2 id="check"><span class="h-num">3</span>확인하기</h2>
 <div class="card">
 <div class="progress-head" data-progress="ck"><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
-<ul class="checklist"><li><label><input type="checkbox" data-key="w2:ck1"><span class="ck-t"><span>agent를 router, skill, 최종 답으로 나눠 그릴 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck2"><span class="ck-t"><span>router 평가는 왜 코드 채점(정답 경로와 비교)이 잘 맞는지 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck3"><span class="ck-t"><span>trace를 모으면 무엇이 보이는지(단계, 입력·출력, 시간) 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck4"><span class="ck-t"><span>단위별 평가가 최종 결과 평가보다 원인 찾기에 좋은 이유를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck5"><span class="ck-t"><span>강좌 Lab 1~3을 직접 실행해 봤다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck6"><span class="ck-t"><span>내 agent의 단위별 채점 기준표를 만들었다</span><small>이 주의 실습 결과</small></span></label></li></ul>
+<ul class="checklist"><li><label><input type="checkbox" data-key="w2:ck1"><span class="ck-t"><span>agent를 router, skill, 최종 답으로 나눠 그릴 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck2"><span class="ck-t"><span>router 평가는 왜 코드 채점(정답 경로와 비교)이 잘 맞는지 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck3"><span class="ck-t"><span>trace를 모으면 무엇이 보이는지(단계, 입력·출력, 시간) 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck4"><span class="ck-t"><span>단위별 평가가 최종 결과 평가보다 원인 찾기에 좋은 이유를 안다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck5"><span class="ck-t"><span>실습 1의 자체 확인 6개를 모두 통과했다</span></span></label></li><li><label><input type="checkbox" data-key="w2:ck6"><span class="ck-t"><span>내 agent의 단위별 채점 기준표를 만들었다</span><small>이 주의 실습 결과</small></span></label></li></ul>
 <p class="small muted" style="margin:10px 0 0">자신 있게 설명할 수 있을 때만 체크하세요. <button class="btn" type="button" data-reset="w2">이 주 체크 지우기</button></p>
 </div>
 <h3>확인 문제</h3>

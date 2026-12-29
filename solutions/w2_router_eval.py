@@ -4,7 +4,7 @@
 import json
 import pathlib
 import re
-from collections import Counter, defaultdict
+from collections import Counter
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 ROUTES = ["spec_summary", "compare", "parts_lookup", "out_of_scope"]
