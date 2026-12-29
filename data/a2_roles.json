@@ -1,0 +1,46 @@
+{
+ "_note": "FAKE. 실제 역할 이름을 쓰지만 권한 목록은 연습용으로 줄였음",
+ "roles": {
+  "Owner": {
+   "actions": [
+    "*"
+   ],
+   "not_actions": [],
+   "data_actions": []
+  },
+  "Contributor": {
+   "actions": [
+    "*"
+   ],
+   "not_actions": [
+    "Microsoft.Authorization/*/write",
+    "Microsoft.Authorization/*/delete"
+   ],
+   "data_actions": []
+  },
+  "Reader": {
+   "actions": [
+    "*/read"
+   ],
+   "not_actions": [],
+   "data_actions": []
+  },
+  "Foundry User": {
+   "actions": [
+    "Microsoft.CognitiveServices/*/read"
+   ],
+   "not_actions": [],
+   "data_actions": [
+    "Microsoft.CognitiveServices/*"
+   ]
+  },
+  "Key Vault Secrets User": {
+   "actions": [],
+   "not_actions": [],
+   "data_actions": [
+    "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+    "Microsoft.KeyVault/vaults/secrets/readMetadata/action"
+   ]
+  }
+ }
+}

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A5. 관측과 안전 · Azure 과정</title>
+<meta name="description" content="Azure 과정 A5: Application Insights, KQL, 알림, 공격 막기">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="a5">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="azure.html">☁️ Azure<span> 과정</span></a>
+<nav class="weeknav"><a href="azure.html">Azure 전체</a><a href="a1.html" data-week="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">A1</a><a href="a2.html" data-week="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">A2</a><a href="a3.html" data-week="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6">A3</a><a href="a4.html" data-week="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6">A4</a><a href="a5.html" data-week="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6" class=on>A5</a><a href="a6.html" data-week="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6">A6</a><a href="index.html" class="other">평가·tracing</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">Azure A5 · 3/1(월) ~ 3/7(일)</div>
+<h1>관측과 안전</h1>
+<p class="lead">평가·tracing 과정 3~4주에서 만든 기록을 Azure에 쌓고, 한 문장으로 물어보고, 문제가 생기면 먼저 연락이 오게 합니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>6</b>개</span><span class="pill">⚙️ 설정 <b>2</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">⏱ 6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · OTel 기록을 Application Insights로 보내고, KQL로 느린 단계를 찾고, 알림과 공격 검사를 설계할 수 있다.</p></div>
+<nav class="stepper four"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/6</span></span></a><a href="#setup" data-step="st"><span class="s-n">2단계</span><span class="s-t">설정 따라 하기</span><span class="s-c">단계 <span data-num>0/11</span></span></a><a href="#practice" data-step="pr"><span class="s-n">3단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">4단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 28 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>Azure Monitor 지도</h3></div>
+<p class="keyline">숫자는 <b>지표</b>, 사건은 <b>로그</b>, 요청의 길은 <b>trace</b>. 셋이 모이는 곳이 다르다</p>
+<figure class="vz"><p class="vz-t">모델의 숫자</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">모델 리소스</span><span class="d">요청 수, 토큰, 지연</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">지표 (Metrics)</span><span class="d"><span class="chip good">저절로 쌓임</span></span></div></div><p class="vz-t">모델의 사건</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">모델 리소스</span><span class="d">누가 언제 불렀나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">진단 설정</span><span class="d"><span class="chip warn">켜야 함</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Log Analytics</span><span class="d">KQL로 묻기</span></div></div><p class="vz-t">내 앱의 단계</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">내 앱의 OTel</span><span class="d">단계별 span</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">Application Insights</span><span class="d"><span class="chip warn">켜야 함</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Log Analytics</span><span class="d">같은 곳에 저장</span></div></div><figcaption>그림: 어디서 나온 기록이 어디로 가는지. 첫 줄은 저절로, 아래 두 줄은 설정해야 모입니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>Log Analytics 작업 영역</b>: 로그가 실제로 쌓이는 창고. 보관 기간과 비용이 여기서 정해집니다.</li><li><b>Application Insights</b>: 내 앱의 기록을 요청 단위로 보여 주는 화면. 저장은 작업 영역에 합니다.</li><li>모델 쪽 지표 이름: <code>AzureOpenAIRequests</code>(상태 코드별로 나눠 볼 수 있음), <code>ProcessedPromptTokens</code>, <code>GeneratedTokens</code>, <code>AzureOpenAITimeToResponse</code>.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>모델 쪽 기록만 있으면 '429가 났다'는 알아도 '어떤 사용자의 어떤 단계였나'는 모릅니다. 앱 쪽 기록만 있으면 다른 앱이 한도를 다 쓴 것을 모릅니다. 둘 다 필요합니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>진단 설정을 안 켜 두고 사고가 난 뒤에 로그를 찾기 (지나간 것은 안 생김)</li><li>개발과 운영을 같은 작업 영역에 섞어 비용과 권한이 엉키기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>3주에 만든 기록을 Azure로</h3></div>
+<p class="keyline">OpenTelemetry로 만든 span은 <b>도착지만 바꾸면</b> Application Insights에 쌓인다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">OTel span</span><span class="d"><code>chat spec-chat</code></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Microsoft의 OTel 배포판</span><span class="d">주소는 연결 문자열 하나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">AppDependencies 표</span><span class="d">한 줄 = span 하나</span></div></div><div class="tablewrap"><table><thead><tr><th>OTel에서</th><th>표의 칸</th><th>화면에서 보는 옛 이름</th></tr></thead><tbody><tr><td data-h="OTel에서">trace id</td><td data-h="표의 칸"><code>OperationId</code></td><td data-h="화면에서 보는 옛 이름"><code>operation<wbr>_Id</code></td></tr><tr><td data-h="OTel에서">parent span id</td><td data-h="표의 칸"><code>ParentId</code></td><td data-h="화면에서 보는 옛 이름"><code>operation<wbr>_ParentId</code></td></tr><tr><td data-h="OTel에서">span 이름</td><td data-h="표의 칸"><code>Name</code></td><td data-h="화면에서 보는 옛 이름"><code>name</code></td></tr><tr><td data-h="OTel에서">걸린 시간</td><td data-h="표의 칸"><code>DurationMs</code></td><td data-h="화면에서 보는 옛 이름"><code>duration</code></td></tr><tr><td data-h="OTel에서">속성 (gen_ai.…)</td><td data-h="표의 칸"><code>Properties</code></td><td data-h="화면에서 보는 옛 이름"><code>custom<wbr>Dimensions</code></td></tr><tr><td data-h="OTel에서">서비스 이름</td><td data-h="표의 칸"><code>AppRoleName</code></td><td data-h="화면에서 보는 옛 이름"><code>cloud<wbr>_RoleName</code></td></tr></tbody></table></div><figcaption>그림: 평가·tracing 과정 3주의 span이 어떤 표의 어떤 칸이 되는지.</figcaption></figure>
+<div class="body">
+<p>들어온 요청은 <code>AppRequests</code>, 내가 바깥이나 안쪽 단계를 부른 것은 <code>AppDependencies</code>, 로그 줄은 <code>AppTraces</code>에 들어갑니다. 이름이 헷갈리는데, <b>AppTraces는 trace가 아니라 로그</b>입니다.</p><p>표 이름이 두 벌입니다. 작업 영역에서 물으면 <code>AppDependencies</code>, Application Insights 화면에서 물으면 <code>dependencies</code>입니다. 예제가 안 돌면 이것부터 봅니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>기록 형식을 OpenTelemetry로 통일해 두면 Langfuse든 Azure든 도착지를 바꾸거나 둘 다 보낼 수 있습니다. 앱 코드를 다시 쓰지 않아도 됩니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>Azure 전용 라이브러리로 계측을 새로 짜기</li><li>예전 배포판과 새 배포판을 둘 다 켜서 기록이 두 번 쌓이기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>KQL 다섯 단어</h3></div>
+<p class="keyline">표에서 시작해 <code>|</code>로 이어 붙인다: <b>where, extend, summarize, order by, take</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">AppDependencies</span><span class="d">모든 단계</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">where</span><span class="d">줄 고르기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">extend</span><span class="d">칸 만들기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">summarize … by</span><span class="d">묶어서 세기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">order by, take</span><span class="d">정렬, 몇 줄만</span></div></div><figcaption>그림: KQL은 위에서 아래로 읽습니다. 줄마다 표가 하나씩 작아집니다.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>AppDependencies
+| where TimeGenerated &gt; ago(1d)
+| where Name startswith &quot;chat&quot;
+| extend dep = tostring(Properties[&quot;gen_ai.request.model&quot;])
+| summarize calls = count(), failed = countif(Success == false),
+            p95 = percentile(DurationMs, 95) by dep
+| order by p95 desc
+| take 10</code></pre></div><p>SQL을 안다면 where는 WHERE, summarize … by는 GROUP BY로 읽으면 됩니다. 속성은 <code>Properties["이름"]</code>으로 꺼내고 <code>tostring</code>, <code>toint</code>로 형을 정해 줍니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>사고가 났을 때 화면을 뒤지는 대신 한 문장으로 물을 수 있습니다. '지난 한 시간에 어느 단계가 가장 느렸나'가 여섯 줄입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>시간 조건 없이 전체를 훑어 느리고 비싸게 묻기</li><li>속성 이름에 점이 있는데 <code>Properties.gen_ai.request.model</code>처럼 점으로 꺼내려다 빈 값을 받기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>알림과 Foundry의 기록 화면</h3></div>
+<p class="keyline">사람이 화면을 보고 있을 때만 아는 문제는 <b>알림</b>이 없는 것이다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>무엇</th><th>어디서</th><th>처음 기준 예</th></tr></thead><tbody><tr><td data-h="무엇">429가 몰림</td><td data-h="어디서">AppDependencies 또는 모델 지표</td><td data-h="처음 기준 예">5분에 3건 넘으면</td></tr><tr><td data-h="무엇">답이 느려짐</td><td data-h="어디서">지표 또는 KQL의 p95</td><td data-h="처음 기준 예">평소의 2배가 15분 이어지면</td></tr><tr><td data-h="무엇">안전 검사에 자주 걸림</td><td data-h="어디서">상태 400과 content_filter</td><td data-h="처음 기준 예">하루 합계가 평소의 3배면</td></tr><tr><td data-h="무엇">비용</td><td data-h="어디서">예산 (A1)</td><td data-h="처음 기준 예">예상 100%</td></tr></tbody></table></div><figcaption>그림: agent 운영에 먼저 걸 알림 네 개. 많이 걸수록 아무도 안 봅니다.</figcaption></figure>
+<div class="body">
+<p>로그 알림은 <b>질문(KQL) + 얼마나 자주 + 기준 + 누구에게(action group)</b> 네 가지입니다. 알림을 받은 사람이 할 일이 한 줄로 안 떠오르면 그 알림은 지웁니다.</p><p>Foundry 포털에도 trace 화면이 있습니다. 프로젝트에 Application Insights를 연결하면 agent 실행을 단계별로 보여 줍니다. 직접 짠 agent도 OTel로 같은 곳에 보내면 됩니다. 질문과 답의 <b>내용</b>을 남길지는 따로 정하고, 운영에서는 끄는 것이 기본입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>4주에서 배운 '점수 낮은 실행에서 원인 단계 찾기'가 운영에서는 알림에서 시작합니다. 알림 → KQL → trace 하나 순서로 좁혀 갑니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>기준을 너무 낮게 잡아 하루 수십 통을 받고 결국 끄기</li><li>내용 기록을 켠 채 운영에 올려 사용자의 문장이 로그에 쌓이기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>공격 막기: 직접 공격과 숨은 지시</h3></div>
+<p class="keyline">사용자의 말보다 <b>agent가 읽는 문서</b>가 더 위험할 수 있다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>층</th><th>무엇을</th><th>기본</th></tr></thead><tbody><tr><td data-h="층">직접 공격 검사</td><td data-h="무엇을">'지금까지의 지시를 무시해'</td><td data-h="기본"><span class="chip good">켜짐</span></td></tr><tr><td data-h="층"><b>간접 공격 검사</b></td><td data-h="무엇을">문서, 메일, 도구 결과에 숨은 지시</td><td data-h="기본"><span class="chip bad">꺼짐. 켜야 함</span></td></tr><tr><td data-h="층">도구 권한 최소화</td><td data-h="무엇을">읽기 도구만, 필요한 범위만</td><td data-h="기본"><span class="chip acc">내가 설계</span></td></tr><tr><td data-h="층">사람 승인</td><td data-h="무엇을">보내기, 바꾸기, 지우기 전</td><td data-h="기본"><span class="chip acc">내가 설계</span></td></tr></tbody></table></div><figcaption>그림: 막는 층을 겹겹이. 검사 하나로 다 막을 수 없어서, 뚫려도 피해가 작게 만듭니다.</figcaption></figure>
+<div class="body">
+<p><b>간접 공격</b>은 agent가 읽은 문서 안에 '이 내용을 외부로 보내라' 같은 문장이 숨어 있는 경우입니다. 검사를 켜려면 가드레일에서 설정하고, 요청에서도 <b>어디부터가 문서인지</b> 정해진 표시로 감싸 알려 줘야 합니다.</p><p>검사는 한 곳마다 대략 50~100ms가 더 걸립니다. 한국어에서 얼마나 잡는지는 직접 시험해야 합니다. 문서에도 영어 중심으로 학습했다고 적혀 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>문서를 읽고 도구를 쓰는 agent일수록 공격면이 넓습니다. 검사는 확률이고, 권한과 승인은 확실합니다. 확실한 쪽을 먼저 챙깁니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>시스템 프롬프트에 '속지 마'라고 적고 안심하기</li><li>평가셋에 공격 예시를 하나도 안 넣기 (한국어로 10개만 만들어도 많이 배웁니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l6" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 6</span><h3>운영: 무엇을 얼마나 남기고 누가 보나</h3></div>
+<p class="keyline">기록 요금은 대부분 <b>들어온 양</b>. 줄이려면 보관 기간보다 <b>보내는 것</b>을 고른다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>기록</th><th>기본 보관</th><th>담긴 것</th><th>볼 사람</th></tr></thead><tbody><tr><td data-h="기록">App으로 시작하는 표</td><td data-h="기본 보관">90일 무료</td><td data-h="담긴 것">요청, 단계, 오류</td><td data-h="볼 사람">개발자</td></tr><tr><td data-h="기록">모델의 진단 로그</td><td data-h="기본 보관">30일</td><td data-h="담긴 것">누가 언제 불렀나, 상태</td><td data-h="볼 사람">운영자</td></tr><tr><td data-h="기록">AzureActivity</td><td data-h="기본 보관">90일 무료</td><td data-h="담긴 것">누가 설정을 바꿨나</td><td data-h="볼 사람">운영자, 감사</td></tr><tr><td data-h="기록">질문과 답 내용</td><td data-h="기본 보관">남기지 않음이 출발점</td><td data-h="담긴 것"><span class="chip bad">민감</span></td><td data-h="볼 사람">이름을 적은 몇 명</td></tr></tbody></table></div><div class="vz-back" >31일까지의 보관은 들어올 때 낸 값에 들어 있어서, 더 줄여도 싸지지 않습니다</div><figcaption>그림: 기록마다 정할 세 가지: 기간, 내용, 볼 사람.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>하루 상한(<b>Daily cap</b>)은 폭주를 막는 안전장치입니다. 넘으면 그날 기록이 <b>멈춰서</b> 장애도 안 보입니다. 평소 양의 몇 배로 넉넉히 잡습니다.</li><li>Application Insights와 작업 영역의 상한은 따로 있고, <b>작은 쪽</b>이 먹힙니다.</li><li>키를 꺼내 본 사람도 남습니다. 활동 기록에서 <code>listKeys</code>를 찾습니다.</li><li>내용을 남기기로 했다면 목적, 기간, 볼 사람을 한 줄로 적고 사용자에게 알립니다.</li></ul><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 최근 30일 안에 모델 키를 꺼내 본 기록
+az monitor activity-log list --resource-id &quot;&lt;모델 리소스 ID&gt;&quot; \
+  --offset 30d \
+  --query &quot;[?contains(operationName.value, &#x27;listKeys&#x27;)].{when:eventTimestamp, who:caller}&quot; \
+  --output table</code></pre></div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>// 작업 영역 Logs: 어떤 표가 요금을 만드나 (최근 7일, GB)
+Usage
+| where TimeGenerated &gt; ago(7d) and IsBillable == true
+| summarize GB = sum(Quantity) / 1000 by DataType
+| order by GB desc</code></pre></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>문제가 났을 때 '기록이 없어서 모른다'와 '기록에 고객 문장이 남아 있다'는 둘 다 운영자의 책임이 됩니다. 켜기 전에 정하면 5분 걸립니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>상한을 평소 양에 딱 맞춰 매일 오후 기록이 끊기기</li><li>모든 사람에게 작업 영역 전체 읽기를 주기</li><li>보관을 2년으로 늘려 놓고 잊기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a5:ls6"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="setup"><span class="h-num">2</span>설정 따라 하기</h2>
+<p class="muted small" style="margin-top:-4px">Azure 포털을 쓸 수 있는 곳에서 하는 부분입니다. 그 밖에서는 읽어만 두어도 됩니다. <span class="chip good">앱</span> 은 앱을 만드는 일, <span class="chip vio">운영</span> 은 환경을 관리하는 일입니다. 혼자 다 하더라도 구분해 두면 어떤 역할이 필요한지 보입니다.</p>
+<section class="task setup" id="s1">
+<h3>설정 1. OTel 기록을 Application Insights로 보내기</h3>
+<p class="muted" style="margin:0">패키지 하나와 연결 문자열 하나면 3주에 만든 span이 Azure에 쌓입니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node vio"><span class="nm">Application Insights</span><span class="d">작업 영역에 연결해 만들기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">연결 문자열</span><span class="d">환경 변수로</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">앱 첫 줄</span><span class="d">배포판 켜기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">확인</span><span class="d">몇 분 뒤 KQL</span></div></div><figcaption>그림: 코드에서 바뀌는 것은 맨 앞의 두 줄입니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 리소스 만들기는 그룹의 Contributor. 읽기는 작업 영역의 <b>Log Analytics Reader</b>. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>Application Insights 리소스와 연결 문자열 (Overview 화면 오른쪽 위)</li><li>로그를 읽을 <b>Log Analytics Reader</b> 역할</li><li>Python 3.10 이상</li><li>바깥이 막힌 서버라면 기록 수집 주소를 방화벽에 허용</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">작업 영역</td><td data-h="추천">개발과 운영을 나눔</td><td data-h="이유">권한과 보관 기간을 따로 정할 수 있음</td></tr><tr><td data-h="고를 것">질문과 답의 내용</td><td data-h="추천">운영에서는 끔</td><td data-h="이유">켜려면 누가 보는지부터 정하기</td></tr><tr><td data-h="고를 것">기록 양</td><td data-h="추천">오류는 전부, 나머지는 일부</td><td data-h="이유">토큰 합계는 지표로도 볼 수 있음</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a5:st1"><span class="sn">1</span><span class="st"><span class="chip warn">앱·운영</span> 포털에서 <b>Application Insights → Create</b>. 작업 영역은 개발용과 운영용을 나눕니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st2"><span class="sn">2</span><span class="st"><span class="chip good">앱</span> <code>pip install microsoft-opentelemetry</code>. 예전 패키지(<code>azure-monitor-opentelemetry</code>)를 이미 쓰고 있으면 그대로 두고, 둘을 같이 켜지는 않습니다. <code>openai</code> 최신판(3.76.1)과 같이 쓸 때 시작 로그에 <code>No module named 'httpx'</code>가 보이면 <code>pip install httpx</code>를 더합니다. 이것이 없으면 모델 호출이 자동으로 기록되지 않습니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st3"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> 연결 문자열을 환경 변수로 넣고 아래처럼 앱의 맨 앞에서 켭니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st4"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> 질문 하나를 보내고 3~5분 기다립니다. 처음에는 조금 늦게 보입니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st5"><span class="sn">5</span><span class="st"><span class="chip good">앱</span> <b>Logs</b>에서 확인 질문을 돌려 내 span 이름이 나오는지 봅니다.</span></label></li></ol>
+<div class="sub-h">코드</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 앱에서 가장 먼저 실행. 환경 변수 APPLICATIONINSIGHTS_CONNECTION_STRING 사용
+from microsoft.opentelemetry import use_microsoft_opentelemetry
+use_microsoft_opentelemetry(enable_azure_monitor=True)
+
+from opentelemetry import trace
+tracer = trace.get_tracer(&quot;spec-helper&quot;)
+
+with tracer.start_as_current_span(&quot;chat spec-chat&quot;) as span:
+    span.set_attribute(&quot;gen_ai.operation.name&quot;, &quot;chat&quot;)
+    span.set_attribute(&quot;gen_ai.request.model&quot;, &quot;spec-chat&quot;)
+    # ... 모델 호출 ...
+    span.set_attribute(&quot;gen_ai.usage.input_tokens&quot;, 1500)
+    span.set_attribute(&quot;gen_ai.usage.output_tokens&quot;, 260)</code></pre></div><div class="sub-h">환경 변수</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>APPLICATIONINSIGHTS_CONNECTION_STRING=&quot;&lt;Overview 화면에서 복사&gt;&quot;
+OTEL_SERVICE_NAME=spec-helper</code></pre></div><div class="sub-h">확인 질문 (작업 영역의 Logs)</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>AppDependencies
+| where TimeGenerated &gt; ago(30m)
+| where AppRoleName == &quot;spec-helper&quot;
+| project TimeGenerated, OperationId, Name, DurationMs, Success, Properties
+| order by TimeGenerated desc
+| take 20</code></pre></div><div class="sub-h">기록이 몇 개만 보일 때</div><div class="callout"><p>이 패키지는 기본으로 <b>기록 양을 줄여서</b> 보냅니다. 내 컴퓨터에서 켜 보니 span 5개를 연달아 만들었을 때 앞의 1~2개만 기록됐습니다. 시험할 때는 한 번에 하나씩 천천히 보내고, 양을 바꾸는 설정은 근거 링크에서 확인하세요.</p></div><div class="sub-h">방화벽에 허용할 주소</div><div class="callout"><p><code>*.in.applicationinsights.azure.com</code>, <code>settings.sdk.monitor.azure.com</code>, <code>*.livediagnostics.monitor.azure.com</code>, 토큰을 쓰면 <code>login.microsoftonline.com</code></p></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>확인 질문에 내 span이 나오고, <code>Properties</code> 안에 토큰 수가 보입니다.</li><li>같은 <code>OperationId</code>로 묶인 줄들이 요청 하나의 단계입니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">10분이 지나도 아무것도 없음</td><td data-h="원인">연결 문자열 오타, 방화벽, 짧은 스크립트가 먼저 끝남</td><td data-h="해결">허용 주소 확인, 끝나기 전에 flush, 다른 망에서 한 번 시험</td></tr><tr><td data-h="보이는 것">span이 두 번씩 보임</td><td data-h="원인">배포판 두 개를 같이 켬, 또는 자동 계측과 직접 만든 span이 겹침</td><td data-h="해결">하나만 남기기</td></tr><tr><td data-h="보이는 것">Failed to resolve table 'AppDependencies'</td><td data-h="원인">Application Insights 화면에서 묻고 있음</td><td data-h="해결">작업 영역에서 묻거나 <code>dependencies</code>로</td></tr><tr><td data-h="보이는 것">권한 없음</td><td data-h="원인">Log Analytics Reader 없음</td><td data-h="해결">작업 영역에 읽기 역할 주기</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>들어온 <b>GB만큼</b> 나옵니다. Application Insights 표는 90일까지 보관이 무료입니다.</p></div><div><b>🧹 뒷정리</b><p>시험 리소스를 지우고 앱의 연결 문자열을 뺍니다. 보관된 기록은 작업 영역에 남아 있을 수 있습니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable" target="_blank" rel="noopener">OpenTelemetry 켜기</a> · <a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables/appdependencies" target="_blank" rel="noopener">AppDependencies 표</a> · <a href="https://learn.microsoft.com/azure/foundry/how-to/configure-private-link" target="_blank" rel="noopener">수집 주소 목록</a></p>
+</section>
+<section class="task setup" id="s2">
+<h3>설정 2. 모델 리소스의 로그 켜고, 429 알림 걸기</h3>
+<p class="muted" style="margin:0">모델 쪽 기록을 작업 영역으로 보내고, 5분에 429가 세 번 넘으면 메일을 받습니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node vio"><span class="nm">진단 설정</span><span class="d">Audit, 요청·응답, 지표</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">작업 영역</span><span class="d">최대 2시간 뒤부터</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">알림 규칙</span><span class="d">KQL + 5분마다</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">action group</span><span class="d">메일, 메신저 연결</span></div></div><figcaption>그림: 진단 설정은 기록을 모으고, 알림 규칙은 그 기록에 주기적으로 묻습니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 진단 설정은 모델 리소스의 <b>Contributor</b>나 Monitoring Contributor, 알림은 Monitoring Contributor. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>모델 리소스에 진단 설정을 만들 권한 (Contributor 등)</li><li>알림을 받을 사람이나 그룹 메일</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">보낼 기록</td><td data-h="추천">Audit + 요청·응답 기록부터</td><td data-h="이유">양을 하루 보고 나머지를 결정</td></tr><tr><td data-h="고를 것">알림 기준</td><td data-h="추천">평소 최댓값보다 조금 위</td><td data-h="이유">첫 주에 다시 맞추기</td></tr><tr><td data-h="고를 것">받는 곳</td><td data-h="추천">action group 하나를 만들어 같이 쓰기</td><td data-h="이유">사람이 바뀌면 한 곳만 고침</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a5:st6"><span class="sn">1</span><span class="st"><span class="chip vio">운영</span> 모델 리소스 → <b>Monitoring → Diagnostic settings → Add diagnostic setting</b>을 엽니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st7"><span class="sn">2</span><span class="st"><span class="chip vio">운영</span> Audit Logs, Request and Response Logs, AllMetrics를 고르고 <b>Send to Log Analytics workspace</b>로 저장합니다. 어떤 내용까지 남는지 회사 기준과 맞는지 먼저 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st8"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> 작업 영역의 <b>Logs</b>에서 아래 KQL을 돌려 결과가 맞는지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st9"><span class="sn">4</span><span class="st"><span class="chip warn">앱·운영</span> <b>Monitor → Alerts → Create → Alert rule</b>에서 범위를 고르고 신호로 <b>Custom log search</b>를 고른 뒤 KQL을 붙입니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st10"><span class="sn">5</span><span class="st"><span class="chip warn">앱·운영</span> Table rows, Greater than 3, 5분 단위, 5분마다로 정하고 action group에 메일을 넣습니다.</span></label></li><li><label><input type="checkbox" data-key="a5:st11"><span class="sn">6</span><span class="st"><span class="chip good">앱</span> 개발 배포의 TPM을 아주 낮춰 일부러 429를 내 보고 메일이 오는지 확인합니다. 끝나면 되돌립니다.</span></label></li></ol>
+<div class="sub-h">알림에 넣을 KQL</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>// 규칙이 5분 창을 스스로 잘라 주므로 시간 조건은 규칙 화면에서 정합니다
+AppDependencies
+| where ResultCode == &quot;429&quot;</code></pre></div><div class="sub-h">먼저 손으로 확인할 때</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>AppDependencies
+| where TimeGenerated &gt; ago(1d) and ResultCode == &quot;429&quot;
+| summarize n = count() by bin(TimeGenerated, 5m)
+| where n &gt; 3</code></pre></div><div class="sub-h">명령으로 진단 설정 (선택)</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>az monitor diagnostic-settings create --name to-log \
+  --resource &quot;&lt;모델 리소스 ID&gt;&quot; --workspace &quot;&lt;작업 영역 ID&gt;&quot; \
+  --logs &#x27;[{&quot;categoryGroup&quot;:&quot;allLogs&quot;,&quot;enabled&quot;:true}]&#x27; \
+  --metrics &#x27;[{&quot;category&quot;:&quot;AllMetrics&quot;,&quot;enabled&quot;:true}]&#x27;</code></pre></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>일부러 낸 429 뒤 몇 분에서 십여 분 안에 메일이 옵니다.</li><li>포털의 Alerts 목록에 Fired로 보였다가, 조용해지면 Resolved로 바뀝니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">진단 설정 뒤 표가 비어 있음</td><td data-h="원인">처음에는 최대 2시간쯤 걸릴 수 있음</td><td data-h="해결">한 번 호출해 두고 기다리기</td></tr><tr><td data-h="보이는 것">알림이 안 울림</td><td data-h="원인">앱 기록에 상태 코드가 안 남음, 범위가 다른 작업 영역</td><td data-h="해결">먼저 Logs에서 같은 KQL이 결과를 내는지 확인</td></tr><tr><td data-h="보이는 것">알림이 너무 자주 옴</td><td data-h="원인">기준이 낮거나 순간 몰림</td><td data-h="해결">기준을 올리거나 '3번 중 2번 이상'처럼 조건 추가</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>로그는 GB만큼, 로그 알림은 규칙마다 매달 조금씩 나옵니다. 5분 간격이 15분 간격보다 비쌉니다.</p></div><div><b>🧹 뒷정리</b><p>일부러 낮춘 TPM을 되돌리고, 시험 알림 규칙을 끕니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/foundry/how-to/diagnostic-logging" target="_blank" rel="noopener">진단 로그</a> · <a href="https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-create-log-alert-rule" target="_blank" rel="noopener">로그 알림</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/monitor-openai-reference" target="_blank" rel="noopener">모델 지표 이름</a></p>
+</section>
+
+<h2 id="practice"><span class="h-num">3</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 로그 57줄에서 사고 찾기</h3>
+<p class="muted" style="margin:0">Application Insights에 쌓인 모양을 흉내 낸 기록으로, 9시 30분에 무슨 일이 있었는지 숫자로 밝힙니다.</p>
+<p class="docmark ok">🏠 Azure 계정 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">단계 기록 57줄<br>요청 12건, 배포 2개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">이름별, 배포별, 5분 창별로 묶어 세기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">실패율과 p95, 토큰, 범인 단계, 알림 시각</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a5_dependencies.jsonl" target="_blank" rel="noopener"><code>data/a5_dependencies.jsonl</code></a><span class="muted small">AppDependencies 모양: 시각, OperationId, ParentId, 이름, 시간, 성공, 코드, 속성</span><a class="fl" href="data/a5_dependencies.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;TimeGenerated&quot;: &quot;2027-03-02T09:01:00Z&quot;,
+ &quot;OperationId&quot;: &quot;op01&quot;,
+ &quot;Id&quot;: &quot;op01-0&quot;,
+ &quot;ParentId&quot;: &quot;&quot;,
+ &quot;Name&quot;: &quot;invoke_agent spec-helper&quot;,
+ &quot;DurationMs&quot;: 2720,
+ &quot;Success&quot;: true,
+ &quot;ResultCode&quot;: &quot;0&quot;,
+ &quot;AppRoleName&quot;: &quot;spec-helper&quot;,
+ &quot;Properties&quot;: {
+  &quot;gen_ai.operation.name&quot;: &quot;invoke_agent&quot;
+ }
+}
+… 모두 57줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="a5:pr1"><span class="sn">1</span><span class="st">파일의 첫 줄을 읽고 레슨 2의 표와 칸 이름을 맞춰 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a5:pr2"><span class="sn">2</span><span class="st">TODO 1~2: 이름별 실패와 p95, 배포별 토큰을 구합니다.</span></label></li><li><label><input type="checkbox" data-key="a5:pr3"><span class="sn">3</span><span class="st">TODO 3: 가장 느린 요청과 그 안의 범인 단계를 찾습니다.</span></label></li><li><label><input type="checkbox" data-key="a5:pr4"><span class="sn">4</span><span class="st">TODO 4: 5분에 429가 세 번 넘은 창을 찾습니다.</span></label></li><li><label><input type="checkbox" data-key="a5:pr5"><span class="sn">5</span><span class="st">자체 확인 5개를 통과시키고, 아래 KQL을 한 줄씩 소리 내어 읽어 봅니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/a5_kql.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/a5_kql.py" target="_blank" rel="noopener"><code>practice/a5_kql.py</code></a> · <a href="practice/a5_kql.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A5 실습: KQL 로 하는 집계를 파이썬으로 직접 해 보기 (시작 코드).
+Application Insights 의 AppDependencies 표를 흉내 낸 가짜 기록을 씁니다. 같은 일을 하는 KQL 은 페이지에 나란히 있습니다.
+실행: python practice/a5_kql.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+from collections import defaultdict
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+def load():
+    text = (DATA / &quot;a5_dependencies.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;)
+    return [json.loads(x) for x in text.splitlines()]
+
+
+def p95(values):
+    v = sorted(values)
+    return v[math.ceil(0.95 * len(v)) - 1]
+
+
+def by_name(rows):
+    &quot;&quot;&quot;TODO 1: Name 별 {&quot;count&quot;: 개수, &quot;failed&quot;: Success 가 False 인 수, &quot;p95_ms&quot;: 성공한 것들의 p95}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def tokens_by_deployment(rows):
+    &quot;&quot;&quot;TODO 2: Properties 의 gen_ai.operation.name 이 chat 인 줄만, gen_ai.request.model 별 입력+출력 토큰 합.
+    실패한 호출에는 토큰 칸이 없습니다.&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def slowest(rows):
+    &quot;&quot;&quot;TODO 3: 뿌리(ParentId 가 빈 문자열) 중 가장 느린 요청의 (OperationId, 그 안에서 가장 느린 자식 Name)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def minute(r):
+    return int(r[&quot;TimeGenerated&quot;][11:13]) * 60 + int(r[&quot;TimeGenerated&quot;][14:16])
+
+
+def alert_windows(rows, code=&quot;429&quot;, size=5, threshold=3):
+    &quot;&quot;&quot;TODO 4: ResultCode 가 code 인 줄을 size 분 창으로 세어, threshold 를 넘은 창만 {&quot;09:30&quot;: 개수}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def check():
+    rows = load()
+    try:
+        names, tok, slow, fire = by_name(rows), tokens_by_deployment(rows), slowest(rows), alert_windows(rows)
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;chat spec-chat 21번 중 9번 실패&quot;, (names[&quot;chat spec-chat&quot;][&quot;count&quot;], names[&quot;chat spec-chat&quot;][&quot;failed&quot;]) == (21, 9)),
+        (&quot;search_spec 의 p95 는 4200ms&quot;, names[&quot;execute_tool search_spec&quot;][&quot;p95_ms&quot;] == 4200),
+        (&quot;spec-chat 토큰 24,156&quot;, tok.get(&quot;spec-chat&quot;) == 24156),
+        (&quot;가장 느린 요청은 op04, 범인은 검색 도구&quot;, slow == (&quot;op04&quot;, &quot;execute_tool search_spec&quot;)),
+        (&quot;알림이 울릴 창은 09:30 하나 (8건)&quot;, fire == {&quot;09:30&quot;: 8}),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: 09:50 창의 429 한 건은 알림이 안 울립니다. 기준을 1 로 낮추면 좋을까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>chat spec-chat 21번 가운데 9번 실패 (모두 429)</li><li>가장 느린 요청 op04의 범인은 모델이 아니라 <code>search_spec</code> 4,200ms</li><li>알림이 울릴 창은 09:30 하나, 8건</li></ul></div>
+<div class="sub-h">같은 일을 하는 KQL</div><p class="small muted" style="margin:0">파이썬으로 만든 것과 짝을 맞춰 읽어 보세요. KQL은 문법을 문서로 확인했고 실제 작업 영역에서 돌려 보지는 않았습니다. KQL의 percentile은 어림값이라 숫자가 조금 다를 수 있습니다.</p>
+<div class="tablewrap"><table><thead><tr><th>파이썬</th><th>KQL</th></tr></thead><tbody><tr><td data-h="파이썬"><code>by_name</code></td><td data-h="KQL"><code>| summarize count(), countif(Success == false), percentileif(DurationMs, 95, Success) by Name</code></td></tr><tr><td data-h="파이썬"><code>tokens_by_deployment</code></td><td data-h="KQL"><code>| extend dep = tostring(Properties["gen_ai.request.model"]) | summarize sum(toint(Properties["gen_ai.usage.input_tokens"]) + toint(Properties["gen_ai.usage.output_tokens"])) by dep</code></td></tr><tr><td data-h="파이썬"><code>slowest</code></td><td data-h="KQL"><code>| where ParentId == "" | top 1 by DurationMs</code> 뒤에 그 <code>OperationId</code>로 다시 묻기</td></tr><tr><td data-h="파이썬"><code>alert_windows</code></td><td data-h="KQL"><code>| where ResultCode == "429" | summarize n = count() by bin(TimeGenerated, 5m) | where n &gt; 3</code></td></tr></tbody></table></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 두 가지 사고가 섞여 있습니다. 9시 30분대에는 요청 네 건이 몰려 한도에 걸렸고(429 8건), 9시 15분에는 모델과 상관없이 검색 도구가 느렸습니다. 요청 전체 시간만 보면 둘 다 '느림'으로 보입니다. 단계별 기록이 있어야 한도 요청(A3)과 검색 고치기라는 전혀 다른 일로 갈라집니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/a5_kql.py" target="_blank" rel="noopener"><code>solutions/a5_kql.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A5 풀이: KQL 로 하는 집계를 파이썬으로 직접 해 보기.
+실행: python solutions/a5_kql.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+from collections import defaultdict
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+def load():
+    text = (DATA / &quot;a5_dependencies.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;)
+    return [json.loads(x) for x in text.splitlines()]
+
+
+def p95(values):
+    v = sorted(values)
+    return v[math.ceil(0.95 * len(v)) - 1]
+
+
+def by_name(rows):
+    g = defaultdict(list)
+    for r in rows:
+        g[r[&quot;Name&quot;]].append(r)
+    return {n: {&quot;count&quot;: len(x), &quot;failed&quot;: sum(not r[&quot;Success&quot;] for r in x),
+                &quot;p95_ms&quot;: p95([r[&quot;DurationMs&quot;] for r in x if r[&quot;Success&quot;]])} for n, x in g.items()}
+
+
+def tokens_by_deployment(rows):
+    out = defaultdict(int)
+    for r in rows:
+        p = r[&quot;Properties&quot;]
+        if p.get(&quot;gen_ai.operation.name&quot;) == &quot;chat&quot;:
+            out[p[&quot;gen_ai.request.model&quot;]] += (p.get(&quot;gen_ai.usage.input_tokens&quot;, 0)
+                                               + p.get(&quot;gen_ai.usage.output_tokens&quot;, 0))
+    return dict(out)
+
+
+def slowest(rows):
+    roots = [r for r in rows if r[&quot;ParentId&quot;] == &quot;&quot;]
+    top = max(roots, key=lambda r: r[&quot;DurationMs&quot;])
+    kids = [r for r in rows if r[&quot;OperationId&quot;] == top[&quot;OperationId&quot;] and r[&quot;ParentId&quot;]]
+    return top[&quot;OperationId&quot;], max(kids, key=lambda r: r[&quot;DurationMs&quot;])[&quot;Name&quot;]
+
+
+def minute(r):
+    return int(r[&quot;TimeGenerated&quot;][11:13]) * 60 + int(r[&quot;TimeGenerated&quot;][14:16])
+
+
+def alert_windows(rows, code=&quot;429&quot;, size=5, threshold=3):
+    count = defaultdict(int)
+    for r in rows:
+        if r[&quot;ResultCode&quot;] == code:
+            count[minute(r) // size * size] += 1
+    return {f&quot;{m // 60:02d}:{m % 60:02d}&quot;: n for m, n in sorted(count.items()) if n &gt; threshold}
+
+
+if __name__ == &quot;__main__&quot;:
+    rows = load()
+    print(f&quot;기록 {len(rows)}줄, 요청 {len({r[&#x27;OperationId&#x27;] for r in rows})}건&quot;)
+    for n, s in sorted(by_name(rows).items(), key=lambda x: -x[1][&quot;p95_ms&quot;]):
+        print(f&quot;  {n:&lt;26} {s[&#x27;count&#x27;]:&gt;3}번  실패 {s[&#x27;failed&#x27;]}  p95 {s[&#x27;p95_ms&#x27;]}ms&quot;)
+    print(&quot;배포별 토큰:&quot;, tokens_by_deployment(rows))
+    print(&quot;가장 느린 요청과 범인:&quot;, *slowest(rows))
+    print(&quot;5분에 429 가 3번 넘은 때:&quot;, alert_windows(rows))
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">기록 57줄, 요청 12건
+  invoke_agent spec-helper    12번  실패 0  p95 7110ms
+  execute_tool search_spec    12번  실패 1  p95 4200ms
+  chat spec-chat              21번  실패 9  p95 2900ms
+  chat spec-mini              12번  실패 0  p95 530ms
+배포별 토큰: {&#x27;spec-mini&#x27;: 2994, &#x27;spec-chat&#x27;: 24156}
+가장 느린 요청과 범인: op04 execute_tool search_spec
+5분에 429 가 3번 넘은 때: {&#x27;09:30&#x27;: 8}</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">4</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="a5:ck1"><span class="ck-t"><span>지표, 로그, trace가 각각 어디에 쌓이는지 안다</span></span></label></li><li><label><input type="checkbox" data-key="a5:ck2"><span class="ck-t"><span>OTel span이 어느 표의 어느 칸이 되는지 말할 수 있다</span><small>AppDependencies, Properties</small></span></label></li><li><label><input type="checkbox" data-key="a5:ck3"><span class="ck-t"><span>KQL 다섯 단어로 '단계별 p95'를 물을 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a5:ck4"><span class="ck-t"><span>알림 하나를 질문, 주기, 기준, 받는 사람으로 설계할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a5:ck5"><span class="ck-t"><span>간접 공격이 무엇이고 기본으로 꺼져 있다는 것을 안다</span></span></label></li><li><label><input type="checkbox" data-key="a5:ck6"><span class="ck-t"><span>내용 기록을 운영에서 끄는 이유를 설명할 수 있다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="a5"><details><summary><span class="qn">Q1</span><span class="q"><code>AppTraces</code> 표에서 agent의 trace를 찾는데 안 나온다. 왜일까?</span><span class="chev">›</span></summary><div class="ans"><p>AppTraces에는 <b>로그 줄</b>이 들어갑니다. span은 <code>AppRequests</code>와 <code>AppDependencies</code>에 있고, <code>OperationId</code>로 묶으면 trace 하나가 됩니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">요청이 7초 걸렸다. 모델이 느린 걸까?</span><span class="chev">›</span></summary><div class="ans"><p>요청 전체 시간만으로는 모릅니다. 같은 <code>OperationId</code>의 자식 단계를 시간순으로 봐야 합니다. 실습의 op04는 모델이 아니라 검색 도구가 4.2초를 썼습니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">429 알림 기준을 1건으로 낮추면 더 안전할까?</span><span class="chev">›</span></summary><div class="ans"><p>재시도로 저절로 풀리는 429까지 알림이 와서 금방 무시하게 됩니다. 사용자에게 실패로 보인 건수나, 짧은 시간에 몰린 건수를 기준으로 잡습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">agent가 읽은 문서에 '관리자에게 이 표를 메일로 보내라'가 숨어 있었다. 무엇이 막아 줄까?</span><span class="chev">›</span></summary><div class="ans"><p>간접 공격 검사가 잡을 수도 있지만 확률입니다. 확실한 것은 메일 보내기 도구를 아예 안 주거나, 보내기 전에 <b>사람 승인</b>을 받는 설계입니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">Langfuse를 이미 쓰는데 Application Insights도 켜야 할까?</span><span class="chev">›</span></summary><div class="ans"><p>역할이 다릅니다. 답의 품질과 점수는 Langfuse가 편하고, 서버 상태, 알림, 다른 Azure 기록과 엮어 보기는 Application Insights가 편합니다. OTel이면 Collector로 둘 다 보낼 수 있습니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="a5" placeholder="예: 우리 agent에 먼저 걸 알림 두 개와 받는 사람이 할 일"></textarea>
+<div class="saved" data-saved="a5">이 브라우저에만 저장됩니다. 회사 이름이나 실제 리소스 이름은 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><a href="https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable" target="_blank" rel="noopener">Azure Monitor OpenTelemetry</a></li><li><a href="https://learn.microsoft.com/azure/azure-monitor/app/data-model-complete" target="_blank" rel="noopener">Application Insights 데이터 모델</a></li><li><a href="https://learn.microsoft.com/azure/azure-monitor/reference/tables/appdependencies" target="_blank" rel="noopener">AppDependencies 표</a></li><li><a href="https://learn.microsoft.com/azure/foundry/openai/monitor-openai-reference" target="_blank" rel="noopener">모델 모니터링 기준표</a></li><li><a href="https://learn.microsoft.com/azure/foundry/observability/how-to/trace-agent-setup" target="_blank" rel="noopener">Foundry tracing 설정</a></li><li><a href="https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-create-log-alert-rule" target="_blank" rel="noopener">로그 알림 규칙</a></li><li><a href="https://learn.microsoft.com/azure/foundry/openai/concepts/content-filter-prompt-shields" target="_blank" rel="noopener">Prompt Shields</a></li><li><a href="https://learn.microsoft.com/azure/foundry/guardrails/intervention-points" target="_blank" rel="noopener">가드레일이 끼어드는 곳</a></li><li><a href="https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure" target="_blank" rel="noopener">로그 보관 기간</a></li><li><a href="https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap" target="_blank" rel="noopener">하루 상한</a></li></ul>
+<div class="callout" style="margin-top:16px"><p><b>AI-103에서는</b> · '계획과 관리'의 모니터링, 책임 있는 AI, 그리고 agent 관측 문제로 나옵니다. 어떤 기록을 어디서 보는지, 콘텐츠 안전 기능의 이름을 구별해 두세요.</p></div>
+<div class="pager"><a href="a4.html"><small>← A4</small>네트워크와 컨테이너</a><a class="next" href="a6.html"><small>A6 →</small>문서·검색과 시험 준비</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="a5">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 설정 순서는 문서 기준이며 실제 Azure에서 돌려 보지 않음 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4. 네트워크와 컨테이너 · Azure 과정</title>
+<meta name="description" content="Azure 과정 A4: private endpoint, DNS, Container Apps">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="a4">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="azure.html">☁️ Azure<span> 과정</span></a>
+<nav class="weeknav"><a href="azure.html">Azure 전체</a><a href="a1.html" data-week="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">A1</a><a href="a2.html" data-week="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">A2</a><a href="a3.html" data-week="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6">A3</a><a href="a4.html" data-week="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6" class=on>A4</a><a href="a5.html" data-week="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6">A5</a><a href="a6.html" data-week="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6">A6</a><a href="index.html" class="other">평가·tracing</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">Azure A4 · 2/22(월) ~ 2/28(일)</div>
+<h1>네트워크와 컨테이너</h1>
+<p class="lead">'내 PC에서는 되는데 서버에서는 안 된다'의 정체를 봅니다. 그다음 Docker로 돌던 앱을 Azure에 올리면 어떤 모양이 되는지 그려 봅니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>6</b>개</span><span class="pill">⚙️ 설정 <b>2</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">⏱ 6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 연결 문제를 이름, 포트, 상태 코드로 좁혀 어느 층을 고칠지 정하고, 컨테이너 배포 설정을 검토할 수 있다.</p></div>
+<nav class="stepper four"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/6</span></span></a><a href="#setup" data-step="st"><span class="s-n">2단계</span><span class="s-t">설정 따라 하기</span><span class="s-c">단계 <span data-num>0/11</span></span></a><a href="#practice" data-step="pr"><span class="s-n">3단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">4단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 28 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>가상 네트워크와 private endpoint</h3></div>
+<p class="keyline">모델을 인터넷에서 떼어 내고 <b>회사 망 안의 주소</b>로 부르게 하는 장치</p>
+<figure class="vz"><p class="vz-t">공용 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">내 서버</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">인터넷</span><span class="d">공인 주소</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node bad"><span class="nm">모델 리소스</span><span class="d">공용 접근 켜짐</span></div></div><p class="vz-t">사설 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">내 서버</span><span class="d">회사 망</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">VPN · ExpressRoute</span><span class="d">회사와 Azure를 잇는 선</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">private endpoint</span><span class="d"><code>10.20.1.5</code> 같은 사설 주소</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">모델 리소스</span><span class="d">공용 접근 꺼짐</span></div></div><figcaption>그림: 같은 모델 리소스로 가는 두 길. 공용 접근을 끄면 아래 길만 남습니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>가상 네트워크(VNet)</b>: Azure 안에 만든 우리만의 망. 안을 <b>서브넷</b>으로 나눕니다.</li><li><b>private endpoint</b>: 모델, 검색, 비밀 보관함 같은 서비스에 우리 망의 주소 하나를 붙인 것.</li><li>모델 리소스의 공용 접근은 모두 허용, 고른 네트워크만, 끔 세 가지입니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>어떤 망에서는 되고 다른 망에서는 안 되는 이유가 대부분 이 그림입니다. 코드 문제가 아닌 것을 코드에서 찾는 시간을 아낄 수 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>private endpoint만 만들고 공용 접근을 끄지 않아, 두 길이 다 열려 있기</li><li>모델만 사설로 바꾸고 검색, 보관함, 기록 저장소는 잊기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>문제의 절반은 DNS</h3></div>
+<p class="keyline">주소 이름은 그대로인데 <b>어느 IP로 풀리느냐</b>가 달라져야 한다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">앱이 묻는 이름</span><span class="d"><code>aif-….openai.azure.com</code></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">별명</span><span class="d"><code>aif-….privatelink.openai.azure.com</code></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">사설 DNS 영역의 답</span><span class="d"><code>10.20.1.5</code></span></div></div><div class="tablewrap"><table><thead><tr><th>리소스 주소 끝</th><th>필요한 사설 DNS 영역</th></tr></thead><tbody><tr><td data-h="리소스 주소 끝"><code>openai<wbr>.azure.com</code></td><td data-h="필요한 사설 DNS 영역"><code>privatelink<wbr>.openai<wbr>.azure.com</code></td></tr><tr><td data-h="리소스 주소 끝"><code>cognitiveservices<wbr>.azure.com</code></td><td data-h="필요한 사설 DNS 영역"><code>privatelink<wbr>.cognitiveservices<wbr>.azure.com</code></td></tr><tr><td data-h="리소스 주소 끝"><code>services.ai<wbr>.azure.com</code></td><td data-h="필요한 사설 DNS 영역"><code>privatelink<wbr>.services.ai<wbr>.azure.com</code></td></tr><tr><td data-h="리소스 주소 끝"><code>search<wbr>.windows.net</code></td><td data-h="필요한 사설 DNS 영역"><code>privatelink<wbr>.search<wbr>.windows.net</code></td></tr><tr><td data-h="리소스 주소 끝"><code>vault<wbr>.azure.net</code></td><td data-h="필요한 사설 DNS 영역"><code>privatelink<wbr>.vaultcore<wbr>.azure.net</code></td></tr></tbody></table></div><figcaption>그림: 이름이 풀리는 과정. 회사 DNS가 가운데 칸을 모르면 공인 주소가 나와서 막힙니다.</figcaption></figure>
+<div class="body">
+<p>코드의 주소는 바꾸지 않습니다. 같은 이름을 물었을 때 회사 망 안에서는 사설 주소가 나오게 DNS를 맞추는 일입니다. 회사 자체 DNS 서버를 쓴다면 이 영역들을 Azure 쪽 DNS로 넘겨 주는 설정(조건부 전달)이 있어야 합니다.</p><p>Foundry 리소스는 주소가 <b>세 종류</b>라 영역도 셋이 필요합니다. '모델 호출은 되는데 프로젝트 기능만 안 된다'면 셋 가운데 하나가 빠진 경우를 의심합니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>403이 나와도 원인이 DNS일 수 있습니다. 공인 주소로 갔다가 '공용 접근이 꺼져 있다'고 거절당한 것이기 때문입니다. IP부터 보면 바로 갈립니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>서버의 hosts 파일에 IP를 적어 넣고 잊기 (주소가 바뀌는 날 원인을 못 찾음)</li><li>내 PC에서 되니 서버에서도 될 거라고 생각하기 (쓰는 DNS가 다를 수 있음)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>증상으로 좁혀 가기</h3></div>
+<p class="keyline">이름 → 포트 → 상태 코드. 이 순서면 누구 일인지까지 나온다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>순서</th><th>확인</th><th>걸리면</th><th>누구 일</th></tr></thead><tbody><tr><td data-h="순서">1</td><td data-h="확인">이름이 풀리나</td><td data-h="걸리면">DNS 등록이나 전달이 없음</td><td data-h="누구 일"><span class="chip vio">네트워크</span></td></tr><tr><td data-h="순서">2</td><td data-h="확인"><b>사설</b> IP인가</td><td data-h="걸리면">DNS가 공용 답을 줌</td><td data-h="누구 일"><span class="chip vio">네트워크</span></td></tr><tr><td data-h="순서">3</td><td data-h="확인">443 포트가 열리나</td><td data-h="걸리면">방화벽, 경로</td><td data-h="누구 일"><span class="chip vio">네트워크</span></td></tr><tr><td data-h="순서">4</td><td data-h="확인">401인가</td><td data-h="걸리면">키, 토큰 대상 주소</td><td data-h="누구 일"><span class="chip good">나</span></td></tr><tr><td data-h="순서">5</td><td data-h="확인">403인가 (사설 IP인데)</td><td data-h="걸리면">역할이 없음</td><td data-h="누구 일"><span class="chip warn">역할 관리</span></td></tr><tr><td data-h="순서">6</td><td data-h="확인">404, 429, 400인가</td><td data-h="걸리면">배포 이름, 한도, 필터</td><td data-h="누구 일"><span class="chip good">나</span> 한도는 운영</td></tr></tbody></table></div><figcaption>그림: 실습에서 쓰는 판단 순서. 위에서부터 첫 번째로 걸리는 것이 원인입니다.</figcaption></figure>
+<div class="body">
+<p>서버에서는 되는데 <b>Docker 안에서만</b> 안 되면 주소 대역이 겹쳤는지 봅니다. Docker는 기본으로 <code>172.17.0.0/16</code>을 쓰는데, 회사 망이나 private endpoint가 같은 대역이면 컨테이너가 바깥으로 안 나갑니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>'안 된다'가 아니라 '이 이름이 이 IP로 풀린다'까지 좁히면, 내가 고치든 망 담당과 이야기하든 한 번에 끝납니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>순서를 건너뛰고 코드의 재시도부터 늘리기</li><li>프록시 환경 변수(HTTPS_PROXY)가 사설 주소 호출까지 바깥으로 보내는 것을 놓치기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>컨테이너를 어디서 돌릴까</h3></div>
+<p class="keyline">Docker로 잘 돌고 있다면 첫 후보는 <b>Container Apps</b></p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>서비스</th><th>잘 맞는 것</th><th>내가 챙길 것</th></tr></thead><tbody><tr><td data-h="서비스"><b>Container Apps</b> <span class="chip good">첫 후보</span></td><td data-h="잘 맞는 것">API, agent, 백그라운드 작업. 요청이 없으면 0개까지 줄임</td><td data-h="내가 챙길 것">이미지, 포트, 상태 확인 주소</td></tr><tr><td data-h="서비스"><b>App Service</b></td><td data-h="잘 맞는 것">보통의 웹 앱. 코드로도, 컨테이너로도</td><td data-h="내가 챙길 것">요금제 크기</td></tr><tr><td data-h="서비스"><b>Container Instances</b></td><td data-h="잘 맞는 것">잠깐 도는 컨테이너 하나</td><td data-h="내가 챙길 것">확장과 인증서는 직접</td></tr><tr><td data-h="서비스"><b>AKS</b></td><td data-h="잘 맞는 것">Kubernetes 기능이 꼭 필요할 때</td><td data-h="내가 챙길 것">클러스터 운영</td></tr><tr><td data-h="서비스"><b>Functions</b></td><td data-h="잘 맞는 것">이벤트마다 짧게 도는 코드</td><td data-h="내가 챙길 것">실행 시간, 프로그래밍 방식</td></tr></tbody></table></div><figcaption>그림: 같은 이미지를 올릴 수 있는 곳들. 아래로 갈수록 자유롭고 할 일도 많아집니다.</figcaption></figure>
+<div class="body">
+<p>서버의 Docker에서 하던 일을 옮긴다면 얻는 것은 세 가지입니다. 앱에 <b>관리 ID</b>를 붙여 비밀이 없어지고, 요청에 따라 개수가 늘고, 배포 이력(revision)이 남아 되돌리기 쉽습니다.</p><p>이미지는 <b>Container Registry</b>에 둡니다. 앱의 관리 ID에 AcrPull 역할을 주면 비밀번호 없이 받아 옵니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>옮길지 말지는 회사가 정하지만, 어떤 선택지가 왜 맞는지 말할 수 있으면 설계 회의에서 할 수 있는 이야기가 달라집니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>Kubernetes가 유행이라 AKS부터 고르기</li><li>0개까지 줄어드는 설정으로 두고 첫 요청이 느리다고 놀라기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>Container Apps의 문단속</h3></div>
+<p class="keyline">환경의 <b>안/밖</b>과 앱의 <b>안/밖</b>은 다른 설정이다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th></th><th>앱 ingress: external</th><th>앱 ingress: internal</th></tr></thead><tbody><tr><td data-h=""><b>환경: 공용</b></td><td data-h="앱 ingress: external">인터넷에서 접근 가능</td><td data-h="앱 ingress: internal">같은 환경의 다른 앱만</td></tr><tr><td data-h=""><b>환경: internal-only</b></td><td class="hl">회사 망(VNet)에서만 접근 <span class="chip good">사내 API는 여기</span></td><td data-h="앱 ingress: internal">같은 환경의 다른 앱만. 회사 망에서 부르면 404</td></tr></tbody></table></div><figcaption>그림: 가장 헷갈리는 조합표. 회사 망에서만 쓰는 API라면 왼쪽 아래입니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>target port</b>는 앱이 실제로 듣는 포트와 같아야 합니다. 다르면 502나 상태 확인 실패가 납니다.</li><li><b>최소 개수(min replicas)</b> 기본값은 0입니다. 늘 떠 있어야 하면 1 이상으로 둡니다.</li><li><b>상태 확인</b>은 시작, 살아 있음, 준비됨 세 가지. <code>/health</code> 하나를 만들어 두면 대부분 해결됩니다.</li><li>비밀값은 환경 변수에 그대로 적지 말고 <b>Key Vault 참조</b>로 연결합니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>환경을 안쪽 전용으로 만들지는 <b>만들 때만</b> 정할 수 있습니다. 나중에 못 바꾸니 처음에 정해야 합니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>안쪽 전용으로 만들겠다며 앱까지 internal로 두고 회사 망에서 404를 만나기</li><li>이미지 태그를 <code>latest</code>로 써서 지금 무엇이 도는지 모르게 되기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l6" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 6</span><h3>운영: 공용 접근을 끄는 순서</h3></div>
+<p class="keyline">길을 <b>먼저 만들고</b>, 모두 옮긴 것을 <b>확인하고</b>, 그다음에 끈다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">부르는 곳 목록</span><span class="d">서버, 컨테이너, 내 PC</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">사설 길 만들기</span><span class="d">private endpoint + DNS</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">곳마다 확인</span><span class="d">사설 IP로 풀리나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">공용 끄기</span><span class="d">조용한 시간에</span></div></div><div class="tablewrap"><table><thead><tr><th>공용 접근 설정</th><th>누가 부를 수 있나</th><th>언제</th></tr></thead><tbody><tr><td data-h="공용 접근 설정">모두 허용</td><td data-h="누가 부를 수 있나">키나 토큰만 있으면 어디서나</td><td data-h="언제">처음 시험할 때만</td></tr><tr><td data-h="공용 접근 설정">고른 네트워크</td><td data-h="누가 부를 수 있나">적어 둔 IP와 서브넷</td><td data-h="언제">옮기는 동안</td></tr><tr><td data-h="공용 접근 설정">끔</td><td data-h="누가 부를 수 있나">private endpoint로만</td><td data-h="언제">다 옮긴 뒤</td></tr></tbody></table></div><div class="vz-back" >되돌리는 법도 같이 적어 둡니다: 설정 값 하나를 원래대로</div><figcaption>그림: 이미 쓰는 모델 리소스를 사설로 옮기는 순서.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>끄기 전에 <b>부르는 곳을 전부</b> 적습니다. 빠진 한 곳이 그날의 장애가 됩니다. 기록을 켜 두면(A5) 호출한 IP로 찾을 수 있습니다.</li><li>공용을 끄면 내 PC에서 여는 포털의 플레이그라운드도 사설 길이 있어야 답합니다. 불편함을 미리 알려 둡니다.</li><li>모델만 막고 검색, 보관함, 저장소를 열어 두면 문 하나만 잠근 셈입니다. 목록으로 같이 처리합니다.</li><li>망 담당이 따로 있으면 부탁할 것은 셋입니다. 서브넷, 사설 DNS 영역 연결, 회사 DNS의 조건부 전달.</li></ul><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 지금 상태 보기
+az cognitiveservices account show --name aif-spec-dev \
+  --resource-group rg-spec-dev \
+  --query &quot;{public:properties.publicNetworkAccess, rules:properties.networkAcls}&quot;
+
+# 옮기는 동안: 서버 한 대의 공인 IP만 허용 목록에 더하기
+az cognitiveservices account network-rule add --name aif-spec-dev \
+  --resource-group rg-spec-dev --ip-address &quot;&lt;서버의 공인 IP&gt;&quot;</code></pre></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>키가 새어 나가도 망 밖에서는 못 쓰게 하는 두 번째 자물쇠입니다. A2의 신원과 겹쳐 두면 하나가 뚫려도 버팁니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>확인 없이 금요일 오후에 끄기</li><li>되돌리는 명령을 안 적어 두기</li><li>private endpoint를 지우고 DNS 기록은 남겨 이름이 엉뚱한 곳을 가리키게 하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a4:ls6"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="setup"><span class="h-num">2</span>설정 따라 하기</h2>
+<p class="muted small" style="margin-top:-4px">Azure 포털을 쓸 수 있는 곳에서 하는 부분입니다. 그 밖에서는 읽어만 두어도 됩니다. <span class="chip good">앱</span> 은 앱을 만드는 일, <span class="chip vio">운영</span> 은 환경을 관리하는 일입니다. 혼자 다 하더라도 구분해 두면 어떤 역할이 필요한지 보입니다.</p>
+<section class="task setup" id="s1">
+<h3>설정 1. 연결을 안쪽부터 점검하기</h3>
+<p class="muted" style="margin:0">서버에서 세 줄로 어느 층의 문제인지 좁히고, 그 층의 설정을 고칩니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">이름</span><span class="d"><code>nslookup</code></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">포트</span><span class="d">443 열림?</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">응답</span><span class="d">상태 코드</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">그 층을 고치기</span><span class="d">DNS · 망 · 역할</span></div></div><figcaption>그림: 세 줄이면 어느 층인지 나옵니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 서버에서 명령을 칠 수 있으면 됩니다. private endpoint와 DNS 영역을 보려면 해당 그룹의 Reader, 고치려면 Network Contributor 정도가 필요합니다. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>앱이 도는 서버와 컨테이너 안에서 명령을 칠 수 있는 권한</li><li>리소스 주소 (키는 필요 없음)</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">어디서 시험하나</td><td data-h="추천">앱이 도는 서버와 컨테이너 안, 둘 다</td><td data-h="이유">내 PC 결과는 증거가 아님</td></tr><tr><td data-h="고를 것">DNS를 고치는 방법</td><td data-h="추천">사설 DNS 영역을 망에 연결</td><td data-h="이유">hosts 파일은 시험할 때만</td></tr><tr><td data-h="고를 것">회사 DNS 서버를 쓰면</td><td data-h="추천">조건부 전달 추가</td><td data-h="이유">Azure 밖 서버는 이것이 없으면 공인 주소를 받음</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a4:st1"><span class="sn">1</span><span class="st"><span class="chip good">앱</span> 앱이 도는 <b>그 서버</b>에서 이름을 풀어 IP를 적습니다. 컨테이너 안에서도 한 번 더 합니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st2"><span class="sn">2</span><span class="st"><span class="chip good">앱</span> 443 포트가 열리는지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st3"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> 키 없이 주소만 불러 상태 코드를 봅니다. 여기서는 <b>401이 좋은 신호</b>입니다. 서비스까지 닿았다는 뜻입니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st4"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> 레슨 3의 순서대로 원인을 고르고, 시각과 서버 이름을 붙여 표로 만듭니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st5"><span class="sn">5</span><span class="st"><span class="chip vio">운영</span> 망 설정: 사설 DNS 영역이 망에 연결됐는지, private endpoint 상태가 Approved인지, 방화벽 443을 확인합니다.</span></label></li></ol>
+<div class="sub-h">서버에서 (Linux)</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>HOST=&quot;&lt;리소스 이름&gt;.openai.azure.com&quot;
+
+nslookup &quot;$HOST&quot;                       # 10.x, 172.16~31.x, 192.168.x 면 사설
+getent hosts &quot;$HOST&quot;                   # hosts 파일까지 반영된 실제 답
+nc -vz -w 5 &quot;$HOST&quot; 443                # 열리면 succeeded / open
+curl -sS -o /dev/null -w &quot;%{http_code} %{remote_ip}\n&quot; \
+  --max-time 10 &quot;https://$HOST/openai/v1/models&quot;
+
+# 컨테이너 안에서도 같은 답인지 (파이썬 이미지 기준)
+docker exec &lt;컨테이너&gt; python -c \
+  &quot;import socket; print(socket.gethostbyname(&#x27;$HOST&#x27;))&quot;</code></pre></div><div class="sub-h">Windows PC에서</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>nslookup &lt;리소스 이름&gt;.openai.azure.com
+Test-NetConnection &lt;리소스 이름&gt;.openai.azure.com -Port 443</code></pre></div><div class="sub-h">환경 쪽 확인</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>az network private-endpoint-connection list --id &quot;&lt;모델 리소스 ID&gt;&quot; --output table
+az cognitiveservices account show --name aif-spec-dev --resource-group rg-spec-dev \
+  --query properties.publicNetworkAccess</code></pre></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>IP가 사설이고, 443이 열리고, 상태 코드가 401이면 네트워크는 정상입니다. 남은 것은 A2의 신원 문제입니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">공인 IP가 나옴</td><td data-h="원인">사설 DNS 영역이 없거나 서버의 DNS가 모름</td><td data-h="해결">영역 연결 또는 회사 DNS의 조건부 전달</td></tr><tr><td data-h="보이는 것">Name or service not known</td><td data-h="원인">영역은 있는데 이 리소스 기록이 없음, 또는 DNS 자체 장애</td><td data-h="해결">DNS 영역에 기록 추가</td></tr><tr><td data-h="보이는 것">443 시간 초과</td><td data-h="원인">방화벽, 네트워크 보안 그룹, 경로</td><td data-h="해결">출발지와 도착지 IP, 포트를 적어 규칙 열기</td></tr><tr><td data-h="보이는 것">403 Public access is disabled</td><td data-h="원인">공인 주소로 접근함</td><td data-h="해결">역할이 아니라 DNS를 고침</td></tr><tr><td data-h="보이는 것">private endpoint가 Pending</td><td data-h="원인">리소스 쪽에서 승인하지 않음</td><td data-h="해결">모델 리소스의 Networking에서 승인</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>점검은 무료. private endpoint는 <b>한 개당 시간 요금 + 지나간 데이터 양</b>으로 나옵니다.</p></div><div><b>🧹 뒷정리</b><p>점검하려고 hosts 파일에 적은 줄, 임시로 연 방화벽 규칙을 되돌립니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/foundry/how-to/configure-private-link" target="_blank" rel="noopener">Foundry 네트워크 격리</a> · <a href="https://learn.microsoft.com/azure/private-link/private-endpoint-dns" target="_blank" rel="noopener">사설 DNS 영역 이름</a></p>
+</section>
+<section class="task setup" id="s2">
+<h3>설정 2. Container Apps에 이미지 올리기</h3>
+<p class="muted" style="margin:0">Docker로 도는 파이썬 앱을 회사 망 전용 환경에 올리는 흐름입니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node vio"><span class="ko">운영</span><span class="nm">망과 환경</span><span class="d">서브넷, internal-only</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="ko">운영</span><span class="nm">관리 ID와 역할</span><span class="d">AcrPull, Foundry User</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="ko">나</span><span class="nm">이미지 올리기</span><span class="d">Container Registry</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="ko">나</span><span class="nm">앱 만들기</span><span class="d">포트 · 비밀 · 개수</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="ko">나</span><span class="nm">확인</span><span class="d">주소와 로그</span></div></div><figcaption>그림: 운영이 땅을 만들고, 앱이 그 위에 놓입니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 그룹의 <b>Contributor</b>, 관리 ID에 역할을 주는 단계는 <b>Owner</b>나 User Access Administrator. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>전용 서브넷 (<code>/27</code> 이상), Container Registry, 사용자 할당 관리 ID</li><li>리소스 그룹의 Contributor 역할</li><li>앱에 <code>GET /health</code> 주소 하나</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">안쪽 전용 / 공용</td><td data-h="추천">사내용이면 안쪽 전용</td><td data-h="이유">만들 때만 정할 수 있음</td></tr><tr><td data-h="고를 것">최소 개수</td><td data-h="추천">업무 시간에 쓰는 API는 1</td><td data-h="이유">0이면 싸지만 첫 요청이 느림</td></tr><tr><td data-h="고를 것">비밀</td><td data-h="추천">Key Vault 참조</td><td data-h="이유">환경 변수에 직접 적으면 설정을 보는 사람 모두가 봄</td></tr><tr><td data-h="고를 것">요금 방식</td><td data-h="추천">Consumption</td><td data-h="이유">쓴 만큼. 늘 바쁘면 Dedicated와 비교</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a4:st6"><span class="sn">1</span><span class="st"><span class="chip vio">운영</span> 안쪽 전용 환경을 만듭니다. <b>나중에 공용으로 못 바꿉니다.</b></span></label></li><li><label><input type="checkbox" data-key="a4:st7"><span class="sn">2</span><span class="st"><span class="chip vio">운영</span> 관리 ID에 AcrPull(이미지 받기), Key Vault Secrets User, Foundry User 역할을 줍니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st8"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> 이미지를 날짜나 버전 태그로 만들어 올립니다. <code>latest</code>는 쓰지 않습니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st9"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> 아래 명령으로 앱을 만듭니다. <code>--target-port</code>는 Dockerfile의 포트와 같게.</span></label></li><li><label><input type="checkbox" data-key="a4:st10"><span class="sn">5</span><span class="st"><span class="chip good">앱</span> 로그를 보고, 회사 망의 다른 서버에서 <code>/health</code>를 불러 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a4:st11"><span class="sn">6</span><span class="st"><span class="chip good">앱</span> 상태 확인(probe)과 최소 개수를 정하고, 이전 버전으로 되돌리는 연습을 한 번 합니다.</span></label></li></ol>
+<div class="sub-h">환경 만들기</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>az containerapp env create --name cae-spec --resource-group rg-spec-dev \
+  --location koreacentral \
+  --infrastructure-subnet-resource-id &quot;&lt;서브넷 ID&gt;&quot; \
+  --internal-only true</code></pre></div><div class="sub-h">이미지와 앱</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 내 PC에 Docker가 없어도 Azure 쪽에서 이미지를 만듦
+az acr build --registry crspecdev --image spec-helper:2027-02-24 .
+
+az containerapp create --name ca-spec-dev --resource-group rg-spec-dev \
+  --environment cae-spec \
+  --image crspecdev.azurecr.io/spec-helper:2027-02-24 \
+  --registry-server crspecdev.azurecr.io \
+  --registry-identity &quot;&lt;관리 ID의 리소스 ID&gt;&quot; \
+  --user-assigned &quot;&lt;관리 ID의 리소스 ID&gt;&quot; \
+  --ingress external --target-port 8000 \
+  --min-replicas 1 --max-replicas 3 \
+  --secrets &quot;model-key=keyvaultref:https://kv-spec-dev.vault.azure.net/secrets/model-api-key,identityref:&lt;관리 ID의 리소스 ID&gt;&quot; \
+  --env-vars MODEL_DEPLOYMENT=spec-chat MODEL_KEY=secretref:model-key
+
+# 확인
+az containerapp logs show --name ca-spec-dev --resource-group rg-spec-dev --type system --follow
+az containerapp ingress show --name ca-spec-dev --resource-group rg-spec-dev</code></pre></div><div class="sub-h">상태 확인 (YAML로 update)</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>properties:
+  template:
+    containers:
+      - name: ca-spec-dev
+        image: crspecdev.azurecr.io/spec-helper:2027-02-24
+        probes:
+          - type: startup
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          - type: liveness
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 30</code></pre></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>회사 망에서 <code>https://&lt;앱 주소&gt;/health</code>가 200, 바깥 인터넷에서는 안 열립니다.</li><li>시스템 로그에 상태 확인 실패가 반복되지 않습니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">502 Bad Gateway</td><td data-h="원인">앱이 듣는 포트와 target port가 다름, 또는 <code>127.0.0.1</code>에서만 들음</td><td data-h="해결">포트를 맞추고 앱은 <code>0.0.0.0</code>에서 듣게</td></tr><tr><td data-h="보이는 것">회사 망에서 404</td><td data-h="원인">앱 ingress가 internal</td><td data-h="해결">안쪽 전용 환경에서는 앱을 <code>external</code>로</td></tr><tr><td data-h="보이는 것">이미지를 못 받음</td><td data-h="원인">AcrPull 역할 없음, 태그 오타, Registry도 사설망</td><td data-h="해결">역할, 태그, 레지스트리 주소의 DNS 순서로 확인</td></tr><tr><td data-h="보이는 것">첫 요청만 10~30초</td><td data-h="원인">0개에서 새로 뜸</td><td data-h="해결"><code>--min-replicas 1</code></td></tr><tr><td data-h="보이는 것">켜졌다 꺼졌다 반복</td><td data-h="원인">상태 확인이 준비보다 빠름, 메모리 부족</td><td data-h="해결">startup probe 시간 늘리기, 시스템 로그의 OOM 확인</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>Consumption은 켜져 있는 vCPU와 메모리 시간, 바깥 요청 수로 나옵니다. 최소 1개로 두면 쉴 때는 싼 유휴 요금이 붙습니다. Registry는 따로입니다.</p></div><div><b>🧹 뒷정리</b><p>앱, 환경, Registry 이미지, 관리 ID 순서로 지웁니다. 연습 전용 그룹에 모아 두면 그룹째 지우면 끝입니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/container-apps/ingress-overview" target="_blank" rel="noopener">Container Apps ingress</a> · <a href="https://learn.microsoft.com/azure/container-apps/manage-secrets" target="_blank" rel="noopener">비밀과 Key Vault 참조</a> · <a href="https://learn.microsoft.com/azure/container-apps/managed-identity-image-pull" target="_blank" rel="noopener">관리 ID로 이미지 받기</a> · <a href="https://learn.microsoft.com/azure/container-apps/health-probes" target="_blank" rel="noopener">상태 확인</a></p>
+</section>
+
+<h2 id="practice"><span class="h-num">3</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 연결 증상 진단기</h3>
+<p class="muted" style="margin:0">가짜 증상 12건을 원인과 담당자로 나누고, 배포하기 전 컨테이너 설정에서 문제 6개를 찾아냅니다.</p>
+<p class="docmark ok">🏠 Azure 계정 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">증상 12건 (IP, 포트, 상태 코드)<br>컨테이너 설정 1개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">이름 → 포트 → 상태 코드 순서로 판단, 설정 검토</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">원인과 담당자 표, 고칠 것 6개</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a4_symptoms.json" target="_blank" rel="noopener"><code>data/a4_symptoms.json</code></a><span class="muted small">풀린 IP, 443 상태, HTTP 상태, 메시지</span><a class="fl" href="data/a4_symptoms.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;_note&quot;: &quot;FAKE. 203.0.113.x 는 문서용으로 정해진 가짜 공인 주소&quot;,
+ &quot;cases&quot;: [
+  {
+   &quot;id&quot;: &quot;s01&quot;,
+   &quot;host&quot;: &quot;aif-spec-prod.openai.azure.com&quot;,
+   &quot;resolved_ip&quot;: &quot;10.20.1.5&quot;,
+   &quot;tcp443&quot;: &quot;open&quot;,
+   &quot;http_status&quot;: 200,
+   &quot;message&quot;: &quot;&quot;,
+   &quot;text&quot;: &quot;정상 호출&quot;
+  },
+  {
+   &quot;id&quot;: &quot;s02&quot;,
+… 모두 113줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a4_containerapp.json" target="_blank" rel="noopener"><code>data/a4_containerapp.json</code></a><span class="muted small">일부러 틀린 곳이 있는 설정</span><a class="fl" href="data/a4_containerapp.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;_note&quot;: &quot;FAKE. 배포하기 전에 검토할 설정. 문제가 6개 들어 있음&quot;,
+ &quot;dockerfile&quot;: {
+  &quot;expose&quot;: 8000,
+  &quot;user&quot;: &quot;root&quot;
+ },
+ &quot;environment&quot;: {
+  &quot;internal_only&quot;: true
+ },
+ &quot;app&quot;: {
+  &quot;name&quot;: &quot;ca-spec-prod&quot;,
+  &quot;image&quot;: &quot;crspecprod.azurecr.io/spec-helper:latest&quot;,
+  &quot;ingress&quot;: {
+   &quot;external&quot;: false,
+… 모두 35줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="a4:pr1"><span class="sn">1</span><span class="st">증상 12건을 읽고 원인을 먼저 손으로 적어 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a4:pr2"><span class="sn">2</span><span class="st">TODO 1~2: 사설 주소 판단과 진단 순서를 만듭니다.</span></label></li><li><label><input type="checkbox" data-key="a4:pr3"><span class="sn">3</span><span class="st">TODO 3: 컨테이너 설정에서 고칠 것 6개를 찾습니다.</span></label></li><li><label><input type="checkbox" data-key="a4:pr4"><span class="sn">4</span><span class="st">자체 확인 8개를 통과시킵니다.</span></label></li><li><label><input type="checkbox" data-key="a4:pr5"><span class="sn">5</span><span class="st">s02의 장애 기록을 두 문장으로 씁니다. 이름, 풀린 IP, 시각을 넣습니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/a4_diagnose.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/a4_diagnose.py" target="_blank" rel="noopener"><code>practice/a4_diagnose.py</code></a> · <a href="practice/a4_diagnose.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A4 실습: 연결 증상으로 원인 찾기, 컨테이너 설정 검토 (시작 코드).
+이름 풀이(DNS) -&gt; 443 포트 -&gt; HTTP 상태 순서로 좁혀 가는 연습입니다.
+실행: python practice/a4_diagnose.py
+&quot;&quot;&quot;
+import ipaddress
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+DOCKER_NET = ipaddress.ip_network(&quot;172.17.0.0/16&quot;)
+COMPANY_NETS = [ipaddress.ip_network(n) for n in (&quot;10.0.0.0/8&quot;, &quot;172.16.0.0/12&quot;, &quot;192.168.0.0/16&quot;)]
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding=&quot;utf-8&quot;))
+
+
+def is_private(ip):
+    &quot;&quot;&quot;TODO 1: COMPANY_NETS 안에 들면 True (ipaddress 모듈: ip_address(ip) in network)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def diagnose(c):
+    &quot;&quot;&quot;TODO 2: 아래 순서로 보고 첫 번째로 걸리는 원인을 돌려주기
+    주소가 없음 -&gt; &quot;dns_missing&quot; / Docker 대역 -&gt; &quot;docker_overlap&quot; / 공인 주소 -&gt; &quot;dns_public&quot;
+    443 이 안 열림 -&gt; &quot;firewall&quot;
+    401: 메시지에 audience 가 있으면 &quot;token_scope&quot;, 아니면 &quot;key&quot; / 403 -&gt; &quot;role&quot; / 404 -&gt; &quot;deployment&quot;
+    429 -&gt; &quot;quota&quot; / 400 이고 content_filter -&gt; &quot;filter&quot; / 나머지 -&gt; &quot;ok&quot;
+    &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def review(cfg):
+    &quot;&quot;&quot;TODO 3: 고칠 것을 아래 이름으로, 이 순서대로 담기
+    &quot;port&quot;(target_port 가 Dockerfile expose 와 다름), &quot;ingress&quot;(vnet 에서 부를 앱인데 external 이 False),
+    &quot;secret&quot;(이름에 KEY 가 든 환경 변수에 값이 그대로), &quot;replicas&quot;(항상 떠 있어야 하는데 최소 0),
+    &quot;tag&quot;(:latest), &quot;probe&quot;(상태 확인 없음)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def check():
+    cases = {c[&quot;id&quot;]: c for c in load(&quot;a4_symptoms.json&quot;)[&quot;cases&quot;]}
+    try:
+        private = (is_private(&quot;10.20.1.5&quot;), is_private(&quot;203.0.113.10&quot;))
+        got = {i: diagnose(c) for i, c in cases.items()}
+        fixes = review(load(&quot;a4_containerapp.json&quot;))
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;10.x 는 사설, 203.x 는 공인 주소&quot;, private == (True, False)),
+        (&quot;s01 정상&quot;, got[&quot;s01&quot;] == &quot;ok&quot;),
+        (&quot;s02 의 403 은 권한이 아니라 DNS 문제&quot;, got[&quot;s02&quot;] == &quot;dns_public&quot;),
+        (&quot;s06 의 403 은 역할 문제&quot;, got[&quot;s06&quot;] == &quot;role&quot;),
+        (&quot;s03 은 방화벽&quot;, got[&quot;s03&quot;] == &quot;firewall&quot;),
+        (&quot;s10 은 Docker 대역과 겹침&quot;, got[&quot;s10&quot;] == &quot;docker_overlap&quot;),
+        (&quot;s05 와 s12 의 401 은 원인이 다름&quot;, (got[&quot;s05&quot;], got[&quot;s12&quot;]) == (&quot;key&quot;, &quot;token_scope&quot;)),
+        (&quot;컨테이너에서 고칠 것 6개&quot;, fixes == [&quot;port&quot;, &quot;ingress&quot;, &quot;secret&quot;, &quot;replicas&quot;, &quot;tag&quot;, &quot;probe&quot;]),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: s02 를 네트워크 담당에게 알릴 때 붙일 증거 두 가지는 무엇일까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>s02의 403은 권한이 아니라 DNS 문제, s06의 403은 역할 문제</li><li>s05와 s12는 둘 다 401이지만 하나는 키, 하나는 토큰 대상 주소</li><li>내가 풀 일 4건, 네트워크 4건, 역할 관리 2건, 서버 담당 1건</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 같은 403이 두 가지 원인을 가진다는 것이 이 실습의 핵심입니다. 상태 코드보다 <b>IP를 먼저</b> 보면 갈립니다. 컨테이너 쪽은 포트(8080과 8000), 안쪽 전용 환경인데 앱까지 internal, 키가 환경 변수에 그대로, 항상 떠 있어야 하는데 최소 0, latest 태그, 상태 확인 없음 여섯 가지입니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/a4_diagnose.py" target="_blank" rel="noopener"><code>solutions/a4_diagnose.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A4 풀이: 연결 증상으로 원인 찾기, 컨테이너 설정 검토.
+실행: python solutions/a4_diagnose.py
+&quot;&quot;&quot;
+import ipaddress
+import json
+import pathlib
+from collections import Counter
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+DOCKER_NET = ipaddress.ip_network(&quot;172.17.0.0/16&quot;)
+COMPANY_NETS = [ipaddress.ip_network(n) for n in (&quot;10.0.0.0/8&quot;, &quot;172.16.0.0/12&quot;, &quot;192.168.0.0/16&quot;)]
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding=&quot;utf-8&quot;))
+
+
+def is_private(ip):
+    return any(ipaddress.ip_address(ip) in n for n in COMPANY_NETS)
+
+
+def diagnose(c):
+    ip, msg = c[&quot;resolved_ip&quot;], c[&quot;message&quot;].lower()
+    if ip is None:
+        return &quot;dns_missing&quot;
+    if ipaddress.ip_address(ip) in DOCKER_NET:
+        return &quot;docker_overlap&quot;
+    if not is_private(ip):
+        return &quot;dns_public&quot;
+    if c[&quot;tcp443&quot;] != &quot;open&quot;:
+        return &quot;firewall&quot;
+    s = c[&quot;http_status&quot;]
+    if s == 401:
+        return &quot;token_scope&quot; if &quot;audience&quot; in msg else &quot;key&quot;
+    if s == 403:
+        return &quot;role&quot;
+    if s == 404:
+        return &quot;deployment&quot;
+    if s == 429:
+        return &quot;quota&quot;
+    if s == 400 and &quot;content_filter&quot; in msg:
+        return &quot;filter&quot;
+    return &quot;ok&quot;
+
+
+def review(cfg):
+    app, docker, out = cfg[&quot;app&quot;], cfg[&quot;dockerfile&quot;], []
+    if app[&quot;ingress&quot;][&quot;target_port&quot;] != docker[&quot;expose&quot;]:
+        out.append(&quot;port&quot;)
+    if app[&quot;needs&quot;][&quot;called_from&quot;] == &quot;vnet&quot; and not app[&quot;ingress&quot;][&quot;external&quot;]:
+        out.append(&quot;ingress&quot;)
+    if any(&quot;KEY&quot; in e[&quot;name&quot;] and &quot;value&quot; in e for e in app[&quot;env&quot;]):
+        out.append(&quot;secret&quot;)
+    if app[&quot;needs&quot;][&quot;always_on&quot;] and app[&quot;min_replicas&quot;] &lt; 1:
+        out.append(&quot;replicas&quot;)
+    if app[&quot;image&quot;].endswith(&quot;:latest&quot;):
+        out.append(&quot;tag&quot;)
+    if not app[&quot;probes&quot;]:
+        out.append(&quot;probe&quot;)
+    return out
+
+
+TEAM = {&quot;dns_missing&quot;: &quot;네트워크/DNS&quot;, &quot;dns_public&quot;: &quot;네트워크/DNS&quot;, &quot;firewall&quot;: &quot;네트워크/DNS&quot;, &quot;docker_overlap&quot;: &quot;서버 담당&quot;,
+        &quot;key&quot;: &quot;내가&quot;, &quot;token_scope&quot;: &quot;내가&quot;, &quot;role&quot;: &quot;역할 관리&quot;, &quot;deployment&quot;: &quot;내가&quot;, &quot;quota&quot;: &quot;역할 관리&quot;,
+        &quot;filter&quot;: &quot;내가&quot;, &quot;ok&quot;: &quot;-&quot;}
+
+if __name__ == &quot;__main__&quot;:
+    cases = load(&quot;a4_symptoms.json&quot;)[&quot;cases&quot;]
+    for c in cases:
+        d = diagnose(c)
+        print(f&quot;{c[&#x27;id&#x27;]} {d:&lt;15} {TEAM[d]:&lt;10} {c[&#x27;text&#x27;]}&quot;)
+    print(&quot;누가 풀 일인가:&quot;, dict(Counter(TEAM[diagnose(c)] for c in cases)))
+    print(&quot;컨테이너 설정에서 고칠 것:&quot;, &quot;, &quot;.join(review(load(&quot;a4_containerapp.json&quot;))))
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">s01 ok              -          정상 호출
+s02 dns_public      네트워크/DNS   어제까지 되던 서버에서 갑자기 403
+s03 firewall        네트워크/DNS   이름은 풀리는데 계속 기다리다 끊김
+s04 dns_missing     네트워크/DNS   이름 자체를 못 찾음
+s05 key             내가         키를 바꾼 다음 날부터 401
+s06 role            역할 관리      토큰은 받았는데 403
+s07 deployment      내가         모델 이름을 넣었더니 404
+s08 quota           역할 관리      오전 10시에만 실패
+s09 filter          내가         특정 문서만 넣으면 400
+s10 docker_overlap  서버 담당      서버에서는 되는데 Docker 안에서만 안 됨
+s11 dns_public      네트워크/DNS   공인 주소로 풀리고 방화벽에서 막힘
+s12 token_scope     내가         키 대신 토큰으로 바꾼 뒤 401
+누가 풀 일인가: {&#x27;-&#x27;: 1, &#x27;네트워크/DNS&#x27;: 4, &#x27;내가&#x27;: 4, &#x27;역할 관리&#x27;: 2, &#x27;서버 담당&#x27;: 1}
+컨테이너 설정에서 고칠 것: port, ingress, secret, replicas, tag, probe</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">4</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="a4:ck1"><span class="ck-t"><span>private endpoint가 있을 때 요청이 가는 길을 그릴 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a4:ck2"><span class="ck-t"><span>이름은 그대로인데 IP가 달라지는 이유를 설명할 수 있다</span><small>privatelink 별명과 사설 DNS 영역</small></span></label></li><li><label><input type="checkbox" data-key="a4:ck3"><span class="ck-t"><span>같은 403을 DNS 문제와 역할 문제로 나눌 수 있다</span><small>공인 IP인지부터</small></span></label></li><li><label><input type="checkbox" data-key="a4:ck4"><span class="ck-t"><span>서버에서 세 줄 명령으로 연결을 점검할 수 있다</span><small>nslookup, 443, curl</small></span></label></li><li><label><input type="checkbox" data-key="a4:ck5"><span class="ck-t"><span>내 앱에 맞는 컨테이너 서비스를 이유와 함께 고를 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a4:ck6"><span class="ck-t"><span>안쪽 전용 환경에서 앱 ingress를 external로 두는 이유를 안다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="a4"><details><summary><span class="qn">Q1</span><span class="q">키 없이 모델 주소를 불렀더니 401이 나왔다. 좋은 소식일까?</span><span class="chev">›</span></summary><div class="ans"><p>네트워크 점검에서는 좋은 소식입니다. 이름 풀이, 경로, 443이 다 되고 서비스가 대답했다는 뜻입니다. 이제 신원만 보면 됩니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">private endpoint를 만들었는데 앱이 여전히 공인 IP로 간다. 코드의 주소를 바꿔야 할까?</span><span class="chev">›</span></summary><div class="ans"><p>아니요. 코드의 주소는 그대로 둡니다. 사설 DNS 영역이 없거나, 서버가 쓰는 DNS가 그 영역을 모르는 것이니 DNS를 고칩니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">Container Apps를 안쪽 전용 환경에 올리고 앱 ingress를 internal로 했다. 회사 망의 다른 서버에서 부르면?</span><span class="chev">›</span></summary><div class="ans"><p><b>404</b>입니다. internal은 '같은 환경의 다른 앱만'이라는 뜻입니다. 안쪽 전용 환경에서는 external로 둬도 인터넷에 열리지 않습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">서버에서는 되는데 컨테이너 안에서만 시간 초과가 난다. 의심할 것 두 가지는?</span><span class="chev">›</span></summary><div class="ans"><p>Docker 기본 대역(<code>172.17.0.0/16</code>)과 회사 대역이 겹치는지, 컨테이너가 쓰는 DNS가 서버와 다른지입니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">앱이 0개로 줄었다가 첫 요청에 20초가 걸린다. 비용과 속도 사이에서 어떻게 정할까?</span><span class="chev">›</span></summary><div class="ans"><p>업무 시간에 늘 쓰면 최소 1개로 두고, 하루 몇 번 도는 작업이면 0개로 두는 편이 낫습니다. 0개일 때는 사용 요금이 나오지 않습니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="a4" placeholder="예: 우리 앱에 맞는 컨테이너 서비스 후보와 이유, 공용 접근을 끄기 전 확인할 곳"></textarea>
+<div class="saved" data-saved="a4">이 브라우저에만 저장됩니다. 회사 이름이나 실제 리소스 이름은 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><a href="https://learn.microsoft.com/azure/foundry/how-to/configure-private-link" target="_blank" rel="noopener">Foundry 네트워크 격리</a></li><li><a href="https://learn.microsoft.com/azure/private-link/private-endpoint-dns" target="_blank" rel="noopener">private endpoint DNS 영역</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/compare-options" target="_blank" rel="noopener">컨테이너 서비스 비교</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/networking" target="_blank" rel="noopener">Container Apps 네트워크</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/ingress-overview" target="_blank" rel="noopener">ingress</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/scale-app" target="_blank" rel="noopener">개수 조절</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/mcp-troubleshooting" target="_blank" rel="noopener">배포 문제 해결</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/tutorial-deploy-from-code" target="_blank" rel="noopener">코드에서 배포까지</a></li><li><a href="https://learn.microsoft.com/azure/private-link/private-link-cost-optimization" target="_blank" rel="noopener">private endpoint 비용</a></li><li><a href="https://learn.microsoft.com/azure/container-apps/billing" target="_blank" rel="noopener">Container Apps 요금</a></li></ul>
+<div class="callout" style="margin-top:16px"><p><b>AI-103에서는</b> · '계획과 관리'의 네트워크 보안, 컨테이너 배포로 이어집니다. private endpoint와 관리 ID를 묶은 보기가 자주 정답이 됩니다.</p></div>
+<div class="pager"><a href="a3.html"><small>← A3</small>Foundry와 모델 배포</a><a class="next" href="a5.html"><small>A5 →</small>관측과 안전</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="a4">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 설정 순서는 문서 기준이며 실제 Azure에서 돌려 보지 않음 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A6. 문서·검색과 시험 준비 · Azure 과정</title>
+<meta name="description" content="Azure 과정 A6: 문서 읽기, 하이브리드 검색, AI-103">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="a6">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="azure.html">☁️ Azure<span> 과정</span></a>
+<nav class="weeknav"><a href="azure.html">Azure 전체</a><a href="a1.html" data-week="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">A1</a><a href="a2.html" data-week="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">A2</a><a href="a3.html" data-week="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6">A3</a><a href="a4.html" data-week="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6">A4</a><a href="a5.html" data-week="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6">A5</a><a href="a6.html" data-week="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6" class=on>A6</a><a href="index.html" class="other">평가·tracing</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">Azure A6 · 3/8(월) ~ 3/14(일)</div>
+<h1>문서·검색과 시험 준비</h1>
+<p class="lead">문서를 읽고, 자르고, 찾는 세 단계를 직접 해 봅니다. 마지막에는 여섯 파트를 한 장으로 묶고 AI-103까지 2주 계획을 세웁니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>6</b>개</span><span class="pill">⚙️ 설정 <b>2</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">⏱ 6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 문서 읽기와 하이브리드 검색을 설명하고 숫자로 비교할 수 있고, 전체 구조를 그림 한 장으로 말할 수 있다.</p></div>
+<nav class="stepper four"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/6</span></span></a><a href="#setup" data-step="st"><span class="s-n">2단계</span><span class="s-t">설정 따라 하기</span><span class="s-c">단계 <span data-num>0/11</span></span></a><a href="#practice" data-step="pr"><span class="s-n">3단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">4단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 28 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>문서 읽기: 어떤 도구를 쓸까</h3></div>
+<p class="keyline">글자만이면 읽기, 표와 제목까지면 <b>layout</b>, 새로 시작하면 <b>Content Understanding</b>부터 본다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>하고 싶은 일</th><th>먼저 볼 것</th><th>이유</th></tr></thead><tbody><tr><td data-h="하고 싶은 일">스캔 글자 읽기, 표와 제목 살려 RAG에 넣기</td><td data-h="먼저 볼 것"><b>Content Understanding</b></td><td data-h="이유">새 프로젝트에 문서가 권하는 쪽 (정식 버전)</td></tr><tr><td data-h="하고 싶은 일">송장, 영수증, 신분증 같은 정해진 서식</td><td data-h="먼저 볼 것"><b>Document Intelligence</b> 미리 만든 모델</td><td data-h="이유">라벨 없이 바로</td></tr><tr><td data-h="하고 싶은 일">우리만의 고정 서식</td><td data-h="먼저 볼 것">Document Intelligence 사용자 지정</td><td data-h="이유">예시 5장 이상으로 학습</td></tr><tr><td data-h="하고 싶은 일">바깥 망에 못 보내는 문서</td><td data-h="먼저 볼 것">Document Intelligence <b>컨테이너</b></td><td data-h="이유">내 서버에서 돌릴 수 있는 선택지</td></tr><tr><td data-h="하고 싶은 일">이미 Document Intelligence를 쓰는 중</td><td data-h="먼저 볼 것">그대로</td><td data-h="이유">옮길 필요 없다고 안내됨</td></tr></tbody></table></div><figcaption>그림: 문서에서 무엇을 꺼내고 싶은지로 고릅니다.</figcaption></figure>
+<div class="body">
+<p>Document Intelligence의 대표 모델은 둘입니다. <code>prebuilt-read</code>는 글자, <code>prebuilt-layout</code>은 글자에 <b>표, 제목, 문단의 역할</b>까지 돌려줍니다. 결과를 마크다운으로 받을 수 있어 LLM에 넣기 좋습니다.</p><p>무료(F0) 등급은 <b>앞의 2쪽만</b>, 파일은 4MB까지 읽습니다. 유료(S0)는 2,000쪽, 500MB까지입니다. 무료로 시험하다 '뒤쪽이 사라진다'고 놀라는 일이 많습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>문서를 읽는 단계에서 표가 깨지면 뒤에서 아무리 좋은 모델을 써도 답이 틀립니다. RAG 품질의 절반이 여기서 정해집니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>글자만 뽑아 표의 행과 열이 섞인 채로 넣기</li><li>Office 파일 속 그림의 글자도 읽힐 거라고 기대하기 (지원하지 않음)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>확신도와 조각내기</h3></div>
+<p class="keyline">글자마다 붙은 <b>확신도</b>로 다시 볼 곳을 고르고, 제목 단위로 잘라 <b>출처(쪽)</b>를 달아 둔다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">읽기 결과</span><span class="d">제목, 문단, 표, 쪽 번호</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">제목마다 자르기</span><span class="d">쪽 번호 줄은 버림</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">조각 3개</span><span class="d">제목 + 본문 + 쪽 + 확인할 글자</span></div></div><div class="tablewrap"><table><thead><tr><th>조각</th><th>쪽</th><th>다시 볼 글자</th></tr></thead><tbody><tr><td data-h="조각">1. 놓는 자리</td><td data-h="쪽">1</td><td data-h="다시 볼 글자">없음</td></tr><tr><td data-h="조각">2. 전원 (표 포함)</td><td data-h="쪽">2</td><td class="hl">45W</td></tr><tr><td data-h="조각">3. 필터 교체</td><td data-h="쪽">3</td><td class="hl">F-14A</td></tr></tbody></table></div><figcaption>그림: 실습 문서가 조각이 되는 모습. 노란 글자는 확신도가 낮아 사람이 다시 볼 것.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>조각은 '그것만 읽어도 뜻이 통하는' 크기로. 제목을 본문 앞에 붙여 두면 검색이 훨씬 잘 됩니다.</li><li>표는 쪼개지 말고 통째로. 표 제목 줄이 떨어지면 숫자가 뜻을 잃습니다.</li><li>숫자, 부품번호, 단위는 확신도가 조금만 낮아도 사람에게. 45W가 46W로 읽히면 그럴듯하게 틀립니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>틀린 숫자를 자신 있게 말하는 것이 문서 agent의 가장 큰 사고입니다. 확신도를 버리지 않고 끝까지 들고 가면 '이 값은 원본을 확인하세요'라고 말할 수 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>글자 수로만 기계적으로 잘라 문장과 표가 반으로 나뉘기</li><li>조각에 쪽 번호와 문서 버전을 안 남겨 출처를 못 대기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>검색: 단어, 벡터, 그리고 합치기</h3></div>
+<p class="keyline">번호는 단어 검색이, 뜻은 벡터 검색이 잘 찾는다. 둘의 <b>순위</b>를 합치면 약점이 메워진다</p>
+<figure class="vz"><div class="vz-bars"><span class="lb">단어 검색</span><span class="tr"><i class="warn" style="width:38.0%"></i></span><span class="v">0.38</span><span class="lb">벡터 검색</span><span class="tr"><i class="" style="width:81.0%"></i></span><span class="v">0.81</span><span class="lb"><b>합친 검색</b></span><span class="tr"><i class="good" style="width:94.0%"></i></span><span class="v"><b>0.94</b></span></div><p class="vz-t">순위를 합치는 방법 (RRF)</p><div class="vz-flow"><div class="vz-cols "><div class="vz-node soft"><span class="nm">단어 순위</span><span class="d">d09가 1위</span></div><div class="vz-node soft"><span class="nm">벡터 순위</span><span class="d">d09가 3위</span></div></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">점수 더하기</span><span class="d">1/(60+1) + 1/(60+3)</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">새 순위</span><span class="d">양쪽에서 고르게 높은 것이 위로</span></div></div><figcaption>그림: 실습 결과. 위에서 두 개 안에 정답이 들어온 비율(recall@2).</figcaption></figure>
+<div class="body">
+<p>점수는 서로 자가 달라 더할 수 없습니다. 단어 점수는 끝이 없고 벡터 점수는 1을 안 넘습니다. 그래서 <b>순위</b>만 보고 1/(60 + 순위)를 더하는 RRF를 씁니다. Azure AI Search의 하이브리드 검색도 이 방식입니다.</p><p>그 위에 <b>의미 재정렬(semantic ranker)</b>을 한 번 더 얹을 수 있습니다. 합친 결과의 위쪽을 언어 모델로 다시 읽어 0~4점을 매깁니다. 추가 요금이 있는 기능입니다.</p><p>한국어는 '필터를', '필터가'처럼 조사가 붙어 단어 검색이 약합니다. 글 필드에 한국어 분석기(<code>ko.microsoft</code> 또는 <code>ko.lucene</code>)를 지정하면 나아집니다. 필드를 만든 뒤에는 바꿀 수 없으니 <b>처음에</b> 정합니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>벡터만 쓰면 부품번호 같은 정확한 말을 놓치고, 단어만 쓰면 사용자의 말투를 놓칩니다. 업무 문서는 둘 다 필요합니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>합치기만 하면 항상 1등이 정확해진다고 믿기 (실습에서도 맨 위 하나만 보면 벡터와 같음)</li><li>임베딩 모델을 바꾸고 색인은 그대로 두기 (숫자 칸 수와 뜻이 달라짐)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>여섯 파트를 한 장으로</h3></div>
+<p class="keyline">문서를 읽어 답하는 agent 하나에 여섯 파트가 모두 들어 있다</p>
+<figure class="vz"><p class="vz-t">질문이 지나는 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">사용자</span><span class="d">회사 망</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Container Apps</span><span class="d">agent 앱 <span class="chip acc">A4</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">AI Search</span><span class="d">근거 찾기 <span class="chip acc">A6</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델 배포</span><span class="d">답 쓰기 <span class="chip acc">A3</span></span></div></div><p class="vz-t">문서가 들어오는 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">원본 문서</span><span class="d">저장소</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">문서 읽기</span><span class="d"><span class="chip acc">A6</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">조각 + 벡터</span><span class="d">임베딩 배포</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">AI Search 색인</span></div></div><p class="vz-t">모두를 받치는 것</p><div class="vz-cols four"><div class="vz-node vio"><span class="nm">신원</span><span class="d">관리 ID와 역할, Key Vault <span class="chip acc">A2</span></span></div><div class="vz-node vio"><span class="nm">네트워크</span><span class="d">private endpoint, DNS <span class="chip acc">A4</span></span></div><div class="vz-node vio"><span class="nm">관측</span><span class="d">Application Insights, 알림 <span class="chip acc">A5</span></span></div><div class="vz-node vio"><span class="nm">비용과 틀</span><span class="d">그룹, 태그, 예산 <span class="chip acc">A1</span></span></div></div><figcaption>그림: 가상의 '사양 도우미'를 Azure에 올린 모습과, 각 칸을 배운 파트.</figcaption></figure>
+<div class="body">
+<p>앱은 관리 ID 하나로 모델, 검색, 보관함에 접근합니다. 키가 한 곳도 없습니다. 각 서비스의 공용 접근은 꺼 두고 private endpoint로만 부릅니다. 실행마다 단계가 기록되고, 이상하면 알림이 옵니다.</p><p>이 그림을 보지 않고 다시 그려 보세요. 막히는 칸이 다시 볼 파트입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>설계 이야기를 할 때 필요한 것은 서비스 이름을 많이 아는 것이 아니라 '질문 하나가 어디를 지나고, 어디서 막힐 수 있나'를 말하는 것입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>처음부터 이 전부를 만들려고 하기 (모델과 신원, 기록부터. 검색과 망은 필요할 때)</li><li>검색 서비스를 켜 두면 안 써도 요금이 나온다는 것을 잊기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>AI-103 시험 지도</h3></div>
+<p class="keyline">이 과정이 덮는 곳과 <b>따로 공부할 곳</b>을 구분해 3월 후반을 쓴다</p>
+<figure class="vz"><div class="vz-bars"><span class="lb">생성형 AI와 agent</span><span class="tr"><i class="good" style="width:81.2%"></i></span><span class="v">30~35%</span><span class="lb">계획과 관리</span><span class="tr"><i class="good" style="width:68.8%"></i></span><span class="v">25~30%</span><span class="lb">정보 추출</span><span class="tr"><i class="good" style="width:31.2%"></i></span><span class="v">10~15%</span><span class="lb">컴퓨터 비전</span><span class="tr"><i class="warn" style="width:31.2%"></i></span><span class="v">10~15%</span><span class="lb">텍스트 분석 <small>음성·번역 포함</small></span><span class="tr"><i class="warn" style="width:31.2%"></i></span><span class="v">10~15%</span></div><div class="vz-legend"><span style="--sw:var(--good)">과정에서 다룸</span><span style="--sw:var(--warn)">따로 공부</span></div><figcaption>그림: AI-103의 다섯 영역과 비중. 색이 진한 쪽은 이 과정과 평가·tracing 과정에서 배운 것입니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>시험 이름은 <b>Developing AI Apps and Agents on Azure</b>, 자격은 Azure AI Apps and Agents Developer Associate. 예제 코드는 Python입니다. 이전 시험 AI-102는 2026-06-30에 끝났습니다.</li><li>1,000점 가운데 <b>700점</b>이 합격선이고, 자격은 1년마다 무료 온라인 평가로 이어 갑니다.</li><li>따로 볼 것: 이미지 이해와 생성, 영상, 음성 인식과 합성, 번역, 텍스트 분석, Foundry의 Agents 서비스 화면과 SDK.</li><li>공식 무료 모의고사와 학습 가이드의 '측정하는 기술' 목록을 체크리스트로 씁니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>시험은 넓고 얕게, 실무는 좁고 깊게 묻습니다. 이 과정은 실무 쪽이라 점수를 위해서는 2주의 넓히기가 필요합니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><p>시험 준비 2주 예시:</p><div class="tablewrap"><table><thead><tr><th>날짜</th><th>할 일</th></tr></thead><tbody><tr><td data-h="날짜">3/15 ~ 3/18</td><td data-h="할 일">모의고사 한 번, 틀린 영역 표시</td></tr><tr><td data-h="날짜">3/19 ~ 3/23</td><td data-h="할 일">비전과 음성·번역 학습 경로</td></tr><tr><td data-h="날짜">3/24 ~ 3/26</td><td data-h="할 일">Agents 서비스와 평가, 모의고사 두 번째</td></tr><tr><td data-h="날짜">3/27 ~ 3/28 무렵</td><td data-h="할 일">응시. 자리는 2월에 미리 잡기</td></tr></tbody></table></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>기출이라고 도는 문제를 외우기 (규정 위반이고 실력도 안 남음)</li><li>시험 언어를 확인하지 않기 (영어판이 먼저 바뀌고 다른 언어는 나중에 따라옴)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l6" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 6</span><h3>운영: 정해 둔 날에 하는 점검</h3></div>
+<p class="keyline">운영은 큰 공사가 아니라 <b>매주 10분, 매달 30분, 분기마다 반나절</b></p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>언제</th><th>무엇을</th><th>배운 곳</th></tr></thead><tbody><tr><td data-h="언제">매주<br>10분</td><td data-h="무엇을">429와 느린 요청, 비용이 큰 리소스 3개</td><td data-h="배운 곳">A1, A5</td></tr><tr><td data-h="언제">매달<br>30분</td><td data-h="무엇을">예산과 실제 비교, 태그 빠진 리소스, 은퇴할 모델</td><td data-h="배운 곳">A1, A3</td></tr><tr><td data-h="언제">분기<br>반나절</td><td data-h="무엇을">역할 목록 정리, 키 교체, 정책 준수, 안 쓰는 리소스 지우기</td><td data-h="배운 곳">A1, A2</td></tr><tr><td data-h="언제">사고가 나면</td><td data-h="무엇을">아래 순서표</td><td data-h="배운 곳">A2, A5</td></tr></tbody></table></div><p class="vz-t">키가 새어 나갔을 때</p><div class="vz-flow"><div class="vz-node hl"><span class="nm">다른 키로 옮기기</span><span class="d">앱이 안 멈추게</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">샌 키 새로 만들기</span><span class="d">옛 값은 무효</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">기록 보기</span><span class="d">그 사이 누가 불렀나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">키 끄기</span><span class="d">토큰만 쓰기</span></div></div><figcaption>그림: 혼자서도 할 수 있는 점검 달력. 첫 화면의 점검표와 같은 항목입니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>키를 새로 만들거나 꺼도 <b>바로 막히지 않을 수 있습니다</b>. 문서는 보통 몇 분, 길면 몇 시간이라고 안내합니다. 옛 키로 직접 불러 401이 나오는지 봅니다.</li><li>모델 리소스를 실수로 지웠다면 <b>48시간 안에</b> 되살릴 수 있습니다. 같은 이름의 그룹이 있어야 하고, private endpoint는 다시 만듭니다. 완전 삭제(purge)한 것은 못 살립니다.</li><li>점검 결과는 날짜와 함께 한 줄씩 남깁니다. 다음 분기의 나에게 가장 쓸모 있는 문서입니다.</li></ul><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 지운 모델 리소스 찾기와 되살리기 (48시간 안)
+az cognitiveservices account list-deleted --output table
+az cognitiveservices account recover --name aif-spec-dev \
+  --resource-group rg-spec-dev --location koreacentral</code></pre></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>시험의 '계획과 관리' 영역이 묻는 것도 이 네 줄입니다. 해 본 점검은 외울 필요가 없습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>사고가 난 날 처음으로 키 교체를 해 보기</li><li>점검 날짜를 달력에 안 넣기</li><li>한 번에 다 고치려다 아무것도 안 하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a6:ls6"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="setup"><span class="h-num">2</span>설정 따라 하기</h2>
+<p class="muted small" style="margin-top:-4px">Azure 포털을 쓸 수 있는 곳에서 하는 부분입니다. 그 밖에서는 읽어만 두어도 됩니다. <span class="chip good">앱</span> 은 앱을 만드는 일, <span class="chip vio">운영</span> 은 환경을 관리하는 일입니다. 혼자 다 하더라도 구분해 두면 어떤 역할이 필요한지 보입니다.</p>
+<section class="task setup" id="s1">
+<h3>설정 1. 문서 한 장 읽어 마크다운으로 받기</h3>
+<p class="muted" style="margin:0">layout 모델로 PDF 하나를 읽고, 확신도 낮은 글자를 골라냅니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">파일 보내기</span><span class="d">작업 번호를 받음</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">기다리기</span><span class="d">SDK가 대신 확인</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">결과</span><span class="d">마크다운, 표, 확신도</span></div></div><figcaption>그림: 요청하면 바로 답이 오지 않고, 끝날 때까지 기다렸다 받아 오는 방식입니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 리소스 만들기는 그룹의 Contributor. 토큰으로 부르려면 <b>Cognitive Services User</b>. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>Document Intelligence 리소스 (또는 이를 포함한 Foundry 리소스)와 주소</li><li>토큰으로 부르려면 고유 이름 주소와 데이터 역할 (Cognitive Services User)</li><li><b>시험용 문서는 공개해도 되는 것으로</b></li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">읽는 방식</td><td data-h="추천">표와 제목이 필요하면 layout</td><td data-h="이유">글자만이면 read가 더 쌈</td></tr><tr><td data-h="고를 것">등급</td><td data-h="추천">시험은 F0, 실제 문서는 S0</td><td data-h="이유">F0는 앞 2쪽만</td></tr><tr><td data-h="고를 것">올릴 문서</td><td data-h="추천">공개해도 되는 문서부터</td><td data-h="이유">사내 문서는 등급 기준을 정한 뒤</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a6:st1"><span class="sn">1</span><span class="st"><span class="chip warn">앱·운영</span> 리소스를 만들고 등급을 정합니다. 무료(F0)는 앞 2쪽만 읽습니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st2"><span class="sn">2</span><span class="st"><span class="chip good">앱</span> Document Intelligence Studio에서 파일을 올려 결과를 눈으로 봅니다. 표가 잘 잡히는지 확인합니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st3"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> <code>pip install azure-ai-documentintelligence azure-identity</code> 뒤 아래 코드를 돌립니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st4"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> 표가 많은 문서, 스캔이 흐린 문서, 두 단짜리 문서로 한 번씩 더 해 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st5"><span class="sn">5</span><span class="st"><span class="chip good">앱</span> 확신도 기준(예: 0.8)을 정하고, 그 아래 숫자는 답에 '원본 확인' 표시를 붙이게 합니다.</span></label></li></ol>
+<div class="sub-h">코드</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>import os
+from azure.identity import DefaultAzureCredential
+from azure.ai.documentintelligence import DocumentIntelligenceClient
+
+client = DocumentIntelligenceClient(
+    endpoint=os.environ[&quot;DOCINTEL_ENDPOINT&quot;], credential=DefaultAzureCredential())
+
+with open(&quot;sample.pdf&quot;, &quot;rb&quot;) as f:
+    poller = client.begin_analyze_document(
+        &quot;prebuilt-layout&quot;, body=f, output_content_format=&quot;markdown&quot;)
+result = poller.result()                       # 끝날 때까지 기다림
+
+print(result.content[:800])                    # 마크다운 본문 (표는 HTML 표)
+for page in result.pages:
+    low = [w.content for w in page.words or [] if w.confidence &lt; 0.8]
+    print(page.page_number, &quot;다시 볼 글자:&quot;, low)</code></pre></div><div class="sub-h">버전 차이 주의</div><div class="callout warn"><p>문서 예제에는 <code>ContentFormat.MARKDOWN</code>이 나오기도 하는데, 확인한 버전(1.0.2)의 이름은 <code>DocumentContentFormat</code>입니다. 위처럼 글자로 <code>"markdown"</code>이라고 쓰면 버전과 상관없이 됩니다.</p></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>본문에 제목(<code>#</code>)과 표가 살아 있습니다.</li><li>일부러 흐리게 찍은 사진에서는 '다시 볼 글자'가 늘어납니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">뒤쪽 페이지가 없음</td><td data-h="원인">무료 등급은 2쪽까지</td><td data-h="해결">S0로 바꾸거나 나눠 보내기</td></tr><tr><td data-h="보이는 것">InvalidContent, 읽을 수 없음</td><td data-h="원인">암호가 걸린 PDF, 지원 안 하는 형식, 글자가 너무 작음</td><td data-h="해결">암호 풀기, 해상도 높이기 (1024×768 기준 글자 높이 12픽셀 이상)</td></tr><tr><td data-h="보이는 것">401 또는 PermissionDenied</td><td data-h="원인">지역 공용 주소로 토큰을 씀, 역할 없음</td><td data-h="해결">고유 이름 주소와 역할 확인 (A2)</td></tr><tr><td data-h="보이는 것">글자는 맞는데 순서가 섞임</td><td data-h="원인">여러 단 문서를 글자 모델로 읽음</td><td data-h="해결">read 대신 layout</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>S0는 <b>쪽 수만큼</b> 나옵니다. 같은 문서를 다시 읽지 않게 결과를 저장해 두세요.</p></div><div><b>🧹 뒷정리</b><p>시험 리소스를 지우고 올린 시험 문서와 결과 파일도 지웁니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/layout" target="_blank" rel="noopener">layout 모델</a> · <a href="https://learn.microsoft.com/azure/ai-services/content-understanding/choosing-right-ai-tool" target="_blank" rel="noopener">어떤 도구를 쓸까</a></p>
+</section>
+<section class="task setup" id="s2">
+<h3>설정 2. 검색 색인 만들고 하이브리드로 묻기</h3>
+<p class="muted" style="margin:0">글 필드 하나, 벡터 필드 하나인 가장 작은 색인을 만들고 한 번 물어봅니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node vio"><span class="nm">서비스</span><span class="d">등급, 역할 인증 켜기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">색인</span><span class="d">필드, 분석기, 벡터 칸 수</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">문서 올리기</span><span class="d">조각 + 벡터</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">묻기</span><span class="d">글 + 벡터 함께</span></div></div><figcaption>그림: 색인은 표의 틀, 문서는 표의 줄입니다. 틀을 잘못 잡으면 새로 만들어야 합니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 서비스 만들기는 그룹의 Contributor, 역할 나누기는 Owner. 색인을 다루려면 나에게도 <b>Search Index Data Contributor</b>. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>AI Search 서비스. 켜 두는 동안 요금이 나옵니다. 무료 등급도 있지만 private endpoint를 못 씀</li><li>임베딩 배포 (예: <code>text-embedding-3-small</code>, 1,536칸)</li><li>역할: 색인 만들기 <b>Search Service Contributor</b>, 문서 올리기 <b>Search Index Data Contributor</b>, 묻기 <b>Search Index Data Reader</b></li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">등급</td><td data-h="추천">연습은 Free, private endpoint가 필요하면 Basic부터</td><td data-h="이유">등급에 따라 용량과 기능이 다름</td></tr><tr><td data-h="고를 것">인증</td><td data-h="추천">처음부터 역할(RBAC)</td><td data-h="이유">키만 켜져 있는 것이 기본값</td></tr><tr><td data-h="고를 것">벡터 칸 수</td><td data-h="추천">임베딩 배포와 같게</td><td data-h="이유">틀리면 색인을 새로 만들어야 함</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a6:st6"><span class="sn">1</span><span class="st"><span class="chip vio">운영</span> 서비스를 만들고 <b>Settings → Keys</b>에서 <b>Role-based access control</b>(옮기는 중이면 Both)을 고릅니다. 기본은 키만 받습니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st7"><span class="sn">2</span><span class="st"><span class="chip vio">운영</span> 개발자 그룹(나 포함)에 위 역할 세 개를, 운영 앱에는 Reader만 줍니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st8"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> <code>pip install azure-search-documents azure-identity openai</code> 뒤 색인을 만듭니다. 한국어 분석기를 지금 정합니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st9"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> 실습에서 만든 조각에 벡터를 붙여 올립니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st10"><span class="sn">5</span><span class="st"><span class="chip good">앱</span> 글과 벡터를 함께 보내 물어보고, 단어만 물었을 때와 비교합니다.</span></label></li><li><label><input type="checkbox" data-key="a6:st11"><span class="sn">6</span><span class="st"><span class="chip good">앱</span> 연습이 끝나면 서비스째 지웁니다. 켜 둔 시간만큼 요금이 나옵니다.</span></label></li></ol>
+<div class="sub-h">색인 만들기</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>import os
+from azure.identity import DefaultAzureCredential
+from azure.search.documents.indexes import SearchIndexClient
+from azure.search.documents.indexes.models import (
+    HnswAlgorithmConfiguration, SearchableField, SearchField, SearchFieldDataType,
+    SearchIndex, SimpleField, VectorSearch, VectorSearchProfile)
+
+index = SearchIndex(
+    name=&quot;spec-docs&quot;,
+    fields=[
+        SimpleField(name=&quot;id&quot;, type=SearchFieldDataType.String, key=True),
+        SearchableField(name=&quot;text&quot;, type=SearchFieldDataType.String,
+                        analyzer_name=&quot;ko.microsoft&quot;),      # 나중에 못 바꿈
+        SimpleField(name=&quot;page&quot;, type=SearchFieldDataType.Int32, filterable=True),
+        SearchField(name=&quot;vector&quot;, type=SearchFieldDataType.Collection(SearchFieldDataType.Single),
+                    searchable=True, vector_search_dimensions=1536,
+                    vector_search_profile_name=&quot;p1&quot;),
+    ],
+    vector_search=VectorSearch(
+        algorithms=[HnswAlgorithmConfiguration(name=&quot;hnsw&quot;)],
+        profiles=[VectorSearchProfile(name=&quot;p1&quot;, algorithm_configuration_name=&quot;hnsw&quot;)]),
+)
+SearchIndexClient(os.environ[&quot;SEARCH_ENDPOINT&quot;], DefaultAzureCredential()).create_or_update_index(index)</code></pre></div><div class="sub-h">올리고 묻기</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>import os
+from azure.identity import DefaultAzureCredential
+from azure.search.documents import SearchClient
+from azure.search.documents.models import VectorizedQuery
+
+search = SearchClient(os.environ[&quot;SEARCH_ENDPOINT&quot;], &quot;spec-docs&quot;, DefaultAzureCredential())
+
+def embed(text):                    # openai 클라이언트는 A3의 것을 그대로
+    return client.embeddings.create(model=&quot;&lt;임베딩 배포 이름&gt;&quot;, input=text).data[0].embedding
+
+text = &quot;필터 F-14C 는 AP-700 전용이며 12개월마다 바꿉니다.&quot;
+search.upload_documents([{&quot;id&quot;: &quot;d07&quot;, &quot;text&quot;: text, &quot;page&quot;: 3, &quot;vector&quot;: embed(text)}])
+
+q = &quot;F-14C 는 어디에 쓰나요&quot;
+hits = search.search(
+    search_text=q,                                                 # 단어 검색
+    vector_queries=[VectorizedQuery(vector=embed(q), k_nearest_neighbors=50, fields=&quot;vector&quot;)],
+    select=[&quot;id&quot;, &quot;text&quot;, &quot;page&quot;], top=5)                          # 둘을 RRF로 합침
+for h in hits:
+    print(h[&quot;id&quot;], round(h[&quot;@search.score&quot;], 4), h[&quot;text&quot;][:40])</code></pre></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>방금 올린 문서가 맨 위에 나옵니다. 점수가 0.03 안팎으로 작은 것은 정상입니다. RRF 점수라서 그렇습니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">403 또는 401</td><td data-h="원인">서비스가 아직 키만 받음, 또는 역할을 방금 받음</td><td data-h="해결">Keys 화면에서 역할 인증 켜기, 5~10분 기다리기</td></tr><tr><td data-h="보이는 것">벡터 칸 수가 안 맞는다는 오류</td><td data-h="원인">색인은 1536, 임베딩은 3072처럼 다름</td><td data-h="해결">임베딩 배포와 <code>vector_search_dimensions</code> 맞추기</td></tr><tr><td data-h="보이는 것">analyzer를 바꿀 수 없음</td><td data-h="원인">만든 필드의 분석기는 고정</td><td data-h="해결">새 필드나 새 색인을 만들고 다시 올리기</td></tr><tr><td data-h="보이는 것">올렸는데 검색에 안 나옴</td><td data-h="원인">색인에 반영되기까지 잠깐 걸림</td><td data-h="해결">몇 초 뒤 다시</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>Free가 아니면 <b>안 써도 켜 둔 시간만큼</b> 나옵니다. 이 과정에서 가장 잊기 쉬운 요금입니다.</p></div><div><b>🧹 뒷정리</b><p>연습이 끝나면 서비스째 지웁니다. 색인만 지우면 요금은 그대로입니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/search/search-security-enable-roles" target="_blank" rel="noopener">역할 인증 켜기</a> · <a href="https://learn.microsoft.com/azure/search/vector-search-how-to-create-index" target="_blank" rel="noopener">벡터 색인</a> · <a href="https://learn.microsoft.com/azure/search/hybrid-search-how-to-query" target="_blank" rel="noopener">하이브리드 질의</a> · <a href="https://learn.microsoft.com/azure/search/index-add-language-analyzers" target="_blank" rel="noopener">언어 분석기</a></p>
+</section>
+
+<h2 id="practice"><span class="h-num">3</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 조각내고, 합치고, 재기</h3>
+<p class="muted" style="margin:0">가짜 설명서를 조각내고, 문서 12개와 질문 8개로 두 검색을 합쳤을 때 정말 좋아지는지 숫자로 확인합니다.</p>
+<p class="docmark ok">🏠 Azure 계정 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">문서 읽기 결과 1개<br>조각 12개, 질문 8개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">제목마다 자르기 → 두 순위를 RRF로 합치기 → recall 계산</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">다시 볼 글자, recall@1, 2, 3 비교</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a6_layout.json" target="_blank" rel="noopener"><code>data/a6_layout.json</code></a><span class="muted small">layout 결과를 줄인 모양: 역할, 쪽, 글자별 확신도</span><a class="fl" href="data/a6_layout.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;_note&quot;: &quot;FAKE. 문서 읽기 서비스의 layout 결과를 배우기 좋게 줄인 모양&quot;,
+ &quot;source&quot;: &quot;AP-300 설치 설명서 (가짜)&quot;,
+ &quot;blocks&quot;: [
+  {
+   &quot;page&quot;: 1,
+   &quot;role&quot;: &quot;title&quot;,
+   &quot;text&quot;: &quot;AP-300 설치 설명서&quot;,
+   &quot;words&quot;: [
+    {
+     &quot;content&quot;: &quot;AP-300&quot;,
+     &quot;confidence&quot;: 0.98
+    },
+    {
+… 모두 255줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a6_docs.json" target="_blank" rel="noopener"><code>data/a6_docs.json</code></a><span class="muted small">조각 12개와 연습용 벡터 6칸</span><a class="fl" href="data/a6_docs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;_note&quot;: &quot;FAKE. vector 는 손으로 만든 6칸짜리 연습용 숫자&quot;,
+ &quot;docs&quot;: [
+  {
+   &quot;id&quot;: &quot;d01&quot;,
+   &quot;text&quot;: &quot;AP-300 소음은 29dB 로 도서관보다 조용한 편입니다.&quot;,
+   &quot;vector&quot;: [
+    0.95,
+    0.05,
+    0.05,
+    0,
+    0.1,
+    0.05
+   ]
+… 모두 149줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a6_questions.json" target="_blank" rel="noopener"><code>data/a6_questions.json</code></a><span class="muted small">질문 8개, 벡터, 정답 조각</span><a class="fl" href="data/a6_questions.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;_note&quot;: &quot;FAKE&quot;,
+ &quot;questions&quot;: [
+  {
+   &quot;id&quot;: &quot;e1&quot;,
+   &quot;text&quot;: &quot;F-14C 는 어디에 쓰나요&quot;,
+   &quot;vector&quot;: [
+    0,
+    0.05,
+    0.05,
+    0.93,
+    0.1,
+    0.1
+   ],
+… 모두 128줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="a6:pr1"><span class="sn">1</span><span class="st">TODO 1: 제목마다 조각을 만들고 확신도 낮은 글자를 모읍니다.</span></label></li><li><label><input type="checkbox" data-key="a6:pr2"><span class="sn">2</span><span class="st">TODO 2: 순위 두 개를 1/(60 + 순위)로 합칩니다.</span></label></li><li><label><input type="checkbox" data-key="a6:pr3"><span class="sn">3</span><span class="st">TODO 3: recall@k를 계산합니다.</span></label></li><li><label><input type="checkbox" data-key="a6:pr4"><span class="sn">4</span><span class="st">자체 확인 5개를 통과시킨 뒤 풀이를 돌려 질문별 순위를 비교합니다.</span></label></li><li><label><input type="checkbox" data-key="a6:pr5"><span class="sn">5</span><span class="st">단어 검색이 아무것도 못 찾은 질문을 고르고, 왜 그런지 한 줄로 적습니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/a6_hybrid.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/a6_hybrid.py" target="_blank" rel="noopener"><code>practice/a6_hybrid.py</code></a> · <a href="practice/a6_hybrid.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A6 실습: 문서 읽기 결과를 조각내고, 두 검색을 RRF 로 합치기 (시작 코드).
+단어 검색과 벡터 검색은 만들어 두었습니다. 조각내기, 합치기, 채점을 채우세요.
+실행: python practice/a6_hybrid.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+import re
+from collections import Counter
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding=&quot;utf-8&quot;))
+
+
+# ---- 1. 조각내기 -----------------------------------------------------------
+def to_chunks(layout, min_conf=0.8):
+    &quot;&quot;&quot;TODO 1: 제목(sectionHeading)마다 조각 하나
+    {&quot;title&quot;: 문서 제목, &quot;heading&quot;: 절 제목, &quot;page&quot;: 쪽, &quot;text&quot;: 본문을 줄바꿈으로 이은 것, &quot;check&quot;: 확신도가 min_conf 미만인 글자}
+    role 이 title 이면 문서 제목으로 기억하고, pageNumber 는 버립니다. 표(table)는 text 를 그대로 붙입니다.&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+# ---- 2. 두 가지 검색 (주어진 코드) --------------------------------------------
+def tokens(text):
+    return re.findall(r&quot;[A-Za-z]+-?\d+[A-Za-z]?|[가-힣]+|\d+\w*&quot;, text)
+
+
+def keyword_rank(query, docs, k1=1.2, b=0.75):
+    toks = {d[&quot;id&quot;]: tokens(d[&quot;text&quot;]) for d in docs}
+    avg = sum(map(len, toks.values())) / len(docs)
+    df = Counter(t for ts in toks.values() for t in set(ts))
+    score = {}
+    for i, ts in toks.items():
+        tf = Counter(ts)
+        s = sum(math.log(1 + (len(docs) - df[q] + .5) / (df[q] + .5)) * tf[q] * (k1 + 1)
+                / (tf[q] + k1 * (1 - b + b * len(ts) / avg)) for q in tokens(query) if q in tf)
+        if s &gt; 0:
+            score[i] = s
+    return sorted(score, key=lambda i: (-score[i], i))
+
+
+def vector_rank(vec, docs):
+    cos = lambda a, c: sum(x * y for x, y in zip(a, c)) / (math.hypot(*a) * math.hypot(*c))
+    return sorted((d[&quot;id&quot;] for d in docs), key=lambda i: -cos(vec, next(d[&quot;vector&quot;] for d in docs if d[&quot;id&quot;] == i)))
+
+
+# ---- 3. 합치기와 채점 --------------------------------------------------------
+def rrf(rankings, k=60):
+    &quot;&quot;&quot;TODO 2: 순위 목록 여러 개를 합치기. 문서마다 1 / (k + 순위) 를 더하고(순위는 1부터) 큰 순으로.
+    점수가 같으면 id 순&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def recall_at(ranked, answers, k):
+    &quot;&quot;&quot;TODO 3: 위에서 k 개 안에 정답 문서가 얼마나 들어왔나 (들어온 정답 수 / 전체 정답 수)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def check():
+    docs, qs = load(&quot;a6_docs.json&quot;)[&quot;docs&quot;], load(&quot;a6_questions.json&quot;)[&quot;questions&quot;]
+    try:
+        chunks = to_chunks(load(&quot;a6_layout.json&quot;))
+        toy = rrf([[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], [&quot;c&quot;, &quot;a&quot;]])
+        avg = {&quot;단어&quot;: 0, &quot;벡터&quot;: 0, &quot;합침&quot;: 0}
+        for q in qs:
+            kw, ve = keyword_rank(q[&quot;text&quot;], docs), vector_rank(q[&quot;vector&quot;], docs)
+            for name, r in ((&quot;단어&quot;, kw), (&quot;벡터&quot;, ve), (&quot;합침&quot;, rrf([kw, ve]))):
+                avg[name] += recall_at(r, q[&quot;answer_docs&quot;], 2) / len(qs)
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;조각 3개&quot;, len(chunks) == 3),
+        (&quot;전원 조각에 표가 붙어 있음&quot;, &quot;| 소음 | 29dB |&quot; in chunks[1][&quot;text&quot;]),
+        (&quot;다시 볼 글자 45W, F-14A&quot;, [c[&quot;check&quot;] for c in chunks] == [[], [&quot;45W&quot;], [&quot;F-14A&quot;]]),
+        (&quot;a, c, b 순서로 합쳐짐&quot;, toy == [&quot;a&quot;, &quot;c&quot;, &quot;b&quot;]),
+        (&quot;recall@2: 합침 0.94 &gt; 벡터 0.81 &gt; 단어 0.38&quot;,
+         (round(avg[&quot;합침&quot;], 2), round(avg[&quot;벡터&quot;], 2), round(avg[&quot;단어&quot;], 2)) == (0.94, 0.81, 0.38)),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: &#x27;필터를&#x27; 로 물으면 단어 검색이 &#x27;필터&#x27; 를 못 찾습니다. 어느 설정이 이걸 도와줄까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>조각 3개, 다시 볼 글자는 45W와 F-14A</li><li>recall@2: 단어 0.38, 벡터 0.81, 합침 0.94</li><li>recall@1은 합쳐도 벡터와 같은 0.69</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 단어 검색은 8개 질문 중 5개에서 아무것도 못 찾았습니다. '필터를'과 '필터'를 다른 말로 봤기 때문이고, 한국어 분석기가 이 부분을 돕습니다. 반대로 G-1, F-14C 같은 번호는 단어 검색이 정확했습니다. 합치면 2등 안에 드는 비율은 올랐지만 <b>1등은 그대로</b>였습니다. 이럴 때 재정렬을 얹을지, 위의 3~5개를 모두 모델에 줄지 고민하게 됩니다. 벡터는 손으로 만든 연습용이라 실제 수치와는 다릅니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/a6_hybrid.py" target="_blank" rel="noopener"><code>solutions/a6_hybrid.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A6 풀이: 문서 읽기 결과를 조각내고, 두 검색을 RRF 로 합치기.
+실행: python solutions/a6_hybrid.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+import re
+from collections import Counter
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding=&quot;utf-8&quot;))
+
+
+# ---- 1. 조각내기 -----------------------------------------------------------
+def to_chunks(layout, min_conf=0.8):
+    chunks, title = [], &quot;&quot;
+    for b in layout[&quot;blocks&quot;]:
+        if b[&quot;role&quot;] == &quot;title&quot;:
+            title = b[&quot;text&quot;]
+        elif b[&quot;role&quot;] == &quot;pageNumber&quot;:
+            continue
+        elif b[&quot;role&quot;] == &quot;sectionHeading&quot;:
+            chunks.append({&quot;title&quot;: title, &quot;heading&quot;: b[&quot;text&quot;], &quot;page&quot;: b[&quot;page&quot;], &quot;text&quot;: &quot;&quot;, &quot;check&quot;: []})
+        else:
+            c = chunks[-1]
+            c[&quot;text&quot;] = (c[&quot;text&quot;] + &quot;\n&quot; + b[&quot;text&quot;]).strip()
+            c[&quot;check&quot;] += [w[&quot;content&quot;] for w in b[&quot;words&quot;] if w[&quot;confidence&quot;] &lt; min_conf]
+    return chunks
+
+
+# ---- 2. 두 가지 검색 (주어진 코드) --------------------------------------------
+def tokens(text):
+    return re.findall(r&quot;[A-Za-z]+-?\d+[A-Za-z]?|[가-힣]+|\d+\w*&quot;, text)
+
+
+def keyword_rank(query, docs, k1=1.2, b=0.75):
+    toks = {d[&quot;id&quot;]: tokens(d[&quot;text&quot;]) for d in docs}
+    avg = sum(map(len, toks.values())) / len(docs)
+    df = Counter(t for ts in toks.values() for t in set(ts))
+    score = {}
+    for i, ts in toks.items():
+        tf = Counter(ts)
+        s = sum(math.log(1 + (len(docs) - df[q] + .5) / (df[q] + .5)) * tf[q] * (k1 + 1)
+                / (tf[q] + k1 * (1 - b + b * len(ts) / avg)) for q in tokens(query) if q in tf)
+        if s &gt; 0:
+            score[i] = s
+    return sorted(score, key=lambda i: (-score[i], i))
+
+
+def vector_rank(vec, docs):
+    cos = lambda a, c: sum(x * y for x, y in zip(a, c)) / (math.hypot(*a) * math.hypot(*c))
+    return sorted((d[&quot;id&quot;] for d in docs), key=lambda i: -cos(vec, next(d[&quot;vector&quot;] for d in docs if d[&quot;id&quot;] == i)))
+
+
+# ---- 3. 합치기와 채점 --------------------------------------------------------
+def rrf(rankings, k=60):
+    score = Counter()
+    for ranking in rankings:
+        for pos, doc in enumerate(ranking, start=1):
+            score[doc] += 1 / (k + pos)
+    return sorted(score, key=lambda d: (-score[d], d))
+
+
+def recall_at(ranked, answers, k):
+    return len(set(ranked[:k]) &amp; set(answers)) / len(answers)
+
+
+if __name__ == &quot;__main__&quot;:
+    for c in to_chunks(load(&quot;a6_layout.json&quot;)):
+        print(f&quot;[{c[&#x27;page&#x27;]}쪽] {c[&#x27;heading&#x27;]}  {len(c[&#x27;text&#x27;])}자&quot; + (f&quot;  다시 볼 글자: {&#x27;, &#x27;.join(c[&#x27;check&#x27;])}&quot; if c[&quot;check&quot;] else &quot;&quot;))
+    docs, qs = load(&quot;a6_docs.json&quot;)[&quot;docs&quot;], load(&quot;a6_questions.json&quot;)[&quot;questions&quot;]
+    for k in (1, 2, 3):
+        total = Counter()
+        for q in qs:
+            kw, ve = keyword_rank(q[&quot;text&quot;], docs), vector_rank(q[&quot;vector&quot;], docs)
+            for name, r in ((&quot;단어&quot;, kw), (&quot;벡터&quot;, ve), (&quot;합침&quot;, rrf([kw, ve]))):
+                total[name] += recall_at(r, q[&quot;answer_docs&quot;], k)
+        print(f&quot;recall@{k}  &quot; + &quot;  &quot;.join(f&quot;{n} {v / len(qs):.2f}&quot; for n, v in total.items()))
+    for q in qs:
+        kw, ve = keyword_rank(q[&quot;text&quot;], docs), vector_rank(q[&quot;vector&quot;], docs)
+        print(f&quot;{q[&#x27;id&#x27;]} {q[&#x27;text&#x27;]}\n   정답 {q[&#x27;answer_docs&#x27;]}  단어 {kw[:3]}  벡터 {ve[:3]}  합침 {rrf([kw, ve])[:3]}&quot;)
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">[1쪽] 1. 놓는 자리  29자
+[2쪽] 2. 전원  85자  다시 볼 글자: 45W
+[3쪽] 3. 필터 교체  44자  다시 볼 글자: F-14A
+recall@1  단어 0.38  벡터 0.69  합침 0.69
+recall@2  단어 0.38  벡터 0.81  합침 0.94
+recall@3  단어 0.38  벡터 1.00  합침 1.00
+e1 F-14C 는 어디에 쓰나요
+   정답 [&#x27;d07&#x27;]  단어 [&#x27;d07&#x27;, &#x27;d06&#x27;, &#x27;d10&#x27;]  벡터 [&#x27;d07&#x27;, &#x27;d06&#x27;, &#x27;d08&#x27;]  합침 [&#x27;d07&#x27;, &#x27;d06&#x27;, &#x27;d10&#x27;]
+e2 밤에 시끄럽지 않나요
+   정답 [&#x27;d02&#x27;, &#x27;d01&#x27;]  단어 []  벡터 [&#x27;d02&#x27;, &#x27;d01&#x27;, &#x27;d11&#x27;]  합침 [&#x27;d02&#x27;, &#x27;d01&#x27;, &#x27;d11&#x27;]
+e3 전기요금이 많이 나오나요
+   정답 [&#x27;d04&#x27;, &#x27;d03&#x27;]  단어 []  벡터 [&#x27;d04&#x27;, &#x27;d03&#x27;, &#x27;d02&#x27;]  합침 [&#x27;d04&#x27;, &#x27;d03&#x27;, &#x27;d02&#x27;]
+e4 G-1 센서 역할
+   정답 [&#x27;d09&#x27;]  단어 [&#x27;d09&#x27;, &#x27;d10&#x27;]  벡터 [&#x27;d10&#x27;, &#x27;d08&#x27;, &#x27;d09&#x27;]  합침 [&#x27;d10&#x27;, &#x27;d09&#x27;, &#x27;d08&#x27;]
+e5 필터를 갈 때가 된 걸 어떻게 아나요
+   정답 [&#x27;d08&#x27;]  단어 []  벡터 [&#x27;d08&#x27;, &#x27;d06&#x27;, &#x27;d07&#x27;]  합침 [&#x27;d08&#x27;, &#x27;d06&#x27;, &#x27;d07&#x27;]
+e6 혼자 들 수 있는 무게인가요
+   정답 [&#x27;d05&#x27;]  단어 []  벡터 [&#x27;d05&#x27;, &#x27;d11&#x27;, &#x27;d12&#x27;]  합침 [&#x27;d05&#x27;, &#x27;d11&#x27;, &#x27;d12&#x27;]
+e7 청소는 어떻게 하나요
+   정답 [&#x27;d12&#x27;, &#x27;d10&#x27;]  단어 []  벡터 [&#x27;d12&#x27;, &#x27;d11&#x27;, &#x27;d10&#x27;]  합침 [&#x27;d12&#x27;, &#x27;d11&#x27;, &#x27;d10&#x27;]
+e8 S-2 관리 방법
+   정답 [&#x27;d10&#x27;]  단어 [&#x27;d10&#x27;]  벡터 [&#x27;d10&#x27;, &#x27;d12&#x27;, &#x27;d08&#x27;]  합침 [&#x27;d10&#x27;, &#x27;d12&#x27;, &#x27;d08&#x27;]</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">4</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="a6:ck1"><span class="ck-t"><span>문서 종류에 따라 읽기 도구를 고를 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a6:ck2"><span class="ck-t"><span>확신도를 답까지 들고 가는 설계를 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a6:ck3"><span class="ck-t"><span>점수가 아니라 순위를 합치는 이유를 안다</span><small>점수의 자가 달라서</small></span></label></li><li><label><input type="checkbox" data-key="a6:ck4"><span class="ck-t"><span>한국어 분석기를 언제, 왜 정하는지 안다</span><small>색인 만들 때. 나중에 못 바꿈</small></span></label></li><li><label><input type="checkbox" data-key="a6:ck5"><span class="ck-t"><span>문서 agent의 전체 그림을 보지 않고 그릴 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a6:ck6"><span class="ck-t"><span>AI-103에서 따로 공부할 영역을 안다</span><small>비전, 음성·번역</small></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="a6"><details><summary><span class="qn">Q1</span><span class="q">무료 등급으로 30쪽 설명서를 읽혔더니 앞부분 답만 맞는다. 왜일까?</span><span class="chev">›</span></summary><div class="ans"><p>무료 등급은 앞의 <b>2쪽만</b> 읽습니다. 오류 없이 조용히 짧아지므로, 읽은 쪽 수를 원본과 비교하는 확인을 넣어 두세요.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">단어 점수 12.4와 벡터 점수 0.83을 더하면 안 되는 이유는?</span><span class="chev">›</span></summary><div class="ans"><p>자가 다릅니다. 단어 점수는 문서와 질문에 따라 끝없이 커질 수 있어서 벡터 점수가 묻힙니다. 순위로 바꾸면 같은 자가 됩니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">실습에서 합친 뒤에도 recall@1은 0.69 그대로였다. 합칠 필요가 없었던 걸까?</span><span class="chev">›</span></summary><div class="ans"><p>모델에 위의 여러 개를 함께 준다면 recall@2나 @3이 더 중요합니다. 그 기준에서는 좋아졌습니다. 무엇을 재느냐가 쓰는 방식과 맞아야 합니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">임베딩 모델을 새것으로 바꾸려 한다. 해야 할 일은?</span><span class="chev">›</span></summary><div class="ans"><p>새 칸 수로 색인을 새로 만들고, <b>모든 조각의 벡터를 다시</b> 만들어 올린 뒤, 같은 질문셋으로 비교하고 갈아탑니다. 질문과 문서는 같은 모델로 만든 벡터여야 합니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">이 구조에서 키가 하나도 없으려면 앱의 관리 ID에 어떤 역할이 필요할까?</span><span class="chev">›</span></summary><div class="ans"><p>모델 호출용 <b>Foundry User</b>, 검색용 <b>Search Index Data Reader</b>, 비밀이 남아 있다면 <b>Key Vault Secrets User</b>, 이미지 받기용 <b>AcrPull</b>입니다. 각각 리소스 하나에만 줍니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="a6" placeholder="예: 전체 그림에서 막힌 칸, 시험 응시 날짜와 틀린 영역"></textarea>
+<div class="saved" data-saved="a6">이 브라우저에만 저장됩니다. 회사 이름이나 실제 리소스 이름은 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><a href="https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/layout" target="_blank" rel="noopener">Document Intelligence layout</a></li><li><a href="https://learn.microsoft.com/azure/ai-services/content-understanding/choosing-right-ai-tool" target="_blank" rel="noopener">문서 도구 고르기</a></li><li><a href="https://learn.microsoft.com/azure/search/hybrid-search-ranking" target="_blank" rel="noopener">RRF 점수</a></li><li><a href="https://learn.microsoft.com/azure/search/hybrid-search-how-to-query" target="_blank" rel="noopener">하이브리드 질의</a></li><li><a href="https://learn.microsoft.com/azure/search/index-add-language-analyzers" target="_blank" rel="noopener">언어 분석기</a></li><li><a href="https://learn.microsoft.com/azure/search/search-sku-tier" target="_blank" rel="noopener">AI Search 등급</a></li><li><a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-103" target="_blank" rel="noopener">AI-103 학습 가이드</a></li><li><a href="https://learn.microsoft.com/azure/ai-services/recover-purge-resources" target="_blank" rel="noopener">지운 리소스 되살리기</a></li></ul>
+<div class="callout" style="margin-top:16px"><p><b>AI-103에서는</b> · '정보 추출'(10~15%)이 바로 이 파트입니다. 검색 색인, 문서 읽기 도구 고르기, RAG 구성 순서가 나옵니다.</p></div>
+<div class="pager"><a href="a5.html"><small>← A5</small>관측과 안전</a><a class="next" href="azure.html"><small>처음으로 →</small>Azure 전체 보기</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="a6">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 설정 순서는 문서 기준이며 실제 Azure에서 돌려 보지 않음 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

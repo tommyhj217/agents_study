@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3. Foundry와 모델 배포 · Azure 과정</title>
+<meta name="description" content="Azure 과정 A3: 배포 유형, 한도와 429, 가드레일">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="a3">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="azure.html">☁️ Azure<span> 과정</span></a>
+<nav class="weeknav"><a href="azure.html">Azure 전체</a><a href="a1.html" data-week="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">A1</a><a href="a2.html" data-week="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">A2</a><a href="a3.html" data-week="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6" class=on>A3</a><a href="a4.html" data-week="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6">A4</a><a href="a5.html" data-week="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6">A5</a><a href="a6.html" data-week="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6">A6</a><a href="index.html" class="other">평가·tracing</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">Azure A3 · 2/15(월) ~ 2/21(일)</div>
+<h1>Foundry와 모델 배포</h1>
+<p class="lead">모델 호출 한 줄 뒤에서 일어나는 일을 봅니다. 배포가 어떻게 정해지는지, 왜 갑자기 막히는지, 막혔을 때 어떻게 다시 부르는지입니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>6</b>개</span><span class="pill">⚙️ 설정 <b>2</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">⏱ 6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 모델을 직접 배포하고, 오류별로 다르게 대응하는 호출기를 만들고, 한도를 숫자로 나눌 수 있다.</p></div>
+<nav class="stepper four"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/6</span></span></a><a href="#setup" data-step="st"><span class="s-n">2단계</span><span class="s-t">설정 따라 하기</span><span class="s-c">단계 <span data-num>0/10</span></span></a><a href="#practice" data-step="pr"><span class="s-n">3단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">4단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 27 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>이름 정리: Foundry가 무엇인가</h3></div>
+<p class="keyline">모델, agent, 평가, 기록을 한 리소스 안의 <b>프로젝트</b>로 묶은 것이 Microsoft Foundry</p>
+<figure class="vz"><ul class="vz-tree"><li><span class="box2"><b>Foundry 리소스</b> <code>aif-spec-dev</code> <small class='muted'>보안, 네트워크, 한도의 경계</small></span><ul><li><span class="box2"><b>모델 배포</b> <code>spec-chat</code>, <code>spec-mini</code> <span class="chip acc">코드가 부르는 이름</span></span></li><li><span class="box2"><b>프로젝트</b> spec-helper <small class='muted'>agent, 평가, 파일, 연결</small></span></li><li><span class="box2"><b>가드레일</b> <small class='muted'>입력과 출력 검사 규칙</small></span></li></ul></li></ul><p class="vz-t">옛 이름 → 지금 이름</p><div class="tablewrap"><table><thead><tr><th>예전 글에 나오는 말</th><th>지금</th></tr></thead><tbody><tr><td data-h="예전 글에 나오는 말">Azure AI Studio, Azure AI Foundry</td><td data-h="지금"><b>Microsoft Foundry</b></td></tr><tr><td data-h="예전 글에 나오는 말">Azure AI Services, Cognitive Services</td><td data-h="지금"><b>Foundry Tools</b></td></tr><tr><td data-h="예전 글에 나오는 말">Assistants API (2026-08-26 종료)</td><td data-h="지금"><b>Responses API</b>와 Agents</td></tr><tr><td data-h="예전 글에 나오는 말"><code>AzureOpenAI()</code> + 달마다 바뀌는 api-version</td><td data-h="지금"><b><code>OpenAI()</code></b> + <code>/openai/v1/</code></td></tr><tr><td data-h="예전 글에 나오는 말">Azure AI Search</td><td data-h="지금">문서에서는 <b>Foundry IQ (Azure AI Search)</b></td></tr></tbody></table></div><figcaption>그림: Foundry 리소스 하나의 안쪽. 배포는 리소스에, 만드는 작업은 프로젝트에 놓입니다.</figcaption></figure>
+<div class="body">
+<p>이름이 자주 바뀌어서, 검색으로 찾은 글이 몇 년 전 화면일 수 있습니다. 글의 날짜와 이름을 먼저 보고, 위 표로 바꿔 읽으세요.</p><p>OpenAI 전용으로 만든 예전 리소스도 계속 쓸 수 있고, 주소와 키를 유지한 채 Foundry 리소스로 올리는 방법이 문서에 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>화면, 문서, 예제 코드가 서로 다른 이름으로 같은 것을 부릅니다. 이름표 하나만 있어도 헤매는 시간이 크게 줄어듭니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>예전 예제의 <code>api-version=2024-…</code>를 그대로 붙이고 새 기능이 안 된다고 고민하기</li><li>Foundry 포털(ai.azure.com)과 Azure 포털(portal.azure.com)을 같은 곳으로 생각하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>배포: 모델에 내 이름표를 붙이는 일</h3></div>
+<p class="keyline">코드의 <code>model</code>에는 모델 이름이 아니라 <b>배포 이름</b>을 넣는다</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>유형</th><th>처리되는 곳</th><th>맞는 때</th></tr></thead><tbody><tr><td data-h="유형"><b>Global Standard</b> <span class="chip good">시작은 여기</span></td><td data-h="처리되는 곳">전 세계 어느 지역이든</td><td data-h="맞는 때">한도가 넉넉하고 새 모델이 먼저 옴</td></tr><tr><td data-h="유형"><b>Data Zone Standard</b></td><td data-h="처리되는 곳">정한 구역 안 (미국, 유럽, 아시아태평양)</td><td data-h="맞는 때">나라 밖은 되지만 구역은 지켜야 할 때</td></tr><tr><td data-h="유형"><b>Standard (지역)</b></td><td data-h="처리되는 곳">고른 지역</td><td data-h="맞는 때">데이터 처리 위치가 엄격할 때. 모델 종류가 적음</td></tr><tr><td data-h="유형"><b>Provisioned</b></td><td data-h="처리되는 곳">위 세 가지 각각에 있음</td><td data-h="맞는 때">용량을 미리 사 두어 속도가 고를 때</td></tr><tr><td data-h="유형"><b>Batch</b></td><td data-h="처리되는 곳">Global, Data Zone</td><td data-h="맞는 때">24시간 안에만 되면 되는 대량 작업. 절반 값</td></tr></tbody></table></div><figcaption>그림: 같은 모델도 어디서 처리되느냐에 따라 유형이 나뉩니다. 저장된 데이터는 어느 유형이든 정한 지역에 머뭅니다.</figcaption></figure>
+<div class="body">
+<p>배포는 '어떤 모델의 어떤 버전을, 어떤 유형으로, 분당 얼마까지' 쓸지 정하고 이름을 붙이는 일입니다. 이름은 <code>spec-chat</code>처럼 <b>용도로</b> 지으면 모델을 바꿔도 코드가 안 바뀝니다.</p><p>지역마다 되는 모델이 다릅니다. 확인한 날(2026-12-29) 기준 Korea Central은 최신 대화 모델이 Global과 Data Zone에는 있지만, 지역(Standard) 유형에는 임베딩 모델 정도만 있었습니다. 자주 바뀌니 고르기 전에 표를 다시 보세요.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>'데이터가 나라 밖에서 처리돼도 되나'는 개발자가 혼자 정할 수 없는 질문입니다. 유형을 고르기 전에 회사 기준을 먼저 확인해야 다시 만들지 않습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모델 이름을 그대로 배포 이름으로 써서, 모델을 바꾸는 날 코드까지 고치기</li><li>Global이면 데이터가 다른 나라에 <b>저장</b>된다고 오해하기 (처리와 저장은 다름)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>버전과 은퇴</h3></div>
+<p class="keyline">모델은 식품처럼 유통기한이 있다. 자동 갱신 방식이 '조용히 바뀜'과 '갑자기 멈춤' 사이를 정한다</p>
+<figure class="vz"><div class="vz-cols "><div class="vz-node warn"><span class="ko">조용히 바뀜</span><span class="nm">새 기본 버전이 나오면</span><span class="d">정해진 뒤 2주 안에 자동으로 바뀜<br><code>OnceNewDefaultVersionAvailable</code></span></div><div class="vz-node hl"><span class="ko">가운데</span><span class="nm">지금 버전이 끝나면</span><span class="d">은퇴할 때 자동으로 바뀜<br><code>OnceCurrentVersionExpired</code></span></div><div class="vz-node bad"><span class="ko">갑자기 멈춤</span><span class="nm">자동 갱신 안 함</span><span class="d">은퇴하는 날 <b>호출이 멈춤</b><br><code>NoAutoUpgrade</code></span></div></div><div class="vz-back" >운영은 '가운데'로 두고, 은퇴 날짜를 달력에 적고, 그 전에 회귀 평가를 돌리면 안전합니다</div><figcaption>그림: 배포의 업데이트 옵션 세 가지. 어느 쪽이든 평가셋으로 다시 재는 날이 필요합니다.</figcaption></figure>
+<div class="body">
+<p>버전이 바뀌면 같은 프롬프트에도 답이 달라집니다. 평가·tracing 과정 6주에서 만든 <b>회귀 평가</b>가 바로 이때 쓰입니다. 새 버전을 다른 이름으로 하나 더 배포하고, 같은 평가셋을 두 배포에 돌려 비교한 뒤 바꿉니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>어제까지 되던 agent의 답이 달라졌는데 코드는 그대로라면 모델 버전부터 봅니다. 기록에 배포 이름과 버전이 남아 있으면 5분, 없으면 며칠이 걸립니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>자동 갱신을 끄고 은퇴 날짜를 아무도 보지 않기</li><li>기록에 모델 버전을 안 남기기 (응답의 <code>model</code> 값을 함께 저장하세요)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>한도와 429</h3></div>
+<p class="keyline">한도는 <b>구독 × 지역 × 모델 × 유형</b>마다 분당 토큰(TPM)으로 나온다. 429는 고장이 아니라 '잠깐만'</p>
+<figure class="vz"><div class="tablewrap"><table><thead><tr><th>돌아온 것</th><th>뜻</th><th>할 일</th></tr></thead><tbody><tr><td data-h="돌아온 것"><b>429</b></td><td data-h="뜻">분당 한도를 넘음</td><td data-h="할 일"><span class="chip good">다시</span> <code>retry-after<wbr>-ms</code>만큼 기다려</td></tr><tr><td data-h="돌아온 것"><b>500, 503</b></td><td data-h="뜻">서비스 쪽 문제</td><td data-h="할 일"><span class="chip good">다시</span> 점점 길게</td></tr><tr><td data-h="돌아온 것"><b>401, 403</b></td><td data-h="뜻">신원이나 권한</td><td data-h="할 일"><span class="chip bad">멈춤</span> 다시 불러도 같음</td></tr><tr><td data-h="돌아온 것"><b>404</b> Deployment<wbr>NotFound</td><td data-h="뜻">배포 이름이 틀림</td><td data-h="할 일"><span class="chip bad">멈춤</span> 이름 확인</td></tr><tr><td data-h="돌아온 것"><b>400</b> content_filter</td><td data-h="뜻">검사에 걸림</td><td data-h="할 일"><span class="chip bad">멈춤</span> 사용자에게 안내</td></tr></tbody></table></div><figcaption>그림: 실습에서 가짜 서버가 돌려준 상황과 올바른 대응. 다시 부를 것과 부르면 안 되는 것이 나뉩니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>분당 요청 수(RPM)는 TPM에 비례해 정해지고, 비율은 모델마다 다릅니다. <b>1초나 10초 단위로 나눠</b> 보기 때문에 분당 평균은 괜찮아도 한꺼번에 몰리면 막힙니다.</li><li>실패한 요청도 한도에 들어갑니다. 바로바로 다시 부르면 상황이 더 나빠집니다.</li><li><code>x-ratelimit-remaining-tokens</code> 같은 응답 헤더로 남은 양을 볼 수 있습니다.</li><li>내 한도 안인데 429가 오면 서비스 쪽 혼잡일 수 있습니다. 헤더의 한도 값이 내가 정한 값보다 낮으면 그 신호입니다.</li><li>공식 SDK는 기본으로 두 번 다시 부릅니다. 직접 만든 재시도와 겹치면 횟수가 곱해지니 한쪽만 씁니다.</li></ul><p>토큰을 세는 방식은 문서끼리 조금 다릅니다(실제 쓴 양 / 최대 출력까지 미리 계산). <code>max_output_tokens</code>를 필요한 만큼만 잡아 두면 어느 쪽이든 손해가 없습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>agent는 요청 하나에 모델을 서너 번 부르므로 사용자 수보다 한도가 훨씬 빨리 찹니다. 실습처럼 미리 계산해 두면 한도를 나누거나 늘릴 때 근거가 됩니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 오류를 똑같이 다시 부르기 (필터에 걸린 요청도 처리 비용이 나옴)</li><li>개발과 운영이 같은 배포를 나눠 써서, 시험 한 번에 운영이 막히기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>가드레일: 막혔을 때 어떻게 보이나</h3></div>
+<p class="keyline">입력에서 막히면 <b>400</b>, 답을 쓰다 막히면 <b>200인데 끝난 이유가 content_filter</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node hl"><span class="nm">사용자 입력</span><span class="d">유해 내용, 직접 공격<br><span class="chip good">기본 켜짐</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">도구 호출</span><span class="d"><span class="chip warn">preview</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">도구 응답</span><span class="d"><span class="chip warn">preview</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델 출력</span><span class="d">유해 내용<br><span class="chip good">기본 켜짐</span></span></div></div><div class="vz-back" style="border-color:var(--warn);color:var(--warn)">문서에 숨은 지시(간접 공격) 검사는 <b>기본으로 꺼져 있습니다</b>. A5에서 켭니다</div><figcaption>그림: 검사가 끼어드는 네 곳. 기본으로 켜진 것과 직접 켜야 하는 것이 있습니다.</figcaption></figure>
+<div class="body">
+<p>기본 설정은 유해 내용의 '중간' 이상을 막습니다. 기준은 가드레일을 새로 만들어 배포에 연결해 바꿉니다. 완전히 끄는 것은 따로 승인이 필요합니다.</p><p>업무 문서도 걸릴 수 있습니다. 안전 시험 보고서처럼 화재, 감전, 상해 같은 말이 많은 글이 그렇습니다. 그래서 '막힘'을 오류로 숨기지 말고, 어떤 종류로 막혔는지 기록에 남깁니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>출력이 중간에 막힌 답은 상태 코드가 200이라, 확인하지 않으면 잘린 답이 그대로 사용자에게 갑니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>200이면 성공으로 보고 끝난 이유를 안 보기</li><li>영어 예문으로만 시험하고 한국어에서도 같을 거라고 믿기 (공격 검사는 영어 중심으로 학습되었다고 문서에 나옴)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l6" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 6</span><h3>운영: 한도 하나를 여럿이 나눠 쓰기</h3></div>
+<p class="keyline">한도는 공용입니다. <b>배포로 나누고</b>, 사람별로 나눠야 하면 <b>앞에 게이트웨이</b>를 둔다</p>
+<figure class="vz"><div class="vz-bars"><span class="lb">운영<small>spec-chat</small></span><span class="tr"><i class="good" style="width:60.0%"></i></span><span class="v">60K</span><span class="lb">야간 평가<small>spec-eval</small></span><span class="tr"><i class="" style="width:25.0%"></i></span><span class="v">25K</span><span class="lb">개발<small>spec-dev</small></span><span class="tr"><i class="warn" style="width:15.0%"></i></span><span class="v">15K</span></div><div class="tablewrap"><table><thead><tr><th>나누는 방법</th><th>맞는 때</th><th>대가</th></tr></thead><tbody><tr><td data-h="나누는 방법">배포를 앱별로 나누기</td><td data-h="맞는 때">앱이 몇 개일 때</td><td data-h="대가">몫이 고정돼 남는 양을 못 빌려 씀</td></tr><tr><td data-h="나누는 방법">앱 코드에서 사용자별 제한</td><td data-h="맞는 때">앱이 하나일 때</td><td data-h="대가">직접 만들고 지켜야 함</td></tr><tr><td data-h="나누는 방법">API Management의 <code>llm-token-limit</code></td><td data-h="맞는 때">앱이나 부서가 여럿일 때</td><td data-h="대가">게이트웨이 요금과 관리할 것이 하나 늘어남</td></tr></tbody></table></div><figcaption>그림: 한 모델의 한도 100K TPM을 배포 셋으로 나눈 예 (연습용 숫자). 시험이 폭주해도 운영 몫은 남습니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li>게이트웨이 방식에서는 앱이나 사용자마다 분당 토큰과 하루·한 달 총량을 정합니다. 분당을 넘으면 <b>429</b>, 총량을 넘으면 <b>403</b>이 돌아옵니다. 앱의 오류 처리도 이에 맞춥니다.</li><li>Foundry 화면에 보이는 예전 토큰 제한 설정은 이제 <b>보기 전용</b>입니다. 고치려면 API Management의 정책에서 합니다.</li><li>아무 모델이나 배포되지 않게 하려면 기본 제공 정책 둘을 씁니다. <b>허용 모델 목록</b>과 <b>preview 모델 막기</b>입니다. 배포 단추가 이유와 함께 꺼집니다.</li><li>모델마다 은퇴일을 한 표에 적습니다. 누구의 앱이 어느 배포를 쓰는지도 같은 표에 둡니다.</li></ul><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&lt;!-- API Management 정책: 구독(앱)마다 분당 5,000 토큰 --&gt;
+&lt;llm-token-limit counter-key=&quot;@(context.Subscription.Id)&quot;
+    tokens-per-minute=&quot;5000&quot; estimate-prompt-tokens=&quot;false&quot;
+    remaining-tokens-variable-name=&quot;remainingTokens&quot; /&gt;</code></pre></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>키 하나를 여럿이 쓰면 누가 한도를 다 썼는지 알 수 없습니다. 앱별 배포나 앱별 신원으로 나누는 순간 기록에서 이름이 보입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>개발과 운영이 배포 하나를 같이 쓰기</li><li>한도가 모자라다고 곧바로 증설부터 요청하기 (안 쓰는 배포가 쥐고 있을 때가 많음)</li><li>허용 모델 목록에서 ID 끝의 <code>/</code>를 빼서 비슷한 이름의 모델까지 열기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="a3:ls6"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="setup"><span class="h-num">2</span>설정 따라 하기</h2>
+<p class="muted small" style="margin-top:-4px">Azure 포털을 쓸 수 있는 곳에서 하는 부분입니다. 그 밖에서는 읽어만 두어도 됩니다. <span class="chip good">앱</span> 은 앱을 만드는 일, <span class="chip vio">운영</span> 은 환경을 관리하는 일입니다. 혼자 다 하더라도 구분해 두면 어떤 역할이 필요한지 보입니다.</p>
+<section class="task setup" id="s1">
+<h3>설정 1. 모델을 배포하고 첫 호출 하기</h3>
+<p class="muted" style="margin:0">배포 이름을 정하고, 플레이그라운드에서 시험하고, 파이썬 다섯 줄로 부릅니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">모델 고르기</span><span class="d">지역과 유형 확인</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="ko">권한 필요</span><span class="nm">배포</span><span class="d">이름 · 버전 · TPM</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">플레이그라운드</span><span class="d">화면에서 한 번</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">코드</span><span class="d">주소 · 배포 이름</span></div></div><figcaption>그림: 배포까지는 권한이 필요하고, 호출부터는 내 일입니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 배포는 모델 리소스의 <b>Contributor</b>, Foundry Account Owner 또는 Foundry Owner. 토큰으로 부르려면 <b>Foundry User</b>도 따로. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>Foundry 리소스 (또는 기존 Azure OpenAI 리소스)</li><li>배포 권한: Contributor, Foundry Account Owner, Foundry Owner 가운데 하나. Owner라도 부르기 역할은 따로</li><li>부를 권한: Foundry User 역할 또는 키</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">배포 유형</td><td data-h="추천">데이터가 나라 밖에서 <b>처리</b>돼도 되면 Global Standard</td><td data-h="이유">안 되면 지역 Standard. 되는 모델이 적음</td></tr><tr><td data-h="고를 것">버전 업데이트</td><td data-h="추천">운영은 '현재 버전이 끝나면'</td><td data-h="이유">조용히 바뀌는 일을 줄이고 은퇴일에 안 멈춤</td></tr><tr><td data-h="고를 것">TPM</td><td data-h="추천">필요한 만큼만. 개발은 작게</td><td data-h="이유">TPM을 크게 잡아도 요금은 같지만 버그 때 피해가 커짐</td></tr><tr><td data-h="고를 것">가드레일</td><td data-h="추천">기본값으로 시작</td><td data-h="이유">문서를 읽는 agent라면 간접 공격 검사도 켜기 (A5)</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a3:st1"><span class="sn">1</span><span class="st"><span class="chip warn">앱·운영</span> <code>ai.azure.com</code>에 들어가 위쪽의 <b>New Foundry</b>가 켜져 있는지 봅니다. 화면 이름이 이 글과 다르면 이 스위치 때문일 수 있습니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st2"><span class="sn">2</span><span class="st"><span class="chip warn">앱·운영</span> 모델 목록(<b>Discover → Models</b> 또는 <b>Build → Catalog</b>)에서 모델을 고르고 <b>Deploy → Custom settings</b>를 누릅니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st3"><span class="sn">3</span><span class="st"><span class="chip warn">앱·운영</span> 배포 이름(<code>spec-chat</code>처럼 용도로), 유형, 버전 업데이트 방식, TPM을 정합니다. 개발용은 작게 시작합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st4"><span class="sn">4</span><span class="st"><span class="chip good">앱</span> <b>Build → Models</b>에서 상태가 Succeeded인지 보고 플레이그라운드에서 한 번 물어봅니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st5"><span class="sn">5</span><span class="st"><span class="chip good">앱</span> 리소스 주소와 배포 이름을 환경 변수에 넣고 아래 코드를 돌립니다.</span></label></li></ol>
+<div class="sub-h">명령으로 배포하기 (선택)</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code># 이 지역의 한도와 지금 쓰는 양
+az cognitiveservices usage list --location koreacentral --output table
+
+az cognitiveservices account deployment create \
+  --name aif-spec-dev --resource-group rg-spec-dev \
+  --deployment-name spec-chat \
+  --model-format OpenAI \
+  --model-name &quot;&lt;모델 이름&gt;&quot; --model-version &quot;&lt;버전&gt;&quot; \
+  --sku-name GlobalStandard --sku-capacity 10
+
+az cognitiveservices account deployment list \
+  --name aif-spec-dev --resource-group rg-spec-dev --output table</code></pre></div><div class="sub-h">첫 호출</div><div class="codebox"><button class="copy" type="button">복사</button><pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;AZURE_OPENAI_API_KEY&quot;],     # 토큰으로 바꾸는 법은 A2
+    base_url=&quot;https://&lt;리소스 이름&gt;.openai.azure.com/openai/v1/&quot;,
+)
+r = client.responses.create(model=&quot;spec-chat&quot;, input=&quot;한 문장으로 자기소개해 주세요.&quot;)
+print(r.output_text)
+print(r.model, r.usage.input_tokens, r.usage.output_tokens)   # 버전과 토큰을 기록으로</code></pre></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>답 한 문장과 모델 버전, 토큰 수가 나옵니다.</li><li>같은 코드를 실습의 가짜 서버 주소(<code>http://127.0.0.1:8765/openai/v1/</code>)로 바꿔도 돕니다. 이 부분은 openai 3.76.1로 실제로 확인했습니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">404 DeploymentNotFound</td><td data-h="원인"><code>model</code>에 모델 이름을 넣었거나 배포한 지 얼마 안 됨</td><td data-h="해결">배포 이름 확인, 몇 분 뒤 다시</td></tr><tr><td data-h="보이는 것">401 Access denied due to invalid subscription key or wrong API endpoint</td><td data-h="원인">키와 주소가 서로 다른 리소스의 것</td><td data-h="해결">둘을 같은 리소스의 <b>Keys and Endpoint</b>에서 다시 복사</td></tr><tr><td data-h="보이는 것">404 Resource not found</td><td data-h="원인">주소 끝에 <code>/openai/v1/</code>이 빠짐</td><td data-h="해결">base_url 확인</td></tr><tr><td data-h="보이는 것">배포 단계에서 quota 부족</td><td data-h="원인">그 모델과 지역의 남은 TPM이 없음</td><td data-h="해결">다른 배포의 TPM을 줄이거나 설정 2로 요청</td></tr><tr><td data-h="보이는 것">모델이 목록에 안 보임</td><td data-h="원인">지역에 없거나 회사 정책으로 가림</td><td data-h="해결">다른 유형이나 지역 확인, 걸린 정책 보기 (A1)</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>Standard 배포는 만들어 두는 것만으로는 요금이 없고 <b>쓴 토큰만큼</b> 나옵니다. Provisioned는 안 써도 시간당 나옵니다.</p></div><div><b>🧹 뒷정리</b><p>시험 배포는 지워 TPM을 돌려받습니다. 리소스째 지웠다면 48시간 안에는 되살릴 수 있고, 한도를 바로 돌려받으려면 완전 삭제(purge)가 필요합니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/foundry/foundry-models/how-to/deploy-foundry-models" target="_blank" rel="noopener">모델 배포</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle" target="_blank" rel="noopener">v1 API</a> · <a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types" target="_blank" rel="noopener">배포 유형</a></p>
+</section>
+<section class="task setup" id="s2">
+<h3>설정 2. 한도 확인하고, 옮기고, 늘리기</h3>
+<p class="muted" style="margin:0">지금 얼마나 쓰는지 보고, 필요한 만큼을 숫자로 요청합니다.</p>
+<p class="docmark">📄 공식 문서 기준 · 확인일 2026-12-29 · <b>실제 Azure에서 실행해 보지는 않았습니다</b></p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">지금 한도</span><span class="d">Manage → Quota</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">실제 사용</span><span class="d">지표에서 429와 토큰</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">필요한 양</span><span class="d">실습의 계산식</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">요청</span><span class="d">근거와 함께</span></div></div><figcaption>그림: 요청은 '왜, 얼마나'가 있어야 통과됩니다.</figcaption></figure>
+<div class="rolebox"><b>🔑 필요한 역할</b> 보기는 <b>구독 범위</b>의 Cognitive Services Usages Reader. 배포의 TPM 바꾸기는 배포와 같은 역할. 늘리기 요청은 구독 쪽 권한이 필요합니다. <a href="a1.html#s1">내 역할 확인하기</a></div>
+<div class="sub-h">먼저 있어야 하는 것</div><ul class="plain"><li>한도 보기: 구독 범위의 <b>Cognitive Services Usages Reader</b></li><li>한도 요청: Quota Request Operator 같은 권한. 구독 범위로 필요함</li></ul>
+<div class="sub-h">고를 것과 추천</div><div class="tablewrap"><table><thead><tr><th>고를 것</th><th>추천</th><th>이유</th></tr></thead><tbody><tr><td data-h="고를 것">먼저 할 일</td><td data-h="추천">안 쓰는 배포에서 옮기기</td><td data-h="이유">요청보다 빠르고 바로 됨</td></tr><tr><td data-h="고를 것">다음</td><td data-h="추천">야간·대량 작업은 Batch로</td><td data-h="이유">한도가 따로이고 값도 쌈</td></tr><tr><td data-h="고를 것">마지막</td><td data-h="추천">한도 늘리기 요청</td><td data-h="이유">승인까지 걸리는 시간을 약속할 수 없음</td></tr></tbody></table></div>
+<div class="sub-h">순서</div><ol class="steplist"><li><label><input type="checkbox" data-key="a3:st6"><span class="sn">1</span><span class="st"><span class="chip warn">앱·운영</span> Foundry 포털의 <b>Manage → Quota</b>에서 모델별 한도와 배포에 나눠 준 양을 봅니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st7"><span class="sn">2</span><span class="st"><span class="chip good">앱</span> Azure 포털에서 모델 리소스 → <b>Metrics</b>로 토큰 사용과 상태 코드 429를 시간대별로 봅니다. 가장 바쁜 5분이 중요합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st8"><span class="sn">3</span><span class="st"><span class="chip good">앱</span> 실습의 <code>quota_needed</code>로 필요한 RPM과 TPM을 계산합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st9"><span class="sn">4</span><span class="st"><span class="chip vio">운영</span> 먼저 안 쓰는 배포의 TPM을 줄여 옮깁니다. 바뀌는 데 최대 15분쯤 걸립니다.</span></label></li><li><label><input type="checkbox" data-key="a3:st10"><span class="sn">5</span><span class="st"><span class="chip vio">운영</span> 모자라면 <b>Request quota</b>로 요청합니다. 다 받아들여진다는 보장은 없습니다.</span></label></li></ol>
+<div class="sub-h">요청에 붙일 문장 예</div><div class="callout"><p>개발 배포 <code>spec-chat</code>의 한도를 10K에서 100K TPM으로 늘려 주세요. 사용자 60명이 시간당 4번 묻고 요청마다 모델을 3번 부릅니다. 바쁠 때 3배, 여유 20%를 더하면 약 44 RPM, 96K TPM이 필요합니다. 지난주 오전 10시대에 429가 하루 30건쯤 났습니다. (숫자는 연습용)</p></div>
+<div class="sub-h">됐는지 확인</div><div class="callout good"><ul class="plain"><li>Quota 화면의 배포별 TPM이 바뀌고, 같은 시간대의 429가 줄어듭니다.</li></ul></div>
+<div class="sub-h">자주 나는 오류</div><div class="tablewrap"><table><thead><tr><th>보이는 것</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td data-h="보이는 것">Quota 화면이 비어 있음</td><td data-h="원인">보기 권한이 리소스에만 있음. 이 권한은 <b>구독 범위</b>여야 함</td><td data-h="해결">구독 범위로 역할을 다시 주기</td></tr><tr><td data-h="보이는 것">TPM을 늘렸는데 여전히 429</td><td data-h="원인">짧은 순간에 몰림, 또는 서비스 쪽 혼잡</td><td data-h="해결">동시 호출 수 줄이기, 다른 배포로 넘기기(spillover), Provisioned 검토</td></tr><tr><td data-h="보이는 것">지웠는데 한도가 안 돌아옴</td><td data-h="원인">리소스를 지울 때 배포를 먼저 안 지움</td><td data-h="해결">배포부터 지우기. 완전 삭제(purge)를 하지 않으면 최대 48시간</td></tr></tbody></table></div>
+<div class="costclean"><div><b>💰 비용</b><p>한도를 올리는 것 자체는 무료입니다. 막아 주던 벽이 높아지니 예산 알림을 같이 봅니다.</p></div><div><b>🧹 뒷정리</b><p>시험으로 바꾼 TPM을 원래 값으로 돌리고, 바꾼 날짜와 이유를 한 줄 남깁니다.</p></div></div>
+<p class="small muted" style="margin:12px 0 0">근거: <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/quota" target="_blank" rel="noopener">한도 관리</a> · <a href="https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry" target="_blank" rel="noopener">한도 보기 권한</a></p>
+</section>
+
+<h2 id="practice"><span class="h-num">3</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 429에 지지 않는 호출기</h3>
+<p class="muted" style="margin:0">내 PC 안에 뜨는 가짜 모델 서버를 상대로, 다시 부를 오류와 멈출 오류를 구분하는 호출기를 만듭니다.</p>
+<p class="docmark ok">🏠 Azure 계정 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">질문 8개<br>가짜 서버 (401, 404, 429, 500, 400)</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">오류 구분 → 서버가 말한 만큼 기다림 → 다시</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">질문별 결과와 시도 횟수, 필요한 한도</span></div></div><figcaption>그림: 이 실습에 들어가는 파일, 하는 일, 나오는 결과.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/a3_questions.jsonl" target="_blank" rel="noopener"><code>data/a3_questions.jsonl</code></a><span class="muted small">질문 8개와 배포 이름 (하나는 일부러 틀림)</span><a class="fl" href="data/a3_questions.jsonl" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;id&quot;: &quot;q1&quot;,
+ &quot;deployment&quot;: &quot;spec-chat&quot;,
+ &quot;input&quot;: &quot;AP-300 소음이 몇 dB인가요?&quot;
+}
+… 모두 8줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="a3:pr1"><span class="sn">1</span><span class="st"><code>practice/a3_fake_server.py</code>의 SCRIPT를 읽고 어떤 질문이 어떻게 막힐지 예상합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:pr2"><span class="sn">2</span><span class="st">TODO 1~2: 오류를 다섯 종류로 나누고 기다릴 시간을 정합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:pr3"><span class="sn">3</span><span class="st">TODO 3: 다시 부르기 루프를 만듭니다. 네 번 안 되면 포기합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:pr4"><span class="sn">4</span><span class="st">TODO 4: 사용자 60명일 때 필요한 RPM과 TPM을 계산합니다.</span></label></li><li><label><input type="checkbox" data-key="a3:pr5"><span class="sn">5</span><span class="st">자체 확인 9개를 통과시키고, 포기했을 때 사용자에게 보여 줄 문장을 한 줄 씁니다.</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/a3_client.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/a3_client.py" target="_blank" rel="noopener"><code>practice/a3_client.py</code></a> · <a href="practice/a3_client.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A3 실습: 오류를 구분하고, 429 에는 서버가 말한 만큼 기다렸다 다시 부르기 (시작 코드).
+가짜 서버(practice/a3_fake_server.py)가 내 PC 안에서 같이 뜹니다. Azure 계정도 인터넷도 필요 없습니다.
+실행: python practice/a3_client.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / &quot;practice&quot;))
+import a3_fake_server  # noqa: E402
+
+KEY = &quot;FAKE-KEY-1&quot;
+
+
+def questions():
+    text = (ROOT / &quot;data&quot; / &quot;a3_questions.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;)
+    return [json.loads(x) for x in text.splitlines()]
+
+
+def post(base_url, key, model, text):
+    &quot;&quot;&quot;(상태 코드, 본문 dict, 헤더 dict) 를 돌려줌. 오류도 예외 대신 같은 모양으로 돌려줌&quot;&quot;&quot;
+    req = urllib.request.Request(base_url + &quot;responses&quot;, method=&quot;POST&quot;,
+                                 data=json.dumps({&quot;model&quot;: model, &quot;input&quot;: text}).encode(),
+                                 headers={&quot;content-type&quot;: &quot;application/json&quot;, &quot;api-key&quot;: key})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(req, timeout=10) as r:
+            return r.status, json.loads(r.read()), {k.lower(): v for k, v in r.headers.items()}
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read()), {k.lower(): v for k, v in e.headers.items()}
+
+
+def classify(status, body):
+    &quot;&quot;&quot;TODO 1: 상태 코드와 오류 코드로 다음 중 하나를 돌려주기
+    &quot;ok&quot;(200) / &quot;retry&quot;(429, 5xx) / &quot;auth&quot;(401, 403) / &quot;blocked&quot;(400 이고 code 가 content_filter) / &quot;fix&quot;(나머지)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def wait_seconds(headers, attempt, base=0.05, cap=2.0):
+    &quot;&quot;&quot;TODO 2: 기다릴 초. retry-after-ms(밀리초) &gt; retry-after(초) &gt; base x 2^(attempt-1) (cap 을 넘지 않게)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def ask(base_url, key, model, text, max_attempts=4):
+    &quot;&quot;&quot;TODO 3: post -&gt; classify. &quot;retry&quot; 면 wait_seconds 만큼 쉬고 다시. max_attempts 번 해도 안 되면 kind 는 &quot;gave_up&quot;.
+    돌려줄 모양: {&quot;kind&quot;, &quot;status&quot;, &quot;attempts&quot;, &quot;waited&quot;(쉰 시간 합), &quot;body&quot;}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def quota_needed(users, asks_per_user_hour, calls_per_ask, tokens_per_call, peak=3.0, margin=1.2):
+    &quot;&quot;&quot;TODO 4: (RPM, TPM). RPM = 사용자 x 시간당 요청 / 60 x 요청당 모델 호출 x peak x margin,
+    TPM = RPM(올림하기 전 값) x 호출당 토큰. RPM 은 올림, TPM 은 1,000 단위로 올림&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def check():
+    srv, url = a3_fake_server.start()
+    try:
+        kinds = [classify(*x) for x in ((200, {}), (429, {}), (503, {}), (401, {}), (404, {}),
+                                        (400, {&quot;error&quot;: {&quot;code&quot;: &quot;content_filter&quot;}}))]
+        waits = (wait_seconds({&quot;retry-after-ms&quot;: &quot;1500&quot;}, 1), wait_seconds({&quot;retry-after&quot;: &quot;3&quot;}, 1),
+                 wait_seconds({}, 3), wait_seconds({}, 20))
+        got = {q[&quot;id&quot;]: ask(url, KEY, q[&quot;deployment&quot;], f&quot;{q[&#x27;id&#x27;]} {q[&#x27;input&#x27;]}&quot;) for q in questions()}
+        bad = ask(url, &quot;FAKE-WRONG&quot;, &quot;spec-chat&quot;, &quot;q1 키가 틀린 경우&quot;)
+        quota = quota_needed(users=60, asks_per_user_hour=4, calls_per_ask=3, tokens_per_call=2200)
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    finally:
+        srv.shutdown()
+    tests = [
+        (&quot;오류 구분&quot;, kinds == [&quot;ok&quot;, &quot;retry&quot;, &quot;retry&quot;, &quot;auth&quot;, &quot;fix&quot;, &quot;blocked&quot;]),
+        (&quot;기다릴 시간 1.5 / 3 / 0.2 / 2.0초&quot;, [round(w, 3) for w in waits] == [1.5, 3.0, 0.2, 2.0]),
+        (&quot;q3 은 두 번 막히고 세 번째에 성공&quot;, (got[&quot;q3&quot;][&quot;kind&quot;], got[&quot;q3&quot;][&quot;attempts&quot;]) == (&quot;ok&quot;, 3)),
+        (&quot;q3 은 서버가 말한 0.24초를 기다림&quot;, abs(got[&quot;q3&quot;][&quot;waited&quot;] - 0.24) &lt; 0.001),
+        (&quot;q4 없는 배포 이름은 다시 부르지 않음&quot;, (got[&quot;q4&quot;][&quot;kind&quot;], got[&quot;q4&quot;][&quot;attempts&quot;]) == (&quot;fix&quot;, 1)),
+        (&quot;q6 필터에 막힌 질문은 다시 부르지 않음&quot;, (got[&quot;q6&quot;][&quot;kind&quot;], got[&quot;q6&quot;][&quot;attempts&quot;]) == (&quot;blocked&quot;, 1)),
+        (&quot;q8 은 4번에서 포기&quot;, (got[&quot;q8&quot;][&quot;kind&quot;], got[&quot;q8&quot;][&quot;attempts&quot;]) == (&quot;gave_up&quot;, 4)),
+        (&quot;틀린 키는 바로 멈춤&quot;, (bad[&quot;kind&quot;], bad[&quot;attempts&quot;]) == (&quot;auth&quot;, 1)),
+        (&quot;필요한 한도 44 RPM, 96,000 TPM&quot;, quota == (44, 96000)),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: q8 처럼 끝까지 안 될 때 사용자에게 무엇을 보여 줄지 한 줄로 적어 보세요.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>q3은 세 번째에 성공, 기다린 시간 0.24초</li><li>q4(배포 이름 틀림)와 q6(필터)은 한 번만 부르고 멈춤</li><li>q8은 네 번에서 포기</li><li>60명 기준 약 44 RPM, 96,000 TPM</li></ul></div>
+<div class="sub-h">더 해 보기 (선택): 진짜 SDK로 가짜 서버 부르기</div><p class="small" style="margin:0">터미널 하나에서 <code>python practice/a3_fake_server.py</code>를 띄우고, 다른 하나에서 아래를 돌립니다. <code>pip install openai</code>만 있으면 되고 비용은 없습니다.</p><div class="codebox"><button class="copy" type="button">복사</button><pre><code>from openai import OpenAI
+c = OpenAI(api_key=&quot;FAKE-KEY-1&quot;, base_url=&quot;http://127.0.0.1:8765/openai/v1/&quot;)
+r = c.responses.create(model=&quot;spec-chat&quot;, input=&quot;q3 AP-500 필터 등급은요?&quot;)
+print(r.output_text)      # 서버가 429를 두 번 주지만 SDK가 알아서 다시 불러 성공</code></pre></div>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p><b>해설</b>: 핵심은 두 가지입니다. 다시 불러서 나아질 오류만 다시 부르고, 얼마나 기다릴지는 <b>서버가 준 값</b>을 먼저 믿습니다. 여러 프로세스가 동시에 돌면 기다리는 시간에 조금씩 다른 값을 더해(jitter) 한꺼번에 몰리지 않게 합니다. 계산식의 peak 3배와 여유 1.2배는 가정이니 실제 지표로 바꿔 넣으세요.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/a3_client.py" target="_blank" rel="noopener"><code>solutions/a3_client.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;A3 풀이: 오류를 구분하고, 429 에는 서버가 말한 만큼 기다렸다 다시 부르기.
+실행: python solutions/a3_client.py
+&quot;&quot;&quot;
+import json
+import math
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / &quot;practice&quot;))
+import a3_fake_server  # noqa: E402
+
+KEY = &quot;FAKE-KEY-1&quot;
+
+
+def questions():
+    text = (ROOT / &quot;data&quot; / &quot;a3_questions.jsonl&quot;).read_text(encoding=&quot;utf-8&quot;)
+    return [json.loads(x) for x in text.splitlines()]
+
+
+def post(base_url, key, model, text):
+    &quot;&quot;&quot;(상태 코드, 본문 dict, 헤더 dict) 를 돌려줌. 오류도 예외 대신 같은 모양으로 돌려줌&quot;&quot;&quot;
+    req = urllib.request.Request(base_url + &quot;responses&quot;, method=&quot;POST&quot;,
+                                 data=json.dumps({&quot;model&quot;: model, &quot;input&quot;: text}).encode(),
+                                 headers={&quot;content-type&quot;: &quot;application/json&quot;, &quot;api-key&quot;: key})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(req, timeout=10) as r:
+            return r.status, json.loads(r.read()), {k.lower(): v for k, v in r.headers.items()}
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read()), {k.lower(): v for k, v in e.headers.items()}
+
+
+def classify(status, body):
+    code = (body.get(&quot;error&quot;) or {}).get(&quot;code&quot;)
+    if status == 200:
+        return &quot;ok&quot;
+    if status == 429 or status &gt;= 500:
+        return &quot;retry&quot;
+    if status in (401, 403):
+        return &quot;auth&quot;
+    if status == 400 and code == &quot;content_filter&quot;:
+        return &quot;blocked&quot;
+    return &quot;fix&quot;
+
+
+def wait_seconds(headers, attempt, base=0.05, cap=2.0):
+    if &quot;retry-after-ms&quot; in headers:
+        return int(headers[&quot;retry-after-ms&quot;]) / 1000
+    if &quot;retry-after&quot; in headers:
+        return float(headers[&quot;retry-after&quot;])
+    return min(cap, base * 2 ** (attempt - 1))
+
+
+def ask(base_url, key, model, text, max_attempts=4):
+    waited = 0.0
+    for attempt in range(1, max_attempts + 1):
+        status, body, headers = post(base_url, key, model, text)
+        kind = classify(status, body)
+        if kind != &quot;retry&quot; or attempt == max_attempts:
+            return {&quot;kind&quot;: kind if kind != &quot;retry&quot; else &quot;gave_up&quot;, &quot;status&quot;: status, &quot;attempts&quot;: attempt,
+                    &quot;waited&quot;: round(waited, 3), &quot;body&quot;: body}
+        s = wait_seconds(headers, attempt)
+        waited += s
+        time.sleep(s)
+
+
+def quota_needed(users, asks_per_user_hour, calls_per_ask, tokens_per_call, peak=3.0, margin=1.2):
+    rpm = users * asks_per_user_hour / 60 * calls_per_ask * peak * margin
+    tpm = rpm * tokens_per_call
+    return math.ceil(rpm), math.ceil(tpm / 1000) * 1000
+
+
+if __name__ == &quot;__main__&quot;:
+    srv, url = a3_fake_server.start()
+    for q in questions():
+        r = ask(url, KEY, q[&quot;deployment&quot;], f&quot;{q[&#x27;id&#x27;]} {q[&#x27;input&#x27;]}&quot;)
+        print(f&quot;{q[&#x27;id&#x27;]} {r[&#x27;kind&#x27;]:&lt;8} HTTP {r[&#x27;status&#x27;]}  시도 {r[&#x27;attempts&#x27;]}회  기다림 {r[&#x27;waited&#x27;]:.2f}초&quot;)
+    bad = ask(url, &quot;FAKE-WRONG&quot;, &quot;spec-chat&quot;, &quot;q1 키가 틀린 경우&quot;)
+    print(f&quot;틀린 키 {bad[&#x27;kind&#x27;]} HTTP {bad[&#x27;status&#x27;]}  시도 {bad[&#x27;attempts&#x27;]}회&quot;)
+    srv.shutdown()
+    rpm, tpm = quota_needed(users=60, asks_per_user_hour=4, calls_per_ask=3, tokens_per_call=2200)
+    print(f&quot;60명이 시간당 4번, 요청마다 모델 3번 호출: 필요한 한도는 약 {rpm} RPM, {tpm:,} TPM&quot;)
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">q1 ok       HTTP 200  시도 1회  기다림 0.00초
+q2 ok       HTTP 200  시도 2회  기다림 0.12초
+q3 ok       HTTP 200  시도 3회  기다림 0.24초
+q4 fix      HTTP 404  시도 1회  기다림 0.00초
+q5 ok       HTTP 200  시도 2회  기다림 0.05초
+q6 blocked  HTTP 400  시도 1회  기다림 0.00초
+q7 ok       HTTP 200  시도 1회  기다림 0.00초
+q8 gave_up  HTTP 429  시도 4회  기다림 0.15초
+틀린 키 auth HTTP 401  시도 1회
+60명이 시간당 4번, 요청마다 모델 3번 호출: 필요한 한도는 약 44 RPM, 96,000 TPM</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">4</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="a3:ck1"><span class="ck-t"><span>모델 이름, 버전, 배포 이름을 구분할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a3:ck2"><span class="ck-t"><span>배포 유형 네 가지의 차이를 '어디서 처리되나'로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a3:ck3"><span class="ck-t"><span>은퇴하는 모델을 안전하게 바꾸는 순서를 안다</span><small>새 배포 → 회귀 평가 → 이름 바꾸기</small></span></label></li><li><label><input type="checkbox" data-key="a3:ck4"><span class="ck-t"><span>다시 불러도 되는 오류와 안 되는 오류를 나눌 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a3:ck5"><span class="ck-t"><span>배포마다 줄 RPM과 TPM을 계산할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="a3:ck6"><span class="ck-t"><span>입력에서 막힌 것과 출력에서 막힌 것을 응답으로 구분할 수 있다</span><small>400 / 200 + content_filter</small></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="a3"><details><summary><span class="qn">Q1</span><span class="q">배포 이름을 <code>spec-chat</code>으로 지었다. 모델을 새 버전으로 바꿀 때 코드에서 고칠 곳은?</span><span class="chev">›</span></summary><div class="ans"><p>없습니다. 배포가 가리키는 모델만 바꾸면 됩니다. 그 대신 바꾸기 전에 평가셋으로 두 버전을 비교합니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">분당 한도 60,000 TPM 가운데 평균 20,000만 쓰는데 429가 난다. 왜일까?</span><span class="chev">›</span></summary><div class="ans"><p>한도는 1초나 10초의 짧은 창으로 나눠 봅니다. 사용자가 한꺼번에 몰리거나 agent가 병렬로 부르면 순간적으로 넘습니다. 동시 호출 수를 제한하고 5분 단위로 지표를 봅니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">데이터가 한국 안에서만 <b>처리</b>되어야 한다면 어떤 유형을 봐야 할까?</span><span class="chev">›</span></summary><div class="ans"><p>고른 지역에서 처리하는 <b>지역(Standard)</b> 또는 지역 Provisioned입니다. 다만 그 지역에 원하는 모델이 있는지 표를 먼저 확인해야 합니다. Global과 Data Zone은 다른 나라에서 처리될 수 있습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">SDK의 기본 재시도 2번 위에 내 재시도 4번을 얹었다. 최악의 경우 몇 번 부를까?</span><span class="chev">›</span></summary><div class="ans"><p>내 시도 4번마다 SDK가 1 + 2번 부르므로 <b>12번</b>입니다. 한쪽만 쓰세요. 직접 만든 것을 쓰려면 SDK에 <code>max_retries=0</code>을 줍니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">답이 문장 중간에 끊겼는데 상태 코드는 200이다. 확인할 것 두 가지는?</span><span class="chev">›</span></summary><div class="ans"><p>끝난 이유가 <b>content_filter</b>인지, 아니면 <b>출력 토큰 한도</b>에 걸렸는지입니다. 둘은 고치는 방법이 완전히 다릅니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="a3" placeholder="예: 우리 agent가 요청 하나에 모델을 몇 번 부르나, 필요한 TPM 계산 (가짜 숫자로)"></textarea>
+<div class="saved" data-saved="a3">이 브라우저에만 저장됩니다. 회사 이름이나 실제 리소스 이름은 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank" rel="noopener">Microsoft Foundry란</a></li><li><a href="https://learn.microsoft.com/azure/foundry/concepts/architecture" target="_blank" rel="noopener">Foundry 구조</a></li><li><a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types" target="_blank" rel="noopener">배포 유형</a></li><li><a href="https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability" target="_blank" rel="noopener">지역별 모델 표</a></li><li><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/working-with-models" target="_blank" rel="noopener">버전과 업데이트</a></li><li><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/quota" target="_blank" rel="noopener">한도</a></li><li><a href="https://learn.microsoft.com/azure/foundry/openai/api-version-lifecycle" target="_blank" rel="noopener">v1 API</a></li><li><a href="https://learn.microsoft.com/azure/foundry/guardrails/intervention-points" target="_blank" rel="noopener">가드레일이 끼어드는 곳</a></li><li><a href="https://learn.microsoft.com/azure/ai-foundry/openai/concepts/content-filter" target="_blank" rel="noopener">콘텐츠 필터</a></li><li><a href="https://learn.microsoft.com/azure/api-management/llm-token-limit-policy" target="_blank" rel="noopener">토큰 제한 정책</a></li><li><a href="https://learn.microsoft.com/azure/foundry/control-plane/how-to-enforce-limits-models" target="_blank" rel="noopener">모델 토큰 제한 관리</a></li><li><a href="https://learn.microsoft.com/azure/foundry/how-to/model-deployment-policy" target="_blank" rel="noopener">모델 배포 정책</a></li></ul>
+<div class="callout" style="margin-top:16px"><p><b>AI-103에서는</b> · '생성형 AI와 agent 솔루션'(30~35%, 가장 큼)과 '계획과 관리'에 걸쳐 나옵니다. 배포 유형 고르기와 콘텐츠 필터 설정이 단골 주제입니다.</p></div>
+<div class="pager"><a href="a2.html"><small>← A2</small>신원과 접근</a><a class="next" href="a4.html"><small>A4 →</small>네트워크와 컨테이너</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="a3">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 설정 순서는 문서 기준이며 실제 Azure에서 돌려 보지 않음 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

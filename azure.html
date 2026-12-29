@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure 설정과 클라우드 기초 6주</title>
+<meta name="description" content="AI agent를 만들고 운영하는 사람을 위한 Azure 과정: 개념, 설정 순서, 계정 없이 하는 실습">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="azure">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="azure.html">☁️ Azure<span> 과정</span></a>
+<nav class="weeknav"><a href="azure.html" class=on>Azure 전체</a><a href="a1.html" data-week="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">A1</a><a href="a2.html" data-week="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">A2</a><a href="a3.html" data-week="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6">A3</a><a href="a4.html" data-week="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6">A4</a><a href="a5.html" data-week="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6">A5</a><a href="a6.html" data-week="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6">A6</a><a href="index.html" class="other">평가·tracing</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">6주 과정 · 주 5~6시간 · 2/1 ~ 3/14</div>
+<h1>Azure 설정과 클라우드 기초</h1>
+<p class="lead">AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 과정입니다. <b>무엇을, 왜, 어떻게 설정하고 운영하는지</b> 배웁니다. 개념은 그림과 표로 읽고, 설정은 순서대로 따라 하고, 실습은 Azure 계정 없이 내 PC에서 합니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>36</b>개</span><span class="pill">⚙️ 설정 따라 하기 <b>12</b>개</span><span class="pill">🛠 실습 <b>6</b>개 + 풀이</span><span class="pill">🎯 AI-103 연결</span></div>
+</section>
+
+<div class="card" style="margin-top:16px" data-overall data-pct>
+<div class="progress-head" style="margin:0"><b>Azure 과정 진행</b><div class="bar"><i></i></div><span class="num" data-num>0 / 164</span></div>
+</div>
+
+<h2>한 장으로 보는 전체 그림</h2>
+<figure class="vz"><p class="vz-t">질문이 지나는 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">사용자</span><span class="d">회사 망</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">앱</span><span class="d">Container Apps <span class="chip acc">A4</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">검색</span><span class="d">AI Search <span class="chip acc">A6</span></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델</span><span class="d">Foundry 배포 <span class="chip acc">A3</span></span></div></div><p class="vz-t">아래에서 받치는 것</p><div class="vz-cols four"><div class="vz-node vio"><span class="nm">신원과 비밀</span><span class="d">Entra ID, 역할, Key Vault <span class="chip acc">A2</span></span></div><div class="vz-node vio"><span class="nm">망</span><span class="d">private endpoint, DNS <span class="chip acc">A4</span></span></div><div class="vz-node vio"><span class="nm">기록과 알림</span><span class="d">Application Insights <span class="chip acc">A5</span></span></div><div class="vz-node vio"><span class="nm">틀과 비용</span><span class="d">구독, 그룹, 예산 <span class="chip acc">A1</span></span></div></div><figcaption>그림: 문서를 읽어 답하는 가상의 agent가 Azure 위에 놓인 모습. 칸마다 배우는 파트를 적었습니다.</figcaption></figure>
+
+<h2>파트별 계획</h2>
+<div class="grid three">
+<a class="card weekcard" href="a1.html" data-weekcard="a1" data-ls="6" data-st="9" data-pr="5" data-ck="6">
+<span class="wk">A1 · 2/1(월) ~ 2/7(일)</span>
+<span class="ttl">Azure의 뼈대</span>
+<span class="sub">구독, 리소스 그룹, 지역, 비용</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/9</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 26</span></span>
+</a>
+<a class="card weekcard" href="a2.html" data-weekcard="a2" data-ls="6" data-st="10" data-pr="5" data-ck="6">
+<span class="wk">A2 · 2/8(월) ~ 2/14(일)</span>
+<span class="ttl">신원과 접근</span>
+<span class="sub">Entra ID, 역할, 키 대신 토큰, Key Vault</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/10</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 27</span></span>
+</a>
+<a class="card weekcard" href="a3.html" data-weekcard="a3" data-ls="6" data-st="10" data-pr="5" data-ck="6">
+<span class="wk">A3 · 2/15(월) ~ 2/21(일)</span>
+<span class="ttl">Foundry와 모델 배포</span>
+<span class="sub">배포 유형, 한도와 429, 가드레일</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/10</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 27</span></span>
+</a>
+<a class="card weekcard" href="a4.html" data-weekcard="a4" data-ls="6" data-st="11" data-pr="5" data-ck="6">
+<span class="wk">A4 · 2/22(월) ~ 2/28(일)</span>
+<span class="ttl">네트워크와 컨테이너</span>
+<span class="sub">private endpoint, DNS, Container Apps</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/11</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 28</span></span>
+</a>
+<a class="card weekcard" href="a5.html" data-weekcard="a5" data-ls="6" data-st="11" data-pr="5" data-ck="6">
+<span class="wk">A5 · 3/1(월) ~ 3/7(일)</span>
+<span class="ttl">관측과 안전</span>
+<span class="sub">Application Insights, KQL, 알림, 공격 막기</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/11</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 28</span></span>
+</a>
+<a class="card weekcard" href="a6.html" data-weekcard="a6" data-ls="6" data-st="11" data-pr="5" data-ck="6">
+<span class="wk">A6 · 3/8(월) ~ 3/14(일)</span>
+<span class="ttl">문서·검색과 시험 준비</span>
+<span class="sub">문서 읽기, 하이브리드 검색, AI-103</span>
+<span class="mini"><span>레슨 <b data-mini="ls">0/6</b></span><span>설정 <b data-mini="st">0/11</b></span><span>실습 <b data-mini="pr">0/5</b></span><span>확인 <b data-mini="ck">0/6</b></span></span>
+<span class="bar"><i></i></span>
+<span class="barlabel"><span>진행</span><span data-num>0 / 28</span></span>
+</a>
+</div>
+
+<h2>이 순서로 정한 이유</h2>
+<div class="tablewrap"><table><thead><tr><th>날짜</th><th>할 일</th><th>메모</th></tr></thead><tbody><tr><td class="nowrap">1월</td><td>평가·tracing 과정 마무리</td><td><a href="#review">점검표</a>로 지금 상태 훑기 (30분)</td></tr><tr><td class="nowrap">2/1(월) ~ 2/7(일)</td><td><a href="a1.html"><b>A1</b> Azure의 뼈대</a></td><td>로그인, 예산</td></tr><tr><td class="nowrap">2/8(월) ~ 2/14(일)</td><td><a href="a2.html"><b>A2</b> 신원과 접근</a></td><td>설 연휴가 낀 주라 가볍게</td></tr><tr><td class="nowrap">2/15(월) ~ 2/21(일)</td><td><a href="a3.html"><b>A3</b> Foundry와 모델 배포</a></td><td>배포와 첫 호출</td></tr><tr><td class="nowrap">2/22(월) ~ 2/28(일)</td><td><a href="a4.html"><b>A4</b> 네트워크와 컨테이너</a></td><td>연결 점검</td></tr><tr><td class="nowrap">3/1(월) ~ 3/7(일)</td><td><a href="a5.html"><b>A5</b> 관측과 안전</a></td><td>기록과 알림</td></tr><tr><td class="nowrap">3/8(월) ~ 3/14(일)</td><td><a href="a6.html"><b>A6</b> 문서·검색과 시험 준비</a></td><td>전체 그림 그리기</td></tr><tr><td class="nowrap">3/15(월) ~ 3/28(일)</td><td><b>AI-103 준비와 응시</b></td><td>비전, 음성·번역 따로 공부</td></tr></tbody></table></div>
+<div class="callout" style="margin-top:12px"><p><b>순서의 기준</b> · 모든 설정이 구독과 권한에서 막히므로 A1, A2를 먼저 둡니다. 가장 많이 쓰는 모델이 A3, 그 모델까지 가는 길이 A4, 운영이 A5, 검색과 시험 정리가 A6입니다. 파트마다 마지막 레슨은 <b>운영</b> 이야기입니다. 지금 하는 <a href="index.html">평가·tracing 과정</a>이 1/31에 끝나서 그다음 날부터 잡았습니다.</p><p>당장 필요한 설정이 있으면 순서를 기다리지 말고 아래 표에서 바로 골라 보세요. 막히는 말이 나오면 A1, A2의 레슨만 읽고 돌아오면 됩니다.</p></div>
+
+<h2>설정만 바로 찾기</h2>
+<div class="tablewrap"><table><thead><tr><th>하고 싶은 일</th><th>어디</th><th>어떤 일</th></tr></thead><tbody>
+<tr><td>로그인하고 내 구독과 역할 확인</td><td class="nowrap"><a href="a1.html#s1">A1 설정 1</a></td><td><span class="chip good">앱</span></td></tr><tr><td>예산 알림 걸기</td><td class="nowrap"><a href="a1.html#s2">A1 설정 2</a></td><td><span class="chip warn">앱·운영</span></td></tr><tr><td>정책과 삭제 잠금</td><td class="nowrap"><a href="a1.html#l6">A1 레슨 6</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>API 키를 토큰으로 바꾸기</td><td class="nowrap"><a href="a2.html#s1">A2 설정 1</a></td><td><span class="chip good">앱</span> <span class="chip vio">운영</span></td></tr><tr><td>누구에게 어떤 역할을 줄지</td><td class="nowrap"><a href="a2.html#l6">A2 레슨 6</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>Key Vault와 키 교체</td><td class="nowrap"><a href="a2.html#s2">A2 설정 2</a></td><td><span class="chip good">앱</span> <span class="chip vio">운영</span></td></tr><tr><td>모델 배포하고 첫 호출</td><td class="nowrap"><a href="a3.html#s1">A3 설정 1</a></td><td><span class="chip warn">앱·운영</span></td></tr><tr><td>한도 확인, 옮기기, 늘리기</td><td class="nowrap"><a href="a3.html#s2">A3 설정 2</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>여럿이 한도 나눠 쓰기</td><td class="nowrap"><a href="a3.html#l6">A3 레슨 6</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>연결이 안 될 때 점검</td><td class="nowrap"><a href="a4.html#s1">A4 설정 1</a></td><td><span class="chip good">앱</span></td></tr><tr><td>공용 접근 끄기</td><td class="nowrap"><a href="a4.html#l6">A4 레슨 6</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>컨테이너 올리기</td><td class="nowrap"><a href="a4.html#s2">A4 설정 2</a></td><td><span class="chip good">앱</span> <span class="chip vio">운영</span></td></tr><tr><td>OTel 기록 보내기</td><td class="nowrap"><a href="a5.html#s1">A5 설정 1</a></td><td><span class="chip good">앱</span></td></tr><tr><td>진단 로그와 429 알림</td><td class="nowrap"><a href="a5.html#s2">A5 설정 2</a></td><td><span class="chip warn">앱·운영</span></td></tr><tr><td>기록 보관과 요금</td><td class="nowrap"><a href="a5.html#l6">A5 레슨 6</a></td><td><span class="chip vio">운영</span></td></tr><tr><td>문서 읽어 마크다운으로</td><td class="nowrap"><a href="a6.html#s1">A6 설정 1</a></td><td><span class="chip good">앱</span></td></tr><tr><td>검색 색인과 하이브리드 검색</td><td class="nowrap"><a href="a6.html#s2">A6 설정 2</a></td><td><span class="chip good">앱</span> <span class="chip vio">운영</span></td></tr>
+</tbody></table></div>
+
+<h2 id="review">지금 쓰는 설정 점검표</h2>
+<p class="muted small" style="margin-top:-4px">이미 모델을 배포해 키로 쓰고 있다면 공부보다 이것을 먼저 해 보세요. 20개이고 보기만 해도 됩니다. 확실한 것만 체크하고, 못 한 것은 옆의 파트로 갑니다.</p>
+<div class="card"><ul class="checklist"><li class="qh">신원과 키</li><li><label><input type="checkbox" data-key="azure:rv1"><span class="ck-t"><span>키를 쓰는 앱을 전부 적었다</span><small>코드 저장소, 서버 환경 변수, 노트북, 자동화 작업까지 · <a href="a2.html#s1">A2 설정 1</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv2"><span class="ck-t"><span>키가 코드나 이미지 안에 없다</span><small>저장소에서 <code>api_key</code>, <code>AZURE_OPENAI</code>로 찾기 · <a href="a2.html#s2">A2 설정 2</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv3"><span class="ck-t"><span>최근 90일 안에 키를 바꿨다</span><small>언제 바꿨는지 모르면 '안 바꿈'으로 적기 · <a href="a2.html#s2">A2 설정 2</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv4"><span class="ck-t"><span>새 앱은 키가 아니라 토큰으로 부른다</span><small>관리 ID 또는 서비스 주체 · <a href="a2.html#l4">A2 레슨 4</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv5"><span class="ck-t"><span>키 인증을 끌 날짜를 정했다</span><small>남은 앱이 몇 개인지와 함께 · <a href="a2.html#s1">A2 설정 1</a></small></span></label></li><li class="qh">역할</li><li><label><input type="checkbox" data-key="azure:rv6"><span class="ck-t"><span>구독 Owner가 3명 이하이고, 나 말고 한 명은 더 있다</span><small>구독 → Access control (IAM) → Role assignments · <a href="a2.html#l6">A2 레슨 6</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv7"><span class="ck-t"><span>역할이 사람이 아니라 그룹에 걸려 있다</span><small>목록에서 User로 나오는 줄 세기 · <a href="a2.html#l6">A2 레슨 6</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv8"><span class="ck-t"><span>떠난 사람과 끝난 과제의 역할을 지웠다</span><small>Identity not found 줄도 정리 · <a href="a2.html#l6">A2 레슨 6</a></small></span></label></li><li class="qh">모델과 한도</li><li><label><input type="checkbox" data-key="azure:rv9"><span class="ck-t"><span>개발과 운영의 배포가 나뉘어 있다</span><small>이름에 용도가 드러나는지도 · <a href="a3.html#l6">A3 레슨 6</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv10"><span class="ck-t"><span>모델마다 은퇴일과 쓰는 앱을 적은 표가 있다</span><small>배포 화면의 버전과 업데이트 방식 · <a href="a3.html#l3">A3 레슨 3</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv11"><span class="ck-t"><span>지난주 429가 몇 건이었는지 안다</span><small>모델 리소스 → Metrics · <a href="a3.html#s2">A3 설정 2</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv12"><span class="ck-t"><span>데이터가 처리되는 곳이 회사 기준과 맞다</span><small>배포 유형: Global, Data Zone, 지역 · <a href="a3.html#l2">A3 레슨 2</a></small></span></label></li><li class="qh">네트워크</li><li><label><input type="checkbox" data-key="azure:rv13"><span class="ck-t"><span>공용 접근이 '모두 허용'이 아니다</span><small>모델 리소스 → Networking · <a href="a4.html#l6">A4 레슨 6</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv14"><span class="ck-t"><span>검색, 보관함, 저장소도 같은 기준이다</span><small>모델만 막아 두지 않았나 · <a href="a4.html#l6">A4 레슨 6</a></small></span></label></li><li class="qh">기록과 안전</li><li><label><input type="checkbox" data-key="azure:rv15"><span class="ck-t"><span>모델 리소스의 진단 설정이 켜져 있다</span><small>Monitoring → Diagnostic settings · <a href="a5.html#s2">A5 설정 2</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv16"><span class="ck-t"><span>질문 내용을 남기는지, 누가 보는지 정했다</span><small>정한 적이 없다면 지금은 끄기 · <a href="a5.html#l6">A5 레슨 6</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv17"><span class="ck-t"><span>문서를 읽는 agent에 간접 공격 검사를 켰다</span><small>기본으로 꺼져 있음 · <a href="a5.html#l5">A5 레슨 5</a></small></span></label></li><li class="qh">비용과 정리</li><li><label><input type="checkbox" data-key="azure:rv18"><span class="ck-t"><span>예산 알림이 있고, 받는 사람이 둘 이상이다</span><small>Cost Management → Budgets · <a href="a1.html#s2">A1 설정 2</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv19"><span class="ck-t"><span>비용이 큰 리소스 3개를 말할 수 있다</span><small>Cost analysis를 Resource로 묶기 · <a href="a1.html#l5">A1 레슨 5</a></small></span></label></li><li><label><input type="checkbox" data-key="azure:rv20"><span class="ck-t"><span>운영 그룹에 삭제 잠금이 있다</span><small>리소스 그룹 → Locks · <a href="a1.html#l6">A1 레슨 6</a></small></span></label></li></ul></div>
+<div class="callout" style="margin-top:12px"><p><b>고치는 순서</b> · 빈칸이 많아도 괜찮습니다. 되돌리기 쉽고 효과가 큰 것부터 합니다.</p>
+<ul class="plain"><li><b>오늘</b>: 예산 알림, 운영 그룹 삭제 잠금, 진단 설정 켜기. 도는 앱에 영향이 없습니다.</li><li><b>이번 달</b>: 키 사용처 목록, 코드에서 키 빼기, 개발과 운영 배포 나누기</li><li><b>다음 분기</b>: 토큰으로 옮긴 뒤 키 끄기, 사설 길을 만든 뒤 공용 접근 끄기. 순서를 바꾸면 앱이 멈춥니다.</li></ul></div>
+<details class="peek"><summary>기록용 글로 복사하기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>[신원과 키]
+- 키를 쓰는 앱을 전부 적었다: 
+- 키가 코드나 이미지 안에 없다: 
+- 최근 90일 안에 키를 바꿨다: 
+- 새 앱은 키가 아니라 토큰으로 부른다: 
+- 키 인증을 끌 날짜를 정했다: 
+[역할]
+- 구독 Owner가 3명 이하이고, 나 말고 한 명은 더 있다: 
+- 역할이 사람이 아니라 그룹에 걸려 있다: 
+- 떠난 사람과 끝난 과제의 역할을 지웠다: 
+[모델과 한도]
+- 개발과 운영의 배포가 나뉘어 있다: 
+- 모델마다 은퇴일과 쓰는 앱을 적은 표가 있다: 
+- 지난주 429가 몇 건이었는지 안다: 
+- 데이터가 처리되는 곳이 회사 기준과 맞다: 
+[네트워크]
+- 공용 접근이 &#x27;모두 허용&#x27;이 아니다: 
+- 검색, 보관함, 저장소도 같은 기준이다: 
+[기록과 안전]
+- 모델 리소스의 진단 설정이 켜져 있다: 
+- 질문 내용을 남기는지, 누가 보는지 정했다: 
+- 문서를 읽는 agent에 간접 공격 검사를 켰다: 
+[비용과 정리]
+- 예산 알림이 있고, 받는 사람이 둘 이상이다: 
+- 비용이 큰 리소스 3개를 말할 수 있다: 
+- 운영 그룹에 삭제 잠금이 있다: </code></pre></div><p class="small muted">답은 사내 메모에만 적으세요. 이 페이지에는 체크만 남습니다.</p></div></details>
+
+<h2>내 관리 범위부터 확인</h2>
+<div class="tablewrap"><table><thead><tr><th>역할이 걸린 곳</th><th>할 수 있는 것</th><th>이 과정에서 막히는 것</th></tr></thead><tbody>
+<tr><td>리소스 그룹 하나</td><td>그 안의 배포, 역할, 예산, 기록</td><td>구독 한도 보기, 다른 그룹의 망과 DNS</td></tr>
+<tr><td>구독</td><td>한도, 정책, 모든 그룹</td><td>앱 등록이나 회사 전체 망은 따로일 수 있음</td></tr>
+<tr><td>테넌트 (Entra ID)</td><td>사람, 그룹, 앱의 명부</td><td>Azure 리소스 역할은 <b>자동으로 생기지 않음</b></td></tr></tbody></table></div>
+<p class="muted small">확인하는 명령은 <a href="a1.html#s1">A1 설정 1</a>에 있고, 설정마다 필요한 역할을 맨 위에 적어 두었습니다.</p>
+
+<h2>어디서 무엇을 하나</h2>
+<div class="grid two">
+<div class="card"><b>🏠 집이나 휴대폰에서</b><ul class="plain"><li>레슨 36개 읽기, 확인 문제</li><li>실습 6개. Azure 계정도 비용도 없음 (Python만)</li><li>A3 선택 과제: 진짜 openai 패키지로 가짜 서버 부르기</li></ul></div>
+<div class="card"><b>🏢 Azure를 쓸 수 있는 곳에서</b><ul class="plain"><li>점검표와 설정 따라 하기 12개</li><li>연습은 <b>전용 리소스 그룹</b>에서. 끝나면 그룹째 지우면 됩니다</li><li>운영 리소스는 개발용에서 한 번 해 본 뒤에</li></ul></div>
+</div>
+
+<h2>AI-103과 어떻게 이어지나</h2>
+<div class="tablewrap"><table><thead><tr><th>시험 영역</th><th>비중</th><th>이 사이트에서</th><th>따로 볼 것</th></tr></thead><tbody>
+<tr><td>계획과 관리</td><td class="nowrap">25~30%</td><td>A1, A2, A4, A5</td><td>포털 화면 익히기</td></tr>
+<tr><td>생성형 AI와 agent</td><td class="nowrap">30~35%</td><td>A3, A5, <a href="index.html">평가·tracing 과정</a></td><td>Foundry Agents 서비스, SDK</td></tr>
+<tr><td>컴퓨터 비전</td><td class="nowrap">10~15%</td><td>다루지 않음</td><td>이미지 이해·생성, 영상</td></tr>
+<tr><td>텍스트 분석</td><td class="nowrap">10~15%</td><td>다루지 않음</td><td>음성, 번역, 텍스트 분석</td></tr>
+<tr><td>정보 추출</td><td class="nowrap">10~15%</td><td>A6</td><td>Content Understanding 화면</td></tr></tbody></table></div>
+<p class="muted small">비중은 2026-12-29에 본 <a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-103" target="_blank" rel="noopener">공식 학습 가이드</a>(2026-04-16 기준 항목) 그대로입니다. 응시 전에 한 번 더 확인하세요.</p>
+
+<h2>확인한 버전</h2>
+<div class="tablewrap"><table><thead><tr><th>패키지</th><th>버전</th><th>쓰는 곳</th></tr></thead><tbody>
+<tr><td><code>azure-cli</code></td><td class="nowrap">2.94.1</td><td>설정 명령 전체. 옵션 이름을 이 버전의 도움말과 맞춰 봄</td></tr><tr><td><code>openai</code></td><td class="nowrap">3.76.1</td><td>A3. 가짜 서버로 실제 호출해 봄</td></tr><tr><td><code>azure-identity</code></td><td class="nowrap">1.27.1</td><td>A2</td></tr><tr><td><code>azure-keyvault-secrets</code></td><td class="nowrap">4.12.0</td><td>A2</td></tr><tr><td><code>microsoft-opentelemetry</code></td><td class="nowrap">1.6.1</td><td>A5</td></tr><tr><td><code>azure-ai-documentintelligence</code></td><td class="nowrap">1.0.2</td><td>A6</td></tr><tr><td><code>azure-search-documents</code></td><td class="nowrap">12.1.0</td><td>A6. 색인 코드가 만들어지는 것까지 확인</td></tr>
+</tbody></table></div>
+<p class="muted small">PyPI 기준 2026-12-29. Azure는 이름과 화면이 자주 바뀝니다. 설정 순서는 공식 문서를 읽고 정리한 것이고, <b>실제 Azure에서 실행해 확인한 것은 아닙니다</b>. 화면이 다르면 각 설정 끝의 근거 링크를 여세요.</p>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="azure">Azure 과정 체크와 메모 지우기</button></p>
+
+</main>
+<footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 설정 순서는 문서 기준이며 실제 Azure에서 돌려 보지 않음 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

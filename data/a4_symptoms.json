@@ -1,0 +1,113 @@
+{
+ "_note": "FAKE. 203.0.113.x 는 문서용으로 정해진 가짜 공인 주소",
+ "cases": [
+  {
+   "id": "s01",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 200,
+   "message": "",
+   "text": "정상 호출"
+  },
+  {
+   "id": "s02",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "203.0.113.10",
+   "tcp443": "open",
+   "http_status": 403,
+   "message": "Public access is disabled. Please configure private endpoint.",
+   "text": "어제까지 되던 서버에서 갑자기 403"
+  },
+  {
+   "id": "s03",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "timeout",
+   "http_status": null,
+   "message": "ConnectTimeout",
+   "text": "이름은 풀리는데 계속 기다리다 끊김"
+  },
+  {
+   "id": "s04",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": null,
+   "tcp443": "none",
+   "http_status": null,
+   "message": "Name or service not known",
+   "text": "이름 자체를 못 찾음"
+  },
+  {
+   "id": "s05",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 401,
+   "message": "invalid subscription key or wrong API endpoint",
+   "text": "키를 바꾼 다음 날부터 401"
+  },
+  {
+   "id": "s06",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 403,
+   "message": "The principal lacks the required data action",
+   "text": "토큰은 받았는데 403"
+  },
+  {
+   "id": "s07",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 404,
+   "message": "DeploymentNotFound",
+   "text": "모델 이름을 넣었더니 404"
+  },
+  {
+   "id": "s08",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 429,
+   "message": "Requests have exceeded the token rate limit",
+   "text": "오전 10시에만 실패"
+  },
+  {
+   "id": "s09",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 400,
+   "message": "content_filter",
+   "text": "특정 문서만 넣으면 400"
+  },
+  {
+   "id": "s10",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "172.17.0.8",
+   "tcp443": "timeout",
+   "http_status": null,
+   "message": "ConnectTimeout",
+   "text": "서버에서는 되는데 Docker 안에서만 안 됨"
+  },
+  {
+   "id": "s11",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "203.0.113.10",
+   "tcp443": "timeout",
+   "http_status": null,
+   "message": "ConnectTimeout",
+   "text": "공인 주소로 풀리고 방화벽에서 막힘"
+  },
+  {
+   "id": "s12",
+   "host": "aif-spec-prod.openai.azure.com",
+   "resolved_ip": "10.20.1.5",
+   "tcp443": "open",
+   "http_status": 401,
+   "message": "Token audience is invalid",
+   "text": "키 대신 토큰으로 바꾼 뒤 401"
+  }
+ ]
+}

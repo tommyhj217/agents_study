@@ -1,8 +1,8 @@
 // 체크 상태와 메모는 이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않습니다.
-// 키 모양: agents_study:w1:ls1 (레슨), agents_study:w1:pr1 (실습 단계), agents_study:w1:ck1 (알아야 할 것)
+// 키 모양: agents_study:w1:ls1 (레슨), :pr1 (실습 단계), :ck1 (알아야 할 것), Azure 과정은 agents_study:a1:st1 (설정 단계)도 있음
 (function () {
   var PREFIX = "agents_study:";
-  var GROUPS = ["ls", "pr", "ck"];
+  var GROUPS = ["ls", "st", "pr", "ck"];
   function get(k) { try { return localStorage.getItem(PREFIX + k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(PREFIX + k, v); } catch (e) {} }
   function del(k) { try { localStorage.removeItem(PREFIX + k); } catch (e) {} }
@@ -135,16 +135,30 @@
     });
   });
 
+  // 좁은 화면에서 지금 페이지 단추가 보이게 메뉴를 옮긴다
+  document.querySelectorAll(".weeknav").forEach(function (n) {
+    var on = n.querySelector("a.on");
+    if (on) n.scrollLeft = Math.max(0, on.offsetLeft - n.offsetLeft - (n.clientWidth - on.offsetWidth) / 2);
+  });
+
   // 진행 초기화
   document.querySelectorAll("[data-reset]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var scope = btn.getAttribute("data-reset");
-      if (!window.confirm(scope === "all" ? "모든 주차의 체크와 메모, 실습실 기록을 지울까요?" : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.")) return;
+      var msg = {
+        all: "평가·tracing 과정의 체크와 메모, 실습실 기록을 모두 지울까요? Azure 과정 기록은 남습니다.",
+        azure: "Azure 과정의 체크와 메모를 모두 지울까요? 평가·tracing 과정 기록은 남습니다."
+      }[scope] || (/^a\d$/.test(scope) ? "이 파트의 체크(레슨·설정·실습·확인)를 지울까요? 메모는 남습니다." : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.");
+      if (!window.confirm(msg)) return;
       try {
         Object.keys(localStorage).forEach(function (k) {
           if (k.indexOf(PREFIX) !== 0) return;
           var rest = k.slice(PREFIX.length);
-          if (scope === "all") { localStorage.removeItem(k); return; }
+          var isAzure = /^(a\d|azure):/.test(rest);
+          if (scope === "all" || scope === "azure") {
+            if (isAzure === (scope === "azure")) localStorage.removeItem(k);
+            return;
+          }
           GROUPS.forEach(function (g) { if (rest.indexOf(scope + ":" + g) === 0) localStorage.removeItem(k); });
         });
       } catch (e) {}

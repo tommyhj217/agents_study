@@ -1,0 +1,57 @@
+{
+ "_note": "FAKE. 누가 + 어떤 역할 + 어느 범위",
+ "groups": {
+  "grp-spec-dev": [
+   "user-kim",
+   "user-choi"
+  ],
+  "grp-ai-all": [
+   "grp-spec-dev",
+   "user-lee"
+  ]
+ },
+ "assignments": [
+  {
+   "id": "ra1",
+   "principal": "grp-ai-all",
+   "role": "Reader",
+   "scope": "/subscriptions/sub-demo"
+  },
+  {
+   "id": "ra2",
+   "principal": "grp-spec-dev",
+   "role": "Foundry User",
+   "scope": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev/providers/Microsoft.CognitiveServices/accounts/aif-spec-dev"
+  },
+  {
+   "id": "ra3",
+   "principal": "user-kim",
+   "role": "Contributor",
+   "scope": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev"
+  },
+  {
+   "id": "ra4",
+   "principal": "user-lee",
+   "role": "Owner",
+   "scope": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod"
+  },
+  {
+   "id": "ra5",
+   "principal": "id-spec-prod",
+   "role": "Foundry User",
+   "scope": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.CognitiveServices/accounts/aif-spec-prod"
+  },
+  {
+   "id": "ra6",
+   "principal": "id-spec-prod",
+   "role": "Key Vault Secrets User",
+   "scope": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.KeyVault/vaults/kv-spec-prod"
+  },
+  {
+   "id": "ra7",
+   "principal": "sp-old-batch",
+   "role": "Contributor",
+   "scope": "/subscriptions/sub-demo"
+  }
+ ]
+}

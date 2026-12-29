@@ -1,0 +1,35 @@
+{
+ "_note": "FAKE. 배포하기 전에 검토할 설정. 문제가 6개 들어 있음",
+ "dockerfile": {
+  "expose": 8000,
+  "user": "root"
+ },
+ "environment": {
+  "internal_only": true
+ },
+ "app": {
+  "name": "ca-spec-prod",
+  "image": "crspecprod.azurecr.io/spec-helper:latest",
+  "ingress": {
+   "external": false,
+   "target_port": 8080
+  },
+  "min_replicas": 0,
+  "max_replicas": 5,
+  "env": [
+   {
+    "name": "AZURE_OPENAI_API_KEY",
+    "value": "FAKE-KEY-0000"
+   },
+   {
+    "name": "MODEL_DEPLOYMENT",
+    "value": "spec-chat"
+   }
+  ],
+  "probes": [],
+  "needs": {
+   "always_on": true,
+   "called_from": "vnet"
+  }
+ }
+}

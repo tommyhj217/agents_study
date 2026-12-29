@@ -1,0 +1,101 @@
+{
+ "_note": "FAKE",
+ "requests": [
+  {
+   "id": "q01",
+   "principal": "user-choi",
+   "action": "Microsoft.CognitiveServices/accounts/OpenAI/responses/action",
+   "plane": "data",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev/providers/Microsoft.CognitiveServices/accounts/aif-spec-dev",
+   "text": "최가 개발 모델에 질문을 보낸다"
+  },
+  {
+   "id": "q02",
+   "principal": "user-choi",
+   "action": "Microsoft.CognitiveServices/accounts/deployments/write",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev/providers/Microsoft.CognitiveServices/accounts/aif-spec-dev",
+   "text": "최가 개발 리소스에 모델을 배포한다"
+  },
+  {
+   "id": "q03",
+   "principal": "user-kim",
+   "action": "Microsoft.CognitiveServices/accounts/deployments/write",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev/providers/Microsoft.CognitiveServices/accounts/aif-spec-dev",
+   "text": "김이 개발 리소스에 모델을 배포한다"
+  },
+  {
+   "id": "q04",
+   "principal": "user-kim",
+   "action": "Microsoft.Authorization/roleAssignments/write",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev",
+   "text": "김이 개발 그룹에서 역할을 나눠 준다"
+  },
+  {
+   "id": "q05",
+   "principal": "user-lee",
+   "action": "Microsoft.CognitiveServices/accounts/OpenAI/responses/action",
+   "plane": "data",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.CognitiveServices/accounts/aif-spec-prod",
+   "text": "이(운영 Owner)가 운영 모델에 토큰으로 질문을 보낸다"
+  },
+  {
+   "id": "q06",
+   "principal": "id-spec-prod",
+   "action": "Microsoft.CognitiveServices/accounts/OpenAI/responses/action",
+   "plane": "data",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.CognitiveServices/accounts/aif-spec-prod",
+   "text": "운영 앱이 운영 모델을 부른다"
+  },
+  {
+   "id": "q07",
+   "principal": "id-spec-prod",
+   "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+   "plane": "data",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.KeyVault/vaults/kv-spec-prod",
+   "text": "운영 앱이 비밀값을 읽는다"
+  },
+  {
+   "id": "q08",
+   "principal": "user-lee",
+   "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action",
+   "plane": "data",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.KeyVault/vaults/kv-spec-prod",
+   "text": "이(운영 Owner)가 비밀값을 읽는다"
+  },
+  {
+   "id": "q09",
+   "principal": "user-choi",
+   "action": "Microsoft.CognitiveServices/accounts/read",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.CognitiveServices/accounts/aif-spec-prod",
+   "text": "최가 운영 리소스의 설정을 본다"
+  },
+  {
+   "id": "q10",
+   "principal": "sp-old-batch",
+   "action": "Microsoft.CognitiveServices/accounts/deployments/write",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-prod/providers/Microsoft.CognitiveServices/accounts/aif-spec-prod",
+   "text": "예전 배치 앱이 운영 배포를 바꾼다"
+  },
+  {
+   "id": "q11",
+   "principal": "user-kim",
+   "action": "Microsoft.CognitiveServices/accounts/read",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev2",
+   "text": "김이 이름이 비슷한 다른 그룹을 본다"
+  },
+  {
+   "id": "q12",
+   "principal": "user-kim",
+   "action": "Microsoft.CognitiveServices/accounts/deployments/write",
+   "plane": "control",
+   "resource": "/subscriptions/sub-demo/resourceGroups/rg-spec-dev2/providers/Microsoft.CognitiveServices/accounts/aif-x",
+   "text": "김이 이름이 비슷한 다른 그룹에 배포한다"
+  }
+ ]
+}

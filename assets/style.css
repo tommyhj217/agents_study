@@ -444,3 +444,46 @@ td.hl { background: var(--warn-soft); font-weight: 700; }
 .vz .tablewrap:first-child { margin-top: 0; }
 .vz-tree .chip { white-space: normal; }
 .vz-bars .tr > i.ph { background: repeating-linear-gradient(45deg, var(--muted) 0 6px, transparent 6px 11px); opacity: .45; }
+
+/* ---- Azure 과정 (2026-12-29 추가) ---- */
+.stepper.four { grid-template-columns: repeat(4, 1fr); }
+.weeknav a.other { border-style: dashed; }
+.weeknav a.azure { border-color: var(--violet); color: var(--violet); }
+.docmark { display: inline-block; margin: 10px 0 0; padding: 4px 10px; border-radius: 8px; font-size: 13px; background: var(--warn-soft); color: var(--warn); }
+.docmark.ok { background: var(--good-soft); color: var(--good); }
+.setup .steplist .chip { margin-right: 2px; }
+.setup .steplist .st b { font-weight: 650; }
+.setup .tablewrap td:first-child { min-width: 130px; }
+.setup .tablewrap td { font-size: 14px; }
+.setup .callout ul.plain, .task .callout ul.plain { margin: 0; }
+.checklist li.qh { border-top: 0; padding: 14px 0 2px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.checklist li.qh:first-child { padding-top: 0; }
+.checklist li.qh + li { border-top: 0; }
+.entry { display: grid; gap: 14px; grid-template-columns: 1.6fr 1fr; align-items: center; border-color: color-mix(in srgb, var(--violet) 45%, var(--line)); color: var(--text); }
+.entry:hover { text-decoration: none; border-color: var(--violet); }
+.entry .wk { font-size: 13px; font-weight: 700; color: var(--violet); }
+.entry .ttl { display: block; font-size: 19px; font-weight: 700; margin: 2px 0 4px; }
+.entry .sub { color: var(--muted); font-size: 15px; }
+.entry .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lesson .body .codebox { margin: 10px 0; }
+@media (max-width: 600px) {
+  .stepper.four { grid-template-columns: repeat(2, 1fr); }
+  .entry { grid-template-columns: 1fr; }
+  .codebox pre { font-size: 12.5px; }
+}
+.files li > details { flex: 1 1 100%; min-width: 0; }
+.grid > .card + .card { margin-top: 0; }
+.rolebox { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--violet-soft); font-size: 15px; }
+.costclean { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.costclean > div { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; }
+.costclean p { margin: 4px 0 0; }
+@media (max-width: 600px) {
+  .costclean { grid-template-columns: 1fr; }
+  .setup .tablewrap thead { display: none; }
+  .setup .tablewrap table, .setup .tablewrap tbody, .setup .tablewrap tr, .setup .tablewrap td { display: block; width: auto; }
+  .setup .tablewrap tr { padding: 10px 12px; border-top: 1px solid var(--line); }
+  .setup .tablewrap tr:first-child { border-top: 0; }
+  .setup .tablewrap td { padding: 0; border: 0; line-height: 1.6; }
+  .setup .tablewrap td:first-child { font-weight: 650; margin-bottom: 2px; }
+  .setup .tablewrap td:nth-child(n+2)::before { content: attr(data-h) " "; color: var(--muted); font-size: 12.5px; font-weight: 650; margin-right: 4px; }
+}

@@ -1,0 +1,255 @@
+{
+ "_note": "FAKE. 문서 읽기 서비스의 layout 결과를 배우기 좋게 줄인 모양",
+ "source": "AP-300 설치 설명서 (가짜)",
+ "blocks": [
+  {
+   "page": 1,
+   "role": "title",
+   "text": "AP-300 설치 설명서",
+   "words": [
+    {
+     "content": "AP-300",
+     "confidence": 0.98
+    },
+    {
+     "content": "설치",
+     "confidence": 0.98
+    },
+    {
+     "content": "설명서",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 1,
+   "role": "sectionHeading",
+   "text": "1. 놓는 자리",
+   "words": [
+    {
+     "content": "1.",
+     "confidence": 0.98
+    },
+    {
+     "content": "놓는",
+     "confidence": 0.98
+    },
+    {
+     "content": "자리",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 1,
+   "role": "paragraph",
+   "text": "벽에서 30cm 이상 띄우고 평평한 바닥에 놓습니다.",
+   "words": [
+    {
+     "content": "벽에서",
+     "confidence": 0.98
+    },
+    {
+     "content": "30cm",
+     "confidence": 0.98
+    },
+    {
+     "content": "이상",
+     "confidence": 0.98
+    },
+    {
+     "content": "띄우고",
+     "confidence": 0.98
+    },
+    {
+     "content": "평평한",
+     "confidence": 0.98
+    },
+    {
+     "content": "바닥에",
+     "confidence": 0.98
+    },
+    {
+     "content": "놓습니다.",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 1,
+   "role": "pageNumber",
+   "text": "1",
+   "words": [
+    {
+     "content": "1",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "role": "sectionHeading",
+   "text": "2. 전원",
+   "words": [
+    {
+     "content": "2.",
+     "confidence": 0.98
+    },
+    {
+     "content": "전원",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "role": "paragraph",
+   "text": "220V 60Hz 콘센트에 꽂습니다. 소비전력은 45W 입니다.",
+   "words": [
+    {
+     "content": "220V",
+     "confidence": 0.98
+    },
+    {
+     "content": "60Hz",
+     "confidence": 0.98
+    },
+    {
+     "content": "콘센트에",
+     "confidence": 0.98
+    },
+    {
+     "content": "꽂습니다.",
+     "confidence": 0.98
+    },
+    {
+     "content": "소비전력은",
+     "confidence": 0.98
+    },
+    {
+     "content": "45W",
+     "confidence": 0.62
+    },
+    {
+     "content": "입니다.",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "role": "table",
+   "text": "| 항목 | 값 |\n|---|---|\n| 소음 | 29dB |\n| 무게 | 7.1kg |",
+   "words": [
+    {
+     "content": "소음",
+     "confidence": 0.98
+    },
+    {
+     "content": "29dB",
+     "confidence": 0.98
+    },
+    {
+     "content": "무게",
+     "confidence": 0.98
+    },
+    {
+     "content": "7.1kg",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "role": "pageNumber",
+   "text": "2",
+   "words": [
+    {
+     "content": "2",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "role": "sectionHeading",
+   "text": "3. 필터 교체",
+   "words": [
+    {
+     "content": "3.",
+     "confidence": 0.98
+    },
+    {
+     "content": "필터",
+     "confidence": 0.98
+    },
+    {
+     "content": "교체",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "role": "paragraph",
+   "text": "필터 F-14A 는 12개월마다 바꿉니다. 바꾼 뒤 필터 버튼을 3초 누릅니다.",
+   "words": [
+    {
+     "content": "필터",
+     "confidence": 0.98
+    },
+    {
+     "content": "F-14A",
+     "confidence": 0.62
+    },
+    {
+     "content": "는",
+     "confidence": 0.98
+    },
+    {
+     "content": "12개월마다",
+     "confidence": 0.98
+    },
+    {
+     "content": "바꿉니다.",
+     "confidence": 0.98
+    },
+    {
+     "content": "바꾼",
+     "confidence": 0.98
+    },
+    {
+     "content": "뒤",
+     "confidence": 0.98
+    },
+    {
+     "content": "필터",
+     "confidence": 0.98
+    },
+    {
+     "content": "버튼을",
+     "confidence": 0.98
+    },
+    {
+     "content": "3초",
+     "confidence": 0.98
+    },
+    {
+     "content": "누릅니다.",
+     "confidence": 0.98
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "role": "pageNumber",
+   "text": "3",
+   "words": [
+    {
+     "content": "3",
+     "confidence": 0.98
+    }
+   ]
+  }
+ ]
+}

@@ -31,7 +31,7 @@ def run_check(m, *args):
 def main():
     fails = 0
     py = sys.executable
-    for f in sorted((ROOT / "solutions").glob("w*.py")):
+    for f in sorted((ROOT / "solutions").glob("[aw][1-6]_*.py")):
         args = ["v1", "v2"] if f.stem == "w6_regression" else []
         r = subprocess.run([py, str(f), *args], capture_output=True, text=True)
         ok = r.returncode in (0, 1) and not r.stderr.strip()
@@ -70,6 +70,18 @@ def main():
         return 1 if broken or s6.rate(b, "regression") < s6.REG_MIN else 0
 
     patches["w6_regression"] = dict(comparable=comparable, regressed=regressed, gate=gate)
+
+    # Azure 과정 (A1~A6): 풀이의 함수를 시작 코드에 끼워 자체 확인을 돌림
+    for name, fns in {
+        "a1_inventory": ("missing_tags", "out_of_region", "cost_by_group", "forecast", "alerts"),
+        "a2_rbac": ("in_scope", "principals_of", "role_allows", "allowed_by", "too_wide"),
+        "a3_client": ("classify", "wait_seconds", "ask", "quota_needed"),
+        "a4_diagnose": ("is_private", "diagnose", "review"),
+        "a5_kql": ("by_name", "tokens_by_deployment", "slowest", "alert_windows"),
+        "a6_hybrid": ("to_chunks", "rrf", "recall_at"),
+    }.items():
+        s = mod(S / f"{name}.py")
+        patches[name] = {k: getattr(s, k) for k in fns}
 
     for name, fns in patches.items():
         m = mod(P / f"{name}.py")

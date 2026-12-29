@@ -1,0 +1,153 @@
+{
+ "_note": "FAKE. 지어낸 구독의 리소스 목록",
+ "subscription": "sub-demo",
+ "resource_groups": [
+  {
+   "name": "rg-spec-dev",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "kim",
+    "env": "dev",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "rg-spec-prod",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "lee",
+    "env": "prod",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "rg-lab-old",
+   "location": "eastus",
+   "tags": {
+    "owner": "park"
+   }
+  }
+ ],
+ "resources": [
+  {
+   "name": "aif-spec-dev",
+   "type": "Microsoft.CognitiveServices/accounts",
+   "resource_group": "rg-spec-dev",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "kim",
+    "env": "dev",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "kv-spec-dev",
+   "type": "Microsoft.KeyVault/vaults",
+   "resource_group": "rg-spec-dev",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "kim",
+    "env": "dev",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "appi-spec-dev",
+   "type": "Microsoft.Insights/components",
+   "resource_group": "rg-spec-dev",
+   "location": "koreacentral",
+   "tags": {}
+  },
+  {
+   "name": "log-spec-dev",
+   "type": "Microsoft.OperationalInsights/workspaces",
+   "resource_group": "rg-spec-dev",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "kim",
+    "env": "dev"
+   }
+  },
+  {
+   "name": "aif-spec-prod",
+   "type": "Microsoft.CognitiveServices/accounts",
+   "resource_group": "rg-spec-prod",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "lee",
+    "env": "prod",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "srch-spec-prod",
+   "type": "Microsoft.Search/searchServices",
+   "resource_group": "rg-spec-prod",
+   "location": "japaneast",
+   "tags": {
+    "owner": "lee",
+    "env": "prod",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "ca-spec-prod",
+   "type": "Microsoft.App/containerApps",
+   "resource_group": "rg-spec-prod",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "lee",
+    "env": "prod",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "crspecprod",
+   "type": "Microsoft.ContainerRegistry/registries",
+   "resource_group": "rg-spec-prod",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "lee",
+    "env": "prod"
+   }
+  },
+  {
+   "name": "kv-spec-prod",
+   "type": "Microsoft.KeyVault/vaults",
+   "resource_group": "rg-spec-prod",
+   "location": "koreacentral",
+   "tags": {
+    "owner": "lee",
+    "env": "prod",
+    "cost-center": "cc-10"
+   }
+  },
+  {
+   "name": "vm-test-01",
+   "type": "Microsoft.Compute/virtualMachines",
+   "resource_group": "rg-lab-old",
+   "location": "eastus",
+   "tags": {
+    "owner": "park"
+   }
+  },
+  {
+   "name": "srch-test",
+   "type": "Microsoft.Search/searchServices",
+   "resource_group": "rg-lab-old",
+   "location": "eastus",
+   "tags": {}
+  },
+  {
+   "name": "ststorage9",
+   "type": "Microsoft.Storage/storageAccounts",
+   "resource_group": "rg-lab-old",
+   "location": "westeurope",
+   "tags": {
+    "owner": "park",
+    "env": "test",
+    "cost-center": "cc-10"
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"id": "q1", "deployment": "spec-chat", "input": "AP-300 소음이 몇 dB인가요?"}
+{"id": "q2", "deployment": "spec-chat", "input": "AP-100과 AP-200의 무게를 비교해 주세요."}
+{"id": "q3", "deployment": "spec-chat", "input": "AP-500 필터 등급은요?"}
+{"id": "q4", "deployment": "spec-chat-v2", "input": "AP-700 소비전력은요?"}
+{"id": "q5", "deployment": "spec-chat", "input": "AP-200 적용면적은요?"}
+{"id": "q6", "deployment": "spec-chat", "input": "[필터 연습] 막히는 질문입니다."}
+{"id": "q7", "deployment": "spec-chat", "input": "AP-100 필터 부품번호는요?"}
+{"id": "q8", "deployment": "spec-chat", "input": "AP-700 가스 센서는 무엇인가요?"}
