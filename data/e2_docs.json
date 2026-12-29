@@ -1,0 +1,61 @@
+[
+ {
+  "ref": "specs/ap300.csv",
+  "about": [
+   "AP-300",
+   "소음",
+   "CADR",
+   "무게"
+  ],
+  "tokens": 180
+ },
+ {
+  "ref": "specs/ap500.csv",
+  "about": [
+   "AP-500",
+   "소음",
+   "CADR",
+   "소비전력"
+  ],
+  "tokens": 190
+ },
+ {
+  "ref": "specs/all.csv",
+  "about": [
+   "AP-300",
+   "AP-500",
+   "AP-700",
+   "소음",
+   "CADR"
+  ],
+  "tokens": 2600
+ },
+ {
+  "ref": "tests/noise_summary.md",
+  "about": [
+   "소음",
+   "시험",
+   "AP-300",
+   "AP-500"
+  ],
+  "tokens": 420
+ },
+ {
+  "ref": "tests/noise.log",
+  "about": [
+   "소음",
+   "시험",
+   "AP-300",
+   "AP-500"
+  ],
+  "tokens": 3100
+ },
+ {
+  "ref": "docs/style.md",
+  "about": [
+   "표",
+   "말투"
+  ],
+  "tokens": 300
+ }
+]

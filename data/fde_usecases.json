@@ -1,0 +1,98 @@
+[
+ {
+  "id": "u1",
+  "title": "사양서에서 값 찾아 답하기",
+  "cases_per_month": 900,
+  "minutes_per_case": 12,
+  "share": 0.7,
+  "data": "있음",
+  "checkable": true,
+  "harm": "낮음",
+  "security": "승인",
+  "owner": "품질팀"
+ },
+ {
+  "id": "u2",
+  "title": "고객 불만 메일 분류",
+  "cases_per_month": 2400,
+  "minutes_per_case": 3,
+  "share": 0.8,
+  "data": "있음",
+  "checkable": true,
+  "harm": "낮음",
+  "security": "승인",
+  "owner": "CS팀"
+ },
+ {
+  "id": "u3",
+  "title": "부품 자동 발주",
+  "cases_per_month": 300,
+  "minutes_per_case": 25,
+  "share": 0.6,
+  "data": "있음",
+  "checkable": true,
+  "harm": "높음",
+  "security": "검토 중",
+  "owner": "구매팀"
+ },
+ {
+  "id": "u4",
+  "title": "시험 보고서 초안 쓰기",
+  "cases_per_month": 160,
+  "minutes_per_case": 90,
+  "share": 0.5,
+  "data": "있음",
+  "checkable": true,
+  "harm": "중간",
+  "security": "승인",
+  "owner": "시험팀"
+ },
+ {
+  "id": "u5",
+  "title": "회의록 요약",
+  "cases_per_month": 500,
+  "minutes_per_case": 10,
+  "share": 0.9,
+  "data": "있음",
+  "checkable": false,
+  "harm": "낮음",
+  "security": "승인",
+  "owner": "총무팀"
+ },
+ {
+  "id": "u6",
+  "title": "도면 변경 영향 찾기",
+  "cases_per_month": 80,
+  "minutes_per_case": 180,
+  "share": 0.4,
+  "data": "흩어짐",
+  "checkable": true,
+  "harm": "중간",
+  "security": "검토 중",
+  "owner": "설계팀"
+ },
+ {
+  "id": "u7",
+  "title": "전 직원용 만능 챗봇",
+  "cases_per_month": 5000,
+  "minutes_per_case": 5,
+  "share": 0.3,
+  "data": "흩어짐",
+  "checkable": false,
+  "harm": "중간",
+  "security": "검토 중",
+  "owner": null
+ },
+ {
+  "id": "u8",
+  "title": "서비스 기사 교체 부품 안내",
+  "cases_per_month": 1400,
+  "minutes_per_case": 8,
+  "share": 0.6,
+  "data": "있음",
+  "checkable": true,
+  "harm": "중간",
+  "security": "승인",
+  "owner": "서비스팀"
+ }
+]

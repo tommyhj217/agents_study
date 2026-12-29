@@ -1,0 +1,51 @@
+{
+ "v1": {
+  "role": "",
+  "instructions": [
+   "틀린 답을 하지 마세요.",
+   "길게 쓰지 마세요."
+  ],
+  "examples": [],
+  "output_format": "",
+  "unknown_rule": false
+ },
+ "v2": {
+  "role": "공기청정기 사양표를 읽는 담당자",
+  "instructions": [
+   "문서에 적힌 값만 답하세요. 답은 설계 검토표에 자동으로 들어가므로 숫자가 틀리면 표 전체를 다시 봐야 합니다."
+  ],
+  "examples": [],
+  "output_format": "{\"status\": \"ok\" 또는 \"unknown\", \"value\": 숫자} 모양의 JSON 하나만",
+  "unknown_rule": false
+ },
+ "v3": {
+  "role": "공기청정기 사양표를 읽는 담당자",
+  "instructions": [
+   "문서에 적힌 값만 답하세요. 답은 설계 검토표에 자동으로 들어가므로 숫자가 틀리면 표 전체를 다시 봐야 합니다.",
+   "문서에 값이 없으면 status 를 unknown 으로 답하세요."
+  ],
+  "examples": [
+   {
+    "q": "AP-000의 소음은? (문서: 소음 40 dB)",
+    "a": {
+     "status": "ok",
+     "value": 40
+    }
+   },
+   {
+    "q": "AP-000의 무게는? (문서에 무게 없음)",
+    "a": {
+     "status": "unknown"
+    }
+   },
+   {
+    "q": "AP-000의 CADR은? (문서: CADR 시험 전)",
+    "a": {
+     "status": "unknown"
+    }
+   }
+  ],
+  "output_format": "{\"status\": \"ok\" 또는 \"unknown\", \"value\": 숫자} 모양의 JSON 하나만",
+  "unknown_rule": true
+ }
+}

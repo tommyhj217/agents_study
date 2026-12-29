@@ -37,6 +37,24 @@ AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 6�
 - 설정 순서와 명령은 Microsoft 공식 문서를 읽고 정리한 것입니다(확인일 2026-12-29). **실제 Azure에서 실행해 보지는 않았습니다.** `az` 명령과 옵션 이름은 azure-cli 2.94.1의 도움말과 맞춰 봤습니다.
 - 키처럼 보이는 `FAKE-KEY-1`은 내 PC에서 도는 가짜 서버용 값입니다.
 
+## Agent 엔지니어링 과정 (3/29 ~ 5/2)과 FDE (5/3 ~ 5/16)
+
+프롬프트, 컨텍스트, 하네스, 루프, 그래프 순서로 agent를 만드는 기술을 넓혀 가고, 마지막에 고객 현장에서 AI를 만드는 역할(FDE)을 살펴봅니다. 시작은 `agent.html`. API 키 없이 모두 내 PC에서 돌아갑니다.
+
+| 파트 | 기간 | 주제 | 실습 |
+|---|---|---|---|
+| E1 | 3/29 ~ 4/4 | 프롬프트 | 프롬프트 조립기와 세 버전 비교 |
+| E2 | 4/5 ~ 4/11 | 컨텍스트 | 11,436토큰 대화를 예산에 맞추기 |
+| E3 | 4/12 ~ 4/18 | 하네스 | 권한, 오류, 멈춤, 이어서 하기가 있는 작은 하네스 |
+| E4 | 4/19 ~ 4/25 | 루프 | 따로 검사하고 멈출 줄 아는 루프 |
+| E5 | 4/26 ~ 5/2 | 그래프 | 작은 그래프 엔진 (선택: 같은 흐름을 LangGraph로) |
+| FDE | 5/3 ~ 5/16 | 고객 현장에서 AI를 만드는 일 | 문제 고르기, MCP 서버, 고객 대화 |
+
+- '루프 엔지니어링'과 '그래프 엔지니어링'은 2026년 여름에 퍼진 새 말이라, 페이지마다 얼마나 굳은 말인지 표시했습니다.
+- FDE 페이지는 Anthropic이 직접 쓴 것과 다른 곳의 글을 나눠 표시했습니다(확인일 2026-12-29). 채용 공고는 자주 바뀝니다.
+- 실습의 모델 자리에는 정해진 대로 움직이는 가짜가 들어 있습니다. 진짜 모델로는 돌려 보지 않았습니다.
+- 확인한 것: Python 3.9와 3.13에서 풀이 실행, `e5_langgraph.py`는 langgraph 1.3.6, `fde_mcp_server.py`는 공식 SDK mcp 2.4.1의 클라이언트로 연결.
+
 ## 실습 하는 법 (PC)
 
 ```bash
@@ -44,6 +62,7 @@ AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 6�
 python practice/w2_router_eval.py      # TODO를 채우면 자체 확인이 '통과'로 바뀜
 python solutions/w2_router_eval.py     # 풀이
 pip install opentelemetry-sdk          # 3주에만 필요 (사내에서는 승인된 경로로)
+pip install langgraph                  # E5의 선택 비교에만 필요
 python tools/verify.py                 # 풀이와 시작 코드 자체 확인을 한 번에 점검
 ```
 
@@ -54,8 +73,10 @@ Python 3.9 이상, 3주를 빼면 표준 라이브러리만 씁니다.
 ```
 index.html, w1~w6.html   주차별 페이지 (레슨, 실습, 확인)
 azure.html, a1~a6.html   Azure 과정 (첫 화면과 점검표, 파트별 페이지)
+agent.html, e1~e5.html   Agent 엔지니어링 과정 (첫 화면, 파트별 페이지)
+fde.html                 FDE 페이지
 w1-lab.html              1주 실습실 (실패 30건 메모·분류, CSV 내려받기)
-data/                    가짜 데이터 (tools/make_data.py, tools/make_azure_data.py 로 다시 만들 수 있음)
+data/                    가짜 데이터 (tools/make_data.py, make_azure_data.py, make_agent_data.py 로 다시 만들 수 있음)
 practice/                시작 코드 (TODO + 자체 확인)
 solutions/               풀이 코드와 1주 정답 라벨
 tools/                   데이터 생성, 전체 점검

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "i1",
+  "title": "AP-100 요약",
+  "priority": 1,
+  "must": [
+   "210 m3/h",
+   "46 dB"
+  ],
+  "drafts": [
+   "AP-100 요약: CADR 210 m3/h, 소음 46 dB"
+  ],
+  "cost": 900
+ },
+ {
+  "id": "i2",
+  "title": "AP-200 요약",
+  "priority": 1,
+  "must": [
+   "280 m3/h",
+   "48 dB",
+   "32 W"
+  ],
+  "drafts": [
+   "AP-200 요약: CADR 280 m3/h, 소음 48 dB",
+   "AP-200 요약: CADR 280 m3/h, 소음 48 dB, 소비전력 32 W"
+  ],
+  "cost": 1100
+ },
+ {
+  "id": "i3",
+  "title": "AP-300 요약",
+  "priority": 2,
+  "must": [
+   "350 m3/h",
+   "49 dB"
+  ],
+  "drafts": [
+   "AP-300 요약: CADR 350 m3/h, 소음 조용함",
+   "AP-300 요약: CADR 큼, 소음 49 dB",
+   "AP-300 요약: CADR 350 m3/h, 소음 49 dB"
+  ],
+  "cost": 1000
+ },
+ {
+  "id": "i4",
+  "title": "AP-400 요약",
+  "priority": 2,
+  "must": [
+   "420 m3/h",
+   "51 dB",
+   "12개월"
+  ],
+  "drafts": [
+   "AP-400 요약: CADR 420 m3/h, 소음 51 dB"
+  ],
+  "cost": 1200
+ },
+ {
+  "id": "i5",
+  "title": "AP-500 요약",
+  "priority": 3,
+  "must": [
+   "500 m3/h",
+   "52 dB"
+  ],
+  "drafts": [
+   "AP-500 요약: CADR 500 m3/h, 소음 52 dB"
+  ],
+  "cost": 900
+ },
+ {
+  "id": "i6",
+  "title": "AP-600 요약",
+  "priority": 3,
+  "must": [
+   "610 m3/h",
+   "54 dB",
+   "13.5 kg"
+  ],
+  "drafts": [
+   "AP-600 요약: CADR 610 m3/h, 소음 54 dB, 무게 13 kg",
+   "AP-600 요약: CADR 610 m3/h, 소음 54 dB, 무게 13.5 kg"
+  ],
+  "cost": 1300
+ }
+]

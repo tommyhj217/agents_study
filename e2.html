@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2. 컨텍스트 엔지니어링 · Agent 엔지니어링</title>
+<meta name="description" content="Agent 엔지니어링 E2: 무엇을 넣고, 지우고, 밖에 둘까">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="e2">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
+<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6" class=on>E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7">FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">E2 · 4/5(월) ~ 4/11(일)</div>
+<h1>컨텍스트 엔지니어링</h1>
+<p class="lead">모델이 이번 호출에서 보는 모든 것을 고르는 일입니다. 넣는 것보다 빼는 것이 어렵습니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 길어진 대화를 예산에 맞게 줄이면서도 결정을 잃지 않게 만들 수 있습니다.</p></div>
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. 컨텍스트는 창에 들어가는 전부</a><a href="#l2">2. 무엇을 넣을까: 지시의 높이, 도구, 예시</a><a href="#l3">3. 미리 넣기와 그때그때 찾기</a><a href="#l4">4. 긴 일을 버티는 네 가지 방법</a><a href="#l5">5. 도구 결과와 기억</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>컨텍스트는 창에 들어가는 전부</h3></div>
+<p class="keyline">모델은 이번 창에 든 것만 안다. 그리고 많이 넣을수록 하나하나를 덜 본다</p>
+<figure class="vz"><div class="vz-stack"><span style="width:5.3%;background:var(--accent)"></span><span style="width:2.3%;background:var(--violet)"></span><span style="width:92.4%;background:var(--muted)">도구 결과 10,570 토큰</span></div><div class="vz-legend"><span style="--sw:var(--accent)">시스템 프롬프트 600</span><span style="--sw:var(--violet)">대화, 결정, 남은 일 266</span><span style="--sw:var(--muted)">도구 결과</span></div><figcaption>그림: 실습에 나오는 가상의 대화. 도구 결과 6개가 전체의 92%를 차지합니다.</figcaption></figure>
+<div class="body">
+<p>Anthropic은 컨텍스트를 '모델이 답을 만들 때 들어가는 토큰 전부'라고 설명합니다. 시스템 프롬프트, 도구 설명, 예시, 대화 기록, 찾아온 문서, 도구 결과가 모두 여기에 듭니다.</p><ul class="plain"><li><b>주의력 예산</b>: 토큰이 늘수록 토큰끼리 살펴야 할 짝이 늘어서, 하나하나에 쓰는 힘이 얇아집니다.</li><li><b>컨텍스트 부패(context rot)</b>: 창이 차면 앞에 있던 사실을 정확히 꺼내는 힘이 떨어지는 현상입니다. 정도는 달라도 모든 모델에서 보인다고 합니다. 벼랑처럼 뚝 떨어지지 않고 서서히 나빠집니다.</li></ul><div class="term ok"><b>한 줄 원칙</b> · 원하는 결과가 나올 만큼, 가장 작고 쓸모 있는 토큰 묶음을 고른다. 짧게 쓰라는 뜻이 아니라 쓸모없는 것을 빼라는 뜻입니다.</div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>창이 커졌다고 다 넣으면 비용과 시간이 늘고 정확도는 떨어질 수 있습니다. 무엇을 뺄지가 실력입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>창이 크니 문서를 통째로 넣고 보기</li><li>모델이 '아까 말한 것'을 언제나 똑같이 기억한다고 믿기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e2:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>무엇을 넣을까: 지시의 높이, 도구, 예시</h3></div>
+<p class="keyline">사람이 봐도 어느 도구를 쓸지 헷갈리면 모델도 헷갈린다</p>
+<figure class="vz"><div class="vz-cols "><div class="vz-node bad"><span class="nm">너무 낮음</span><span class="d">모든 경우를 if-else로 적음. 하나만 어긋나도 깨짐</span></div><div class="vz-node good"><span class="nm">알맞음</span><span class="d">판단 기준과 예시를 줌. 나머지는 모델이 채움</span></div><div class="vz-node bad"><span class="nm">너무 높음</span><span class="d">'알아서 잘'. 같은 사정을 안다고 가정함</span></div></div><figcaption>그림: 지시를 어느 높이로 쓸까.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>시스템 프롬프트</b>: 칸을 나누고, 최소로 시작해 실패를 보며 더합니다.</li><li><b>도구</b>: 하는 일이 겹치지 않게 적은 수로. API를 하나씩 그대로 감싸기보다 자주 이어지는 일을 한 도구로 묶습니다.</li><li><b>예시</b>: 대표적인 몇 개.</li><li><b>외부 자료</b>: 질문과 상관있는 부분만.</li></ul><div class="tablewrap stack-sm"><table><thead><tr><th>이런 도구 묶음보다</th><th>이런 도구 하나</th></tr></thead><tbody><tr><td data-h="이런 도구 묶음보다">사람 목록, 일정 목록, 일정 만들기</td><td data-h="이런 도구 하나">회의 잡기 (빈 시간 찾기까지)</td></tr><tr><td data-h="이런 도구 묶음보다">로그 전체 읽기</td><td data-h="이런 도구 하나">로그에서 찾기 (앞뒤 몇 줄과 함께)</td></tr><tr><td data-h="이런 도구 묶음보다">고객 정보, 거래 목록, 메모 목록</td><td data-h="이런 도구 하나">고객 상황 한 번에 보기</td></tr></tbody></table></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>도구 설명도 매번 창에 들어갑니다. 쓰지 않는 도구 50개는 매 호출에 붙는 짐이고, 고르기도 어렵게 만듭니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><p>이름 앞에 묶음을 붙이면 고르기 쉽습니다. <code>spec_search</code>, <code>spec_get_value</code>, <code>test_search</code>. 앞에 붙일지 뒤에 붙일지는 모델마다 결과가 달라 직접 재 봐야 합니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>있는 API를 전부 도구로 만들기</li><li>도구 이름을 <code>search</code>, <code>search2</code>처럼 지어 차이를 모르게 하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e2:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>미리 넣기와 그때그때 찾기</h3></div>
+<p class="keyline">전부 싣지 말고 주소를 들고 다니다가, 필요할 때 연다</p>
+<figure class="vz"><div class="vz-cols "><div class="vz-node soft"><span class="nm">미리 넣기</span><span class="d">질문이 오면 비슷한 조각을 찾아 먼저 붙임 (RAG)<br><span class="chip good">빠름</span> <span class="chip warn">엉뚱한 조각이 섞임</span></span></div><div class="vz-node hl"><span class="nm">그때그때 (just in time)</span><span class="d">파일 경로, 검색어만 들고 있다가 도구로 열어 봄<br><span class="chip good">필요한 것만</span> <span class="chip warn">느림</span></span></div><div class="vz-node good"><span class="nm">섞기</span><span class="d">늘 필요한 것은 미리, 나머지는 찾아서<br><span class="chip good">많이 씀</span></span></div></div><figcaption>그림: 세 가지 방법.</figcaption></figure>
+<div class="body">
+<p>사람도 자료를 다 외우지 않고 폴더와 책갈피를 씁니다. 파일 이름, 폴더 구조, 날짜, 크기도 단서입니다. <code>tests/noise.log</code>가 480줄이라는 것만 알아도 통째로 열지 않습니다.</p><figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">이름과 설명</span><span class="d">모든 스킬. 약 100토큰씩</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">SKILL.md 본문</span><span class="d">쓰기로 했을 때. 5,000토큰 안쪽 권장</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">딸린 파일</span><span class="d">정말 필요할 때만</span></div></div><figcaption>그림: Agent Skills가 창을 아끼는 순서 (점진적 공개).</figcaption></figure></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>필요한 순간에 찾게 하면 낡은 복사본 대신 지금 자료를 보고, 창도 덜 찹니다. 대신 찾는 도구와 길잡이(어디에 무엇이 있는지)를 잘 만들어 줘야 합니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><div class="codebox"><button class="copy" type="button">복사</button><pre><code>---
+name: spec-table
+description: 공기청정기(가짜) 사양표를 비교표로 만듭니다. 두 모델 이상을 비교하거나 검토 자료에 표가 필요할 때 씁니다.
+---
+# 순서
+1. 모델마다 spec_get_value 로 값을 찾는다
+2. 모델은 열, 항목은 행으로 놓는다
+3. 없는 값은 &#x27;없음&#x27;으로 둔다. 자세한 규칙은 references/table.md</code></pre></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>찾는 도구 없이 '필요하면 찾아봐'라고만 쓰기</li><li>스킬 설명을 '문서 도우미'처럼 흐리게 써서 필요할 때 안 불리게 하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e2:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>긴 일을 버티는 네 가지 방법</h3></div>
+<p class="keyline">지우고, 줄이고, 적어 두고, 나눠 맡긴다. 약한 것부터 쓴다</p>
+<figure class="vz"><div class="vz-bars"><span class="lb">처음</span><span class="tr"><i class="bad" style="width:100.0%"></i></span><span class="v">11,436</span><span class="lb">오래된 도구 결과 지우기</span><span class="tr"><i class="warn" style="width:47.4%"></i></span><span class="v">5,426</span><span class="lb">그 뒤 압축까지</span><span class="tr"><i class="good" style="width:27.8%"></i></span><span class="v">3,180</span></div><figcaption>그림: 같은 대화에 두 예산을 걸었을 때 (실습 풀이의 실제 결과).</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>방법</th><th>하는 일</th><th>맞는 때</th><th>잃는 것</th></tr></thead><tbody><tr><td data-h="방법"><b>1. 도구 결과 지우기</b></td><td data-h="하는 일">오래된 결과를 '다시 보려면 여기' 한 줄로</td><td data-h="맞는 때">가장 먼저. 가장 안전</td><td data-h="잃는 것">다시 열 시간</td></tr><tr><td data-h="방법"><b>2. 압축</b></td><td data-h="하는 일">앞부분을 요약 하나로 바꿈</td><td data-h="맞는 때">대화가 길게 이어질 때</td><td data-h="잃는 것">그때는 사소해 보인 것</td></tr><tr><td data-h="방법"><b>3. 메모</b></td><td data-h="하는 일">결정과 할 일을 창 밖 파일에 적음</td><td data-h="맞는 때">단계가 뚜렷한 긴 작업</td><td data-h="잃는 것">적지 않은 것</td></tr><tr><td data-h="방법"><b>4. 하위 agent</b></td><td data-h="하는 일">깨끗한 창에서 따로 조사하고 요약만 돌려줌</td><td data-h="맞는 때">넓게 찾아보는 일</td><td data-h="잃는 것">과정. 보통 1,000~2,000토큰만 돌아옴</td></tr></tbody></table></div><p>압축은 고르는 일입니다. 처음에는 넉넉히 남기도록 만들고(빠뜨리지 않기), 실제 기록으로 시험하며 필요 없는 것을 줄입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>몇 시간짜리 일은 창 하나에 다 들어가지 않습니다. 어떤 방법이든 '무엇을 꼭 남길지'를 미리 정해 두지 않으면 결정이 사라지고 같은 일을 다시 합니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>창이 꽉 찬 뒤에야 급하게 압축하기</li><li>압축하면서 '왜 그렇게 정했는지'를 버리기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e2:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>도구 결과와 기억</h3></div>
+<p class="keyline">도구는 짧고 뜻이 통하게 답하고, 기억에는 다시 쓸 규칙만 남긴다</p>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node bad"><span class="nm">길고 기계적인 답</span><span class="d"><code>id: 8f3a-22c1…</code> <code>mime: text/csv</code> <code>etag: …</code> 그리고 210줄 전부</span></div><div class="vz-node good"><span class="nm">짧고 뜻이 통하는 답</span><span class="d">AP-300 소음 49 dB (2차 시험). 나머지 209줄은 <code>spec_search(field=…)</code>로 좁혀 보세요</span></div></div><figcaption>그림: 같은 검색의 두 가지 답.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>고르게 하기</b>: 도구에 '짧게 / 자세히'를 고르는 칸을 둡니다. Anthropic의 예에서는 짧은 답이 자세한 답의 3분의 1쯤이었습니다.</li><li><b>자르고 알려 주기</b>: 길면 자르되 '전체는 어디에, 어떻게 좁히는지'를 같이 돌려줍니다.</li><li><b>오류도 글</b>: 오류 코드 대신 무엇을 고치면 되는지 적습니다.</li></ul><p><b>세션을 넘는 기억</b>은 폴더 하나로도 시작할 수 있습니다. Anthropic은 2026년 11월 글에서, 게임을 하며 메모한 두 모델을 견주었습니다. 옛 모델은 파일 413개를 쌓고도 자꾸 낡은 메모를 뒤졌고, 새 모델은 9개 남짓에 목표, 계획, 확인한 규칙만 적고 훨씬 멀리 갔습니다. 화면에서 바로 읽을 수 있는 것은 적을 필요가 없었습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>agent가 느리고 비싸다면 원인은 모델이 아니라 수다스러운 도구인 때가 많습니다. 도구 답을 줄이는 것이 가장 쉬운 개선입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>본 것을 모두 기억에 쌓기</li><li>기억에 적힌 것을 확인 없이 사실로 쓰기 (적은 날짜와 근거를 같이 남기세요)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e2:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 컨텍스트 예산 맞추기</h3>
+<p class="muted" style="margin:0">11,436토큰짜리 대화를 6,000과 3,500 예산에 맞춥니다. 결정과 남은 일은 끝까지 살아 있어야 합니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">대화 16개, 문서 6개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">지우기, 압축, 고르기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">예산 안의 새 대화</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/e2_session.json" target="_blank" rel="noopener"><code>data/e2_session.json</code></a><span class="muted small">검토 자료를 만드는 가상의 대화와 토큰 수</span><a class="fl" href="data/e2_session.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;system_tokens&quot;: 600,
+ &quot;messages&quot;: [
+  {
+   &quot;id&quot;: &quot;m01&quot;,
+   &quot;kind&quot;: &quot;user&quot;,
+   &quot;text&quot;: &quot;AP-300과 AP-500을 비교하는 검토 자료를 만들어 줘&quot;,
+   &quot;tokens&quot;: 24
+  },
+  {
+   &quot;id&quot;: &quot;m02&quot;,
+   &quot;kind&quot;: &quot;tool_result&quot;,
+   &quot;text&quot;: &quot;사양 전체 목록 (AP-100~AP-700, 210줄)&quot;,
+   &quot;tokens&quot;: 2600,
+… 모두 107줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/e2_docs.json" target="_blank" rel="noopener"><code>data/e2_docs.json</code></a><span class="muted small">골라 넣을 수 있는 문서와 크기</span><a class="fl" href="data/e2_docs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">[
+ {
+  &quot;ref&quot;: &quot;specs/ap300.csv&quot;,
+  &quot;about&quot;: [
+   &quot;AP-300&quot;,
+   &quot;소음&quot;,
+   &quot;CADR&quot;,
+   &quot;무게&quot;
+  ],
+  &quot;tokens&quot;: 180
+ },
+ {
+  &quot;ref&quot;: &quot;specs/ap500.csv&quot;,
+  &quot;about&quot;: [
+… 모두 61줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="e2:pr1"><span class="sn">1</span><span class="st"><b>TODO 1, 2</b>로 합을 구하고 오래된 도구 결과를 한 줄로 바꾸기. 원본은 바꾸지 않습니다.</span></label></li><li><label><input type="checkbox" data-key="e2:pr2"><span class="sn">2</span><span class="st"><b>TODO 3</b>으로 앞부분을 요약 하나로. <code>decision</code>과 <code>open</code>은 글을 그대로 옮깁니다.</span></label></li><li><label><input type="checkbox" data-key="e2:pr3"><span class="sn">3</span><span class="st"><b>TODO 4</b>로 약한 방법부터 차례로 쓰기.</span></label></li><li><label><input type="checkbox" data-key="e2:pr4"><span class="sn">4</span><span class="st"><b>TODO 5</b>로 질문에 맞는 문서를 예산 안에서 고르기. 가장 큰 로그가 빠져야 합니다.</span></label></li><li><label><input type="checkbox" data-key="e2:pr5"><span class="sn">5</span><span class="st">사라진 '필터 이야기도 넣어 줘'를 살리려면 무엇을 바꿀지 한 줄로 적기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/e2_context.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/e2_context.py" target="_blank" rel="noopener"><code>practice/e2_context.py</code></a> · <a href="practice/e2_context.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;E2 실습: 컨텍스트 예산 맞추기. 길어진 대화를 지우고 줄이되, 결정과 남은 일은 잃지 않게 합니다.
+토큰 수는 데이터에 적힌 가짜 값이고, 모델은 부르지 않습니다 (시작 코드).
+실행: python practice/e2_context.py
+&quot;&quot;&quot;
+import copy
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+SESSION = json.loads((DATA / &quot;e2_session.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+DOCS = json.loads((DATA / &quot;e2_docs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+STUB = 15  # 지운 자리에 남기는 한 줄의 토큰
+
+
+def total(messages, system=SESSION[&quot;system_tokens&quot;]):
+    &quot;&quot;&quot;TODO 1: 시스템 프롬프트와 모든 메시지의 토큰 합&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def clear_results(messages, keep=2):
+    &quot;&quot;&quot;TODO 2: 마지막 keep 개를 뺀 tool_result 를 짧은 표시로 바꾼 새 목록. 원본은 그대로 두기
+    text 는 &quot;[지움] 다시 보려면 {ref}&quot;, tokens 는 STUB. id, kind, ref 는 남깁니다&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def compact(messages, keep=4):
+    &quot;&quot;&quot;TODO 3: 마지막 keep 개만 그대로 두고, 앞은 메시지 하나로. 앞부분의 decision 과 open 은 글을 그대로 옮기고 나머지는 버림
+    {&quot;id&quot;: &quot;sum&quot;, &quot;kind&quot;: &quot;summary&quot;, &quot;text&quot;: 옮긴 글을 줄바꿈으로 이은 것, &quot;tokens&quot;: 옮긴 것들의 토큰 합 + 20}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def fit(messages, budget):
+    &quot;&quot;&quot;TODO 4: 예산에 들 때까지 약한 방법부터. (메시지, 쓴 방법 목록) 을 돌려주기
+    이미 들면 [], clear_results 로 되면 [&quot;지우기&quot;], 그래도 넘으면 지운 것을 compact 해서 [&quot;지우기&quot;, &quot;압축&quot;]&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def pick_docs(docs, words, budget):
+    &quot;&quot;&quot;TODO 5: 질문의 단어와 about 이 겹치는 수를 토큰으로 나눈 값이 큰 문서부터, 예산 안에 드는 것만 ref 목록으로. 겹침 0 은 제외&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 5&quot;)
+
+
+def check():
+    M = SESSION[&quot;messages&quot;]
+    before = json.dumps(M, ensure_ascii=False)
+    try:
+        t0, cl = total(M), clear_results(M)
+        a, how_a = fit(M, 20000)
+        b, how_b = fit(M, 6000)
+        c, how_c = fit(M, 3500)
+        docs = pick_docs(DOCS, [&quot;AP-300&quot;, &quot;AP-500&quot;, &quot;소음&quot;, &quot;시험&quot;], 1000)
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    text = &quot;\n&quot;.join(m[&quot;text&quot;] for m in c)
+    tests = [
+        (&quot;처음 합 11,436 토큰&quot;, t0 == 11436),
+        (&quot;오래된 도구 결과 4개만 지움&quot;, sum(m[&quot;text&quot;].startswith(&quot;[지움]&quot;) for m in cl) == 4),
+        (&quot;지운 자리에 다시 찾을 주소가 남음&quot;, all(m[&quot;ref&quot;] in m[&quot;text&quot;] for m in cl if m[&quot;text&quot;].startswith(&quot;[지움]&quot;))),
+        (&quot;원본은 그대로&quot;, json.dumps(M, ensure_ascii=False) == before),
+        (&quot;예산이 넉넉하면 손대지 않음&quot;, how_a == [] and total(a) == t0),
+        (&quot;6,000 이면 지우기만으로 충분&quot;, how_b == [&quot;지우기&quot;] and total(b) == 5426),
+        (&quot;3,500 이면 압축까지&quot;, how_c == [&quot;지우기&quot;, &quot;압축&quot;] and total(c) &lt;= 3500),
+        (&quot;압축해도 결정 2개와 남은 일이 살아 있음&quot;, all(k in text for k in (&quot;2차 시험 값&quot;, &quot;모델이 열&quot;, &quot;필터 교체 주기&quot;))),
+        (&quot;작은 문서 셋을 고르고 큰 로그는 뺌&quot;, docs == [&quot;specs/ap300.csv&quot;, &quot;specs/ap500.csv&quot;, &quot;tests/noise_summary.md&quot;]),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: 압축할 때 &#x27;필터 이야기도 넣어 줘&#x27;라는 사용자 말은 사라졌습니다. 어떤 종류를 더 남겨야 할까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 9줄이 모두 <b>통과</b></li><li>예산 6,000에서는 지우기만, 3,500에서는 압축까지</li><li>압축 뒤에도 결정 2개와 남은 일 1개가 그대로</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>지우기만으로 절반이 줄었습니다. 도구 결과를 지울 때 <code>ref</code>를 남긴 것이 핵심입니다. 모델이 필요하면 다시 열 수 있기 때문입니다.</p><p>사용자의 부탁도 결정만큼 중요합니다. <code>kept</code>에 <code>user</code>를 더하면 살릴 수 있고, 토큰은 조금 늘어납니다. 무엇을 남길지는 실제 기록으로 시험해 정합니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/e2_context.py" target="_blank" rel="noopener"><code>solutions/e2_context.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;E2 실습: 컨텍스트 예산 맞추기. 길어진 대화를 지우고 줄이되, 결정과 남은 일은 잃지 않게 합니다.
+토큰 수는 데이터에 적힌 가짜 값이고, 모델은 부르지 않습니다 (풀이).
+실행: python solutions/e2_context.py
+&quot;&quot;&quot;
+import copy
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+SESSION = json.loads((DATA / &quot;e2_session.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+DOCS = json.loads((DATA / &quot;e2_docs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+STUB = 15  # 지운 자리에 남기는 한 줄의 토큰
+
+
+def total(messages, system=SESSION[&quot;system_tokens&quot;]):
+    &quot;&quot;&quot;시스템 프롬프트와 모든 메시지의 토큰 합&quot;&quot;&quot;
+    return system + sum(m[&quot;tokens&quot;] for m in messages)
+
+
+def clear_results(messages, keep=2):
+    &quot;&quot;&quot;마지막 keep 개를 뺀 tool_result 를 짧은 표시로 바꾼 새 목록. 원본은 그대로 두기
+    text 는 &quot;[지움] 다시 보려면 {ref}&quot;, tokens 는 STUB. id, kind, ref 는 남깁니다&quot;&quot;&quot;
+    out = copy.deepcopy(messages)
+    results = [m for m in out if m[&quot;kind&quot;] == &quot;tool_result&quot;]
+    for m in results[:len(results) - keep]:
+        m[&quot;text&quot;], m[&quot;tokens&quot;] = f&quot;[지움] 다시 보려면 {m[&#x27;ref&#x27;]}&quot;, STUB
+    return out
+
+
+def compact(messages, keep=4):
+    &quot;&quot;&quot;마지막 keep 개만 그대로 두고, 앞은 메시지 하나로. 앞부분의 decision 과 open 은 글을 그대로 옮기고 나머지는 버림
+    {&quot;id&quot;: &quot;sum&quot;, &quot;kind&quot;: &quot;summary&quot;, &quot;text&quot;: 옮긴 글을 줄바꿈으로 이은 것, &quot;tokens&quot;: 옮긴 것들의 토큰 합 + 20}&quot;&quot;&quot;
+    old, recent = messages[:-keep], messages[-keep:]
+    kept = [m for m in old if m[&quot;kind&quot;] in (&quot;decision&quot;, &quot;open&quot;)]
+    summary = {&quot;id&quot;: &quot;sum&quot;, &quot;kind&quot;: &quot;summary&quot;, &quot;text&quot;: &quot;\n&quot;.join(m[&quot;text&quot;] for m in kept), &quot;tokens&quot;: sum(m[&quot;tokens&quot;] for m in kept) + 20}
+    return [summary] + copy.deepcopy(recent)
+
+
+def fit(messages, budget):
+    &quot;&quot;&quot;예산에 들 때까지 약한 방법부터. (메시지, 쓴 방법 목록) 을 돌려주기
+    이미 들면 [], clear_results 로 되면 [&quot;지우기&quot;], 그래도 넘으면 지운 것을 compact 해서 [&quot;지우기&quot;, &quot;압축&quot;]&quot;&quot;&quot;
+    if total(messages) &lt;= budget:
+        return messages, []
+    cleared = clear_results(messages)
+    if total(cleared) &lt;= budget:
+        return cleared, [&quot;지우기&quot;]
+    return compact(cleared), [&quot;지우기&quot;, &quot;압축&quot;]
+
+
+def pick_docs(docs, words, budget):
+    &quot;&quot;&quot;질문의 단어와 about 이 겹치는 수를 토큰으로 나눈 값이 큰 문서부터, 예산 안에 드는 것만 ref 목록으로. 겹침 0 은 제외&quot;&quot;&quot;
+    hits = lambda d: len(set(words) &amp; set(d[&quot;about&quot;]))
+    out, left = [], budget
+    for d in sorted((d for d in docs if hits(d)), key=lambda d: -hits(d) / d[&quot;tokens&quot;]):
+        if d[&quot;tokens&quot;] &lt;= left:
+            out.append(d[&quot;ref&quot;])
+            left -= d[&quot;tokens&quot;]
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    M = SESSION[&quot;messages&quot;]
+    print(f&quot;처음            {total(M):&gt;6,} 토큰  메시지 {len(M)}개&quot;)
+    for budget in (6000, 3500):
+        out, how = fit(M, budget)
+        print(f&quot;예산 {budget:,}      {total(out):&gt;6,} 토큰  메시지 {len(out)}개  방법: {&#x27; + &#x27;.join(how)}&quot;)
+    print(&quot;\n압축 뒤 맨 앞 메시지:&quot;)
+    print(fit(M, 3500)[0][0][&quot;text&quot;])
+    print(&quot;\n질문에 맞는 문서 (예산 1,000):&quot;, &quot;, &quot;.join(pick_docs(DOCS, [&quot;AP-300&quot;, &quot;AP-500&quot;, &quot;소음&quot;, &quot;시험&quot;], 1000)))
+    print(&quot;다 넣었다면:&quot;, f&quot;{sum(d[&#x27;tokens&#x27;] for d in DOCS):,} 토큰&quot;)
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">처음            11,436 토큰  메시지 16개
+예산 6,000       5,426 토큰  메시지 16개  방법: 지우기
+예산 3,500       3,180 토큰  메시지 5개  방법: 지우기 + 압축
+
+압축 뒤 맨 앞 메시지:
+결정: AP-500 소음은 2차 시험 값(52 dB)을 쓴다
+남은 일: AP-300 필터 교체 주기를 확인해야 한다
+결정: 비교표는 모델이 열, 항목이 행
+
+질문에 맞는 문서 (예산 1,000): specs/ap300.csv, specs/ap500.csv, tests/noise_summary.md
+다 넣었다면: 6,790 토큰</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="e2:ck1"><span class="ck-t"><span>컨텍스트에 들어가는 것을 여섯 가지 넘게 댈 수 있다</span><small>지시, 도구 설명, 예시, 기록, 문서, 도구 결과</small></span></label></li><li><label><input type="checkbox" data-key="e2:ck2"><span class="ck-t"><span>창이 크다고 다 넣으면 안 되는 까닭을 안다</span><small>주의력 예산, 컨텍스트 부패</small></span></label></li><li><label><input type="checkbox" data-key="e2:ck3"><span class="ck-t"><span>도구 묶음을 보고 합칠 것을 고를 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="e2:ck4"><span class="ck-t"><span>미리 넣기와 그때그때 찾기를 섞어 쓸 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="e2:ck5"><span class="ck-t"><span>긴 일의 네 가지 방법을 약한 것부터 말할 수 있다</span><small>지우기, 압축, 메모, 하위 agent</small></span></label></li><li><label><input type="checkbox" data-key="e2:ck6"><span class="ck-t"><span>도구 답이 길 때 자르고 안내를 붙인다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="e2"><details><summary><span class="qn">Q1</span><span class="q">도구 결과를 지울 때 꼭 남겨야 하는 것은?</span><span class="chev">›</span></summary><div class="ans"><p>다시 찾을 수 있는 주소(파일 경로, 검색어)입니다. 그래야 지운 것이 잃은 것이 되지 않습니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">압축과 메모의 다른 점은?</span><span class="chev">›</span></summary><div class="ans"><p>압축은 창 안의 기록을 요약으로 바꾸는 것이고, 메모는 창 밖의 파일에 적는 것입니다. 메모는 새 세션에서도 읽을 수 있습니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">RAG를 쓰고 있으면 그때그때 찾기는 필요 없나요?</span><span class="chev">›</span></summary><div class="ans"><p>질문 하나에 답할 때는 RAG로 충분할 수 있습니다. 찾은 것을 보고 다시 찾아야 하는 일이라면 agent가 직접 찾는 도구가 있어야 합니다. 둘을 섞는 곳이 많습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">하위 agent는 왜 컨텍스트에 도움이 되나요?</span><span class="chev">›</span></summary><div class="ans"><p>수만 토큰을 뒤지는 일을 따로 떼어 깨끗한 창에서 하고, 큰 agent에는 짧은 요약만 돌아오기 때문입니다. 대신 토큰 총량은 늘어납니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">스킬 설명을 한 줄 쓴다면 무엇이 들어가야 하나요?</span><span class="chev">›</span></summary><div class="ans"><p>무엇을 하는지와 언제 쓰는지, 둘 다입니다. 규격도 두 가지를 적으라고 합니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="e2" placeholder="예: 내 agent에서 가장 긴 도구 결과, 압축해도 꼭 남길 것"></textarea>
+<div class="saved" data-saved="e2">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents (2025-09-29)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents (2025-09-11)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">The components of agent memory (2026-11-06)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills 규격</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (2024-12-19)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://simonwillison.net/2025/jun/27/context-engineering/" target="_blank" rel="noopener">Simon Willison: Context engineering (2025-06-27)</a></li></ul>
+
+<div class="pager"><a href="e1.html"><small>← E1</small>프롬프트 엔지니어링</a><a class="next" href="e3.html"><small>E3 →</small>하네스 엔지니어링</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="e2">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE: 고객 현장에서 AI를 만드는 일 · Agent 엔지니어링</title>
+<meta name="description" content="Agent 엔지니어링 FDE: Anthropic FDE의 일과 역량, 연습">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="fde">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
+<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7" class=on>FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">FDE · 5/3(월) ~ 5/16(일)</div>
+<h1>고객 현장에서 AI를 만드는 일</h1>
+<p class="lead">Forward Deployed Engineer. 고객 회사 안으로 들어가 AI를 운영까지 올리는 역할입니다. Anthropic의 공고와 발표를 바탕으로 정리하고, 필요한 능력을 연습합니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>7</b>개</span><span class="pill">🛠 실습 <b>3</b>개</span><span class="pill">✅ 확인 <b>7</b>개</span><span class="pill">⏱ 2주 동안 약 8~10시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · FDE의 일을 내 말로 설명하고, 문제 고르기, MCP 서버 만들기, 고객 대화를 한 번씩 해 봅니다.</p></div>
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/7</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/12</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/7</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 26 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. FDE는 무엇을 하는 사람인가</a><a href="#l2">2. 일 한 건이 흘러가는 길</a><a href="#l3">3. 비슷한 이름의 역할들</a><a href="#l4">4. 공고가 요구하는 능력과 이 사이트의 자리</a><a href="#l5">5. 지금 어디서 뽑나, 한국은 어떤가</a><a href="#l6">6. 뽑는 절차: 공식으로 확인되는 것과 전해지는 것</a><a href="#l7">7. 이름은 같고 뜻은 다른 것: 교육과 자격</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>FDE는 무엇을 하는 사람인가</h3></div>
+<p class="keyline">고객 안으로 들어가, 고객의 시스템 위에서, 실제로 쓰이는 것을 만들어 넘긴다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">고객</span><span class="d">현업, IT, 보안, 임원</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">FDE</span><span class="d">찾기 → 만들기 → 심사 통과 → 넘기기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">제품·연구 팀</span><span class="d">되풀이되는 방법과 막힌 점을 전함</span></div></div><figcaption>그림: FDE(Forward Deployed Engineer)가 서는 자리. 가운데에서 양쪽을 다 만납니다.</figcaption></figure>
+<div class="body">
+<p><span class="chip acc">Anthropic</span> Anthropic의 채용 공고는 FDE를 Applied AI 팀에 속해, 중요한 고객 회사에 들어가 Claude로 운영용 앱을 만드는 사람으로 설명합니다. 공고에 적힌 일을 제 말로 묶으면 네 가지입니다.</p><ul class="plain"><li><b>만들기</b>: 고객 시스템 안에서 운영에 쓰일 앱을 만듭니다. 결과물의 예로 <b>MCP 서버, 하위 agent, agent 스킬</b>을 꼽습니다.</li><li><b>옮기기</b>: 회사 환경에 올리는 일을 직접 돕습니다.</li><li><b>방법으로 남기기</b>: 되풀이해 쓸 수 있는 배포 방법을 정리해 제품과 개발 팀에 전합니다.</li><li><b>사람 사이에서 일하기</b>: 오래가는 관계를 만들고, 일하면서 다음 기회를 찾습니다.</li></ul><p><span class="chip warn">다른 곳</span> 이 역할은 2010년대 초 Palantir에서 시작됐다고 알려져 있습니다. 개발자는 '한 기능을 여러 고객에게', FDE는 '한 고객에게 여러 기능을' 만든다는 말로 차이를 설명합니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>AI 도입이 막히는 곳은 모델보다 현장입니다. 자료가 흩어져 있고, 심사가 있고, 쓰는 사람의 습관이 있습니다. FDE의 일을 알면 어느 회사에서든 AI를 '시연'에서 '운영'으로 옮길 때 무엇이 필요한지 보입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>영업이나 상담 역할로만 생각하기 (운영 코드를 직접 씁니다)</li><li>시연이 잘 되면 끝났다고 생각하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>일 한 건이 흘러가는 길</h3></div>
+<p class="keyline">맞는 문제 고르기에서 시작해, 고객이 혼자 돌릴 수 있게 되면 끝난다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">찾기</span><span class="d">며칠 함께 앉아 봄. 업무 지도</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">범위 정하기</span><span class="d">하나 고르기. 성공 기준 합의</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">만들고 재기</span><span class="d">작게, 평가셋과 함께</span></div></div><p class="vz-back">그 다음</p><div class="vz-flow"><div class="vz-node warn"><span class="nm">심사</span><span class="d">보안, 법무, 구매</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">시범</span><span class="d">몇 팀이 실제로 씀</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">넘기기</span><span class="d">고객이 운영. 방법을 정리</span></div></div><figcaption>그림: 한 건의 흐름. 여러 자료에 나온 단계를 하나로 이어 그린 것입니다.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>어디서</th><th>단계를 어떻게 말하나</th></tr></thead><tbody><tr><td class=nowrap data-h="어디서"><span class="chip acc">Anthropic</span> Staff FDE 공고</td><td data-h="단계를 어떻게 말하나">범위와 순서 정하기, 막힌 것 뚫기, <b>보안과 구매 관문을 미리 내다보기</b>, 고객이 운영할 수 있는 시스템을 넘기기까지 처음부터 끝까지 맡음</td></tr><tr><td class=nowrap data-h="어디서"><span class="chip acc">Anthropic</span> Frontier Academy</td><td data-h="단계를 어떻게 말하나">가상의 회사에서 첫 요청을 받아 맞는 문제를 고르고, 보안 심사를 거쳐 넘기기까지를 연습</td></tr><tr><td class=nowrap data-h="어디서"><span class="chip acc">Anthropic</span> AI 서비스 회사 발표</td><td data-h="단계를 어떻게 말하나">작은 팀이 고객과 붙어 효과가 큰 곳을 찾고, 맞춤 시스템을 만들고, 오래 지원</td></tr><tr><td class=nowrap data-h="어디서"><span class="chip warn">다른 곳</span> OpenAI의 FDE (2025-08 글)</td><td data-h="단계를 어떻게 말하나">며칠 현장에서 범위 잡기 → 평가 기준 합의와 검증 → 주 며칠 현장에서 만들어 전달</td></tr></tbody></table></div><div class="tablewrap stack-sm"><table><thead><tr><th>단계</th><th>끝났다고 할 수 있는 증거</th></tr></thead><tbody><tr><td class=nowrap data-h="단계">찾기</td><td data-h="끝났다고 할 수 있는 증거">업무 하나를 사람이 하는 그대로 적은 글과 걸리는 시간</td></tr><tr><td class=nowrap data-h="단계">범위</td><td data-h="끝났다고 할 수 있는 증거">하지 <b>않을</b> 일이 적힌 한 장, 숫자로 된 성공 기준</td></tr><tr><td class=nowrap data-h="단계">만들기</td><td data-h="끝났다고 할 수 있는 증거">실제 사례 20~50개로 만든 평가셋과 점수</td></tr><tr><td class=nowrap data-h="단계">심사</td><td data-h="끝났다고 할 수 있는 증거">자료가 어디로 가는지 그린 그림, 권한 목록, 승인 기록</td></tr><tr><td class=nowrap data-h="단계">시범</td><td data-h="끝났다고 할 수 있는 증거">전후 숫자, 안 쓰는 사람들의 이유</td></tr><tr><td class=nowrap data-h="단계">넘기기</td><td data-h="끝났다고 할 수 있는 증거">운영 방법, 알림, 되돌리는 법, 담당자 이름</td></tr></tbody></table></div><p class="small muted" style="margin:6px 0 0">둘째 표는 <span class="chip ">내 정리</span> 입니다. Anthropic의 공식 절차가 아닙니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>가장 비싼 실수는 엉뚱한 것을 잘 만드는 것입니다. 그래서 앞의 두 단계에 시간을 아끼지 않습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>고객이 말한 해결책('챗봇 만들어 주세요')을 그대로 받아 만들기</li><li>보안 심사를 다 만든 뒤에 시작하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>비슷한 이름의 역할들</h3></div>
+<p class="keyline">누가 운영 코드를 쓰고, 누가 계약과 범위를 쥐고, 누가 조언하나</p>
+<div class="tablewrap stack-sm wide-sm"><table><thead><tr><th>역할</th><th>중심이 되는 일</th><th>운영 코드</th><th>출장</th><th>읽은 날</th></tr></thead><tbody><tr><td data-h="역할"><b>FDE</b></td><td data-h="중심이 되는 일">고객 시스템 안에서 만들어 넘김</td><td data-h="운영 코드"><span class="chip good">직접 씀</span></td><td data-h="출장">미국 약 25%, 런던과 도쿄 25~50%</td><td data-h="읽은 날"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5302966008" target="_blank" rel="noopener">미국</a> 10/1 사본, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5423029008" target="_blank" rel="noopener">런던</a> 10/27 사본, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5497409008" target="_blank" rel="noopener">도쿄</a> 12/29</td></tr><tr><td data-h="역할"><b>Staff FDE</b></td><td data-h="중심이 되는 일">고객사의 기술 방향, 설계 검토, 임원과 대화</td><td data-h="운영 코드"><span class="chip good">직접 씀</span></td><td data-h="출장">약 25%</td><td data-h="읽은 날"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5449229008" target="_blank" rel="noopener">10/19 사본</a></td></tr><tr><td data-h="역할"><b>Applied AI Engineer</b></td><td data-h="중심이 되는 일">API로 제품을 만드는 회사의 기술 조언, 평가와 시제품</td><td data-h="운영 코드"><span class="chip warn">시제품 위주</span></td><td data-h="출장">가끔</td><td data-h="읽은 날"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5057647008" target="_blank" rel="noopener">사본, 날짜 모름</a></td></tr><tr><td data-h="역할"><b>Applied AI Architect</b></td><td data-h="중심이 되는 일">계약 전부터 큰 회사의 기술 조언. 설계, 평가 틀</td><td data-h="운영 코드"><span class="chip warn">Python에 익숙하면 됨</span></td><td data-h="출장">가끔</td><td data-h="읽은 날"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5476577008" target="_blank" rel="noopener">서울 공고 12/29</a></td></tr><tr><td data-h="역할"><b>Technical Deployment Lead</b></td><td data-h="중심이 되는 일">계약서 범위, 일정, 효과 측정, 임원 보고</td><td data-h="운영 코드"><span class="chip bad">안 씀</span></td><td data-h="출장">25~50%</td><td data-h="읽은 날"><a href="https://jobs.generalcatalyst.com/companies/anthropic/jobs/63169869-technical-deployment-lead" target="_blank" rel="noopener">사본, 날짜 모름</a></td></tr><tr><td data-h="역할"><b>FDE 관리자</b></td><td data-h="중심이 되는 일">사람을 뽑고 키움. 설계와 코드 검토, 방법 정리</td><td data-h="운영 코드"><span class="chip warn">검토</span></td><td data-h="출장">25~50%</td><td data-h="읽은 날"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5099753008" target="_blank" rel="noopener">10/21 사본</a></td></tr></tbody></table></div>
+<div class="body">
+<p><span class="chip acc">Anthropic</span> 표는 모두 Anthropic의 공고에서 가져왔습니다. '사본'은 공고가 바뀌었을 수 있다는 뜻입니다. 이름은 회사마다 다르게 쓰니 제목보다 <b>운영 코드를 쓰는지, 고객 자리에서 일하는지</b>를 보세요.</p><figure class="vz"><div class="vz-cols "><div class="vz-node soft"><span class="nm">컨설턴트</span><span class="d">무엇을 할지 권하고 떠남</span></div><div class="vz-node soft"><span class="nm">솔루션즈 아키텍트</span><span class="d">어떻게 할지 설계하고 시제품을 보여 줌</span></div><div class="vz-node hl"><span class="nm">FDE</span><span class="d">고객 환경에서 만들고, 돌아가게 하고, 넘김</span></div></div><figcaption>그림: 컨설턴트, 솔루션즈 아키텍트, FDE의 차이를 한 줄씩.</figcaption></figure><p class="small muted" style="margin:6px 0 0"><span class="chip warn">다른 곳</span> Pragmatic Engineer(2025-08-12)의 설명을 줄인 것입니다. 실제로는 서로 겹칩니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>같은 회사 안에서도 요구가 다릅니다. 어느 쪽의 능력을 기르고 싶은지에 따라 연습할 것도 달라집니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>제목에 'AI'와 '고객'이 있으면 다 같은 일이라고 보기</li><li>Applied AI Architect를 코딩 역할로 알고 준비하기 (계약 전 조언이 중심입니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>공고가 요구하는 능력과 이 사이트의 자리</h3></div>
+<p class="keyline">만들 줄 알고, 잴 줄 알고, 모르는 곳에서 물을 줄 안다</p>
+<figure class="vz"><div class="vz-cols "><div class="vz-node hl"><span class="nm">만들기</span><span class="d">Python, 운영 앱, 프롬프트, agent, MCP</span></div><div class="vz-node good"><span class="nm">재고 지키기</span><span class="d">평가 틀, 큰 규모 배포, 회사 IT와 보안</span></div><div class="vz-node vio"><span class="nm">사람과 일하기</span><span class="d">찾는 대화, 쉬운 설명, 애매함 견디기, 자존심 낮추기</span></div></div><figcaption>그림: 공고에서 되풀이해 나온 능력을 세 묶음으로.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm wide-sm"><table><thead><tr><th>공고의 요구</th><th>FDE 공통</th><th>이 사이트에서</th><th>보여 줄 증거의 예</th></tr></thead><tbody><tr><td data-h="공고의 요구">Python으로 운영 앱을 낸 경험</td><td data-h="FDE 공통">필수</td><td data-h="이 사이트에서"><a href="e3.html">E3</a>, <a href="a4.html">A4</a></td><td data-h="보여 줄 증거의 예">켜 두고 쓰는 앱 하나와 운영 기록</td></tr><tr><td data-h="공고의 요구">프롬프트, agent 개발</td><td data-h="FDE 공통">필수</td><td data-h="이 사이트에서"><a href="e1.html">E1</a>~<a href="e5.html">E5</a></td><td data-h="보여 줄 증거의 예">승인 칸이 있는 흐름 하나</td></tr><tr><td data-h="공고의 요구">평가 틀</td><td data-h="FDE 공통">필수</td><td data-h="이 사이트에서"><a href="w1.html">1주</a>~<a href="w6.html">6주</a></td><td data-h="보여 줄 증거의 예">실패를 읽고 만든 평가셋, 전후 점수</td></tr><tr><td data-h="공고의 요구">큰 규모로 배포</td><td data-h="FDE 공통">필수</td><td data-h="이 사이트에서"><a href="a3.html">A3</a>, <a href="a5.html">A5</a></td><td data-h="보여 줄 증거의 예">한도, 재시도, 비용, 알림을 설계한 글</td></tr><tr><td data-h="공고의 요구">MCP 서버, 하위 agent, 스킬</td><td data-h="FDE 공통">결과물로 꼽음</td><td data-h="이 사이트에서">아래 <a href="#p2">실습 2</a>, <a href="e2.html#l3">E2 레슨 3</a></td><td data-h="보여 줄 증거의 예">공개 자료로 만든 MCP 서버</td></tr><tr><td data-h="공고의 요구">고객 앞에서 기술을 다룬 경험</td><td data-h="FDE 공통">미국·런던 4년 이상, 도쿄는 햇수 없음</td><td data-h="이 사이트에서">아래 <a href="#p1">실습 1</a>, <a href="#p3">실습 3</a></td><td data-h="보여 줄 증거의 예">사내라도 다른 팀의 문제를 풀어 넘긴 이야기</td></tr><tr><td data-h="공고의 요구">회사 IT, 옛 시스템 잇기</td><td data-h="FDE 공통">있으면 좋음 (Staff는 필수에 가까움)</td><td data-h="이 사이트에서"><a href="a2.html">A2</a>, <a href="a4.html">A4</a></td><td data-h="보여 줄 증거의 예">권한과 망을 그린 그림</td></tr><tr><td data-h="공고의 요구">업종 경험</td><td data-h="FDE 공통">있으면 좋음. 금융, 의료 등. 도쿄 공고에는 제조도 있음</td><td data-h="이 사이트에서">따로 없음</td><td data-h="보여 줄 증거의 예">그 업종의 말로 쓴 사례</td></tr></tbody></table></div><p><span class="chip acc">Anthropic</span> Staff 공고에는 눈여겨볼 문장이 있습니다. agent를 운영에 올려 본 경험이 꼭 있어야 하는 것은 아니지만 운영 시스템을 만들고 돌린 깊은 경험은 있어야 하고, agent 경험은 <b>곁가지 프로젝트와 시제품도 쳐 준다</b>는 내용입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>공고는 '무엇을 할 줄 알아야 하나'를 회사가 직접 적은 목록입니다. 능력마다 <b>증거</b>를 하나씩 짝지어 두면 무엇을 연습할지 바로 정해집니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 줄을 다 채워야 한다고 생각하기 (Anthropic 공고는 다 맞지 않아도 지원하라고 적습니다)</li><li>도구 이름만 나열하고 결과를 적지 않기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>지금 어디서 뽑나, 한국은 어떤가</h3></div>
+<p class="keyline">2026년 12월 29일 목록에 서울 FDE는 없고, 서울에는 Applied AI Architect 계열이 있다</p>
+<figure class="vz"><div class="vz-cols four"><div class="vz-node hl"><span class="nm">미국</span><span class="d">뉴욕, 샌프란시스코, 시애틀<br>FDE, Staff FDE, 생명과학 Staff FDE</span></div><div class="vz-node hl"><span class="nm">유럽</span><span class="d">런던, 파리, 뮌헨<br>FDE</span></div><div class="vz-node hl"><span class="nm">일본</span><span class="d">도쿄<br>FDE</span></div><div class="vz-node warn"><span class="nm">한국</span><span class="d">서울<br>FDE 공고 <b>없음</b></span></div></div><figcaption>그림: Anthropic 채용 목록에서 제목에 'Forward Deployed Engineer'가 있는 일자리의 지역 (2026-12-29에 직접 열어 확인).</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>서울에 있는 Applied AI 공고 4개</th><th>한 줄</th></tr></thead><tbody><tr><td data-h="서울에 있는 Applied AI 공고 4개"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5476577008" target="_blank" rel="noopener">Applied AI Architect</a></td><td data-h="한 줄">큰 회사의 기술 조언, 설계, 평가 틀. <b>유창한 한국어와 업무 수준 영어</b>. 5년 이상이면 좋음</td></tr><tr><td data-h="서울에 있는 Applied AI 공고 4개"><a href="https://job-boards.greenhouse.io/anthropic/jobs/5432554008" target="_blank" rel="noopener">Applied AI Architects, Partner</a></td><td data-h="한 줄">시스템 통합 회사와 클라우드 회사의 기술 팀을 도움. 5년 이상, 한국어와 영어 유창 (본문은 투자사 채용 게시판에서 읽음)</td></tr><tr><td data-h="서울에 있는 Applied AI 공고 4개">Applied AI Architect, Cyber</td><td data-h="한 줄">보안 분야. 본문은 읽지 못함</td></tr><tr><td data-h="서울에 있는 Applied AI 공고 4개">Manager, Applied AI Architect</td><td data-h="한 줄">관리자. 본문은 읽지 못함</td></tr></tbody></table></div><ul class="plain"><li><span class="chip acc">Anthropic</span> Anthropic 서울 사무소는 2026년 6월 17일에 문을 열었습니다.</li><li><span class="chip acc">Anthropic</span> 도쿄 FDE 공고는 <b>유창한 일본어와 업무 수준 영어</b>를 요구하고, 현지 고객과 일본어로 일하며 전 세계 팀에는 영어로 나눈다고 적습니다. 다른 나라에 자리가 생길 때 언어 요구를 짐작하는 참고는 되지만, 서울에 생긴다는 뜻은 아닙니다.</li><li><span class="chip acc">Anthropic</span> 공고에 적힌 연봉은 미국 28만~32만 달러, 런던 22만 5천~25만 5천 파운드입니다. 도쿄와 서울 공고에는 없습니다.</li></ul><div class="term"><b>빨리 낡는 정보</b> · 다른 조사 글은 10월 12일에 FDE 개인 자리가 런던, 파리, 뮌헨뿐이라고 적었는데, 12월 29일에는 미국과 도쿄도 있습니다. 볼 때마다 <a href="https://www.anthropic.com/careers/jobs" target="_blank" rel="noopener">공식 목록</a>에서 다시 확인하세요.</div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>한국에 FDE라는 제목이 없다고 그 일이 없는 것은 아닙니다. 사내 AI 담당, 시스템 통합 회사, AI 스타트업에서 다른 이름으로 하고 있을 수 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>채용 정보 모음 글의 숫자를 날짜 없이 믿기</li><li>한국어로 된 공고 요약을 보고 한국 근무로 오해하기 (번역만 된 외국 공고가 있습니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l6" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 6</span><h3>뽑는 절차: 공식으로 확인되는 것과 전해지는 것</h3></div>
+<p class="keyline">Anthropic은 원칙을 밝히지만 FDE만의 단계는 밝히지 않는다</p>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node good"><span class="ko">확인됨</span><span class="nm">Anthropic이 밝힌 것</span><span class="d">면접은 Google Meet로 함<br>기술 직무는 Colab, CodeSignal 같은 도구로 실시간 코딩. <b>찾아봐도 됨</b><br>과제와 실시간 면접은 따로 허락이 없으면 AI 없이<br>지원서의 'Why Anthropic?'은 200~400단어 권장<br>떨어지면 12개월 뒤 다시 지원 가능</span></div><div class="vz-node warn"><span class="ko">확인 안 됨</span><span class="nm">다른 곳이 전하는 것</span><span class="d">인사 담당 통화 → 실무형 과제 → 코딩 → 관리자 면접 → 고객 상황 설계 → 가치관 면접<br>글마다 순서와 개수가 다름<br>'정해진 횟수를 확인할 근거가 없다'고 적은 곳도 있음</span></div></div><figcaption>그림: 출처를 나눠 본 모습.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><span class="chip acc">Anthropic</span> <b>AI 쓰는 법</b>이 단계마다 적혀 있습니다. 지원서는 초안을 스스로 쓰고 다듬는 데 쓰기, 준비할 때는 마음껏, 과제와 면접에서는 허락이 있을 때만. 2025년 7월 10일 판입니다.</li><li><span class="chip acc">Anthropic</span> 눈에 띄는 곳에 두라고 권한 것: 스스로 한 연구, 생각이 담긴 블로그 글, 오픈소스 기여. 학벌보다 할 수 있는 것을 본다고 합니다.</li><li><span class="chip acc">Anthropic</span> 채용 담당자는 @anthropic.com 주소로만 연락하고, 돈이나 은행 정보를 묻지 않습니다.</li></ul><p><span class="chip warn">다른 곳</span> FDE 면접에서 흔하다고 전해지는 문제는 세 가지입니다. <b>문제 쪼개기</b>(애매한 고객 문제를 묻고, 가정하고, 작은 것부터), <b>실무 코딩</b>(지저분한 자료, 호출 한도, 작은 도구), <b>고객 역할극</b>. 아래 실습 세 개가 이 셋에 하나씩 맞춰져 있습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>준비할 때 가장 흔한 낭비는 확인되지 않은 '기출'에 매달리는 것입니다. 세 가지 능력은 어느 회사의 면접이든, 지금 하는 일에서도 쓰입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>면접 후기 하나를 공식 절차로 믿기</li><li>코딩만 준비하고 문제를 묻는 연습을 하지 않기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls6"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l7" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 7</span><h3>이름은 같고 뜻은 다른 것: 교육과 자격</h3></div>
+<p class="keyline">Claude Frontier Academy의 'FDE'는 Anthropic 직원이 아니라 고객사와 파트너사의 기술자다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">회사가 추천</span><span class="d">맡을 과제를 정해서 옴</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">4일 집중</span><span class="d">3일은 가상 회사 과제, 하루는 채점</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">12주</span><span class="d">자기 회사에서 진짜 과제를 이끎</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">마지막 평가</span><span class="d">통과하면 배지</span></div></div><figcaption>그림: Frontier Deployed Engineer Residency의 순서.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><span class="chip acc">Anthropic</span> 2026년 10월 2일 발표. 1억 달러를 들여 2027년 말까지 1만 명을 가르치는 것이 목표입니다.</li><li><span class="chip acc">Anthropic</span> <b>개인 신청이 아니라 회사 추천</b>입니다. 샌프란시스코, 뉴욕, 런던에서 시작했고 한국 일정은 안내에서 찾지 못했습니다.</li><li><span class="chip acc">Anthropic</span> 뽑는 기준: 직접 만드는 개발자, 탄탄한 기본, LLM으로 만든 기록, <b>다른 사람이 AI를 쓰게 도운 경험</b>. agent를 만들어 본 경험은 없어도 됩니다.</li><li><span class="chip acc">Anthropic</span> 누구나 볼 수 있는 Claude Academy는 따로 있습니다. 파트너사용 자격시험(Claude Certified Architect)은 파트너 회사가 대상입니다.</li></ul><figure class="vz"><ol class="vz-tl"><li class=""><span class="when">1~2주</span><span class="what">업무 하나를 고르고 사람이 하는 그대로 적기. 시간 재기</span></li><li class=""><span class="when">3~4주</span><span class="what">성공 기준과 평가셋 20건. 가장 작은 판</span></li><li class="vio"><span class="when">5~8주</span><span class="what">만들고, 매주 같은 문제로 재기. 보안 질문에 미리 답 쓰기</span></li><li class="warn"><span class="when">9~10주</span><span class="what">두세 명이 써 보기. 안 쓰는 까닭 듣기</span></li><li class="good"><span class="when">11~12주</span><span class="what">넘겨주는 문서, 전후 숫자, 5분 설명</span></li></ol><figcaption>그림: 혼자 따라 해 볼 수 있는 12주. Residency의 뼈대를 개인용으로 줄인 것입니다.</figcaption></figure><p class="small muted" style="margin:6px 0 0">12주 계획은 <span class="chip ">내 정리</span> 입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>배지가 없어도 구조는 가져올 수 있습니다. 맞는 문제 고르기, 심사, 넘기기를 한 번 끝까지 해 본 이야기가 가장 강한 증거입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>교육 과정의 FDE와 채용 공고의 FDE를 같은 것으로 읽기</li><li>과정을 듣는 것으로 끝내고 넘겨준 결과물을 남기지 않기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="fde:ls7"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습 1. 무엇부터 만들지, 갈지 말지</h3>
+<p class="muted" style="margin:0">가상 고객의 후보 업무 8개에서 먼저 할 셋을 고르고, 시범 60건의 결과로 어디까지 열지 정합니다. '문제 쪼개기'의 숫자 쪽 연습입니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">후보 8개, 시범 60건</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">시간 계산, 막힌 이유, 기준과 견주기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">먼저 할 셋, 열 범위</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/fde_usecases.json" target="_blank" rel="noopener"><code>data/fde_usecases.json</code></a><span class="muted small">가상 고객의 후보 업무와 조건</span><a class="fl" href="data/fde_usecases.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">[
+ {
+  &quot;id&quot;: &quot;u1&quot;,
+  &quot;title&quot;: &quot;사양서에서 값 찾아 답하기&quot;,
+  &quot;cases_per_month&quot;: 900,
+  &quot;minutes_per_case&quot;: 12,
+  &quot;share&quot;: 0.7,
+  &quot;data&quot;: &quot;있음&quot;,
+  &quot;checkable&quot;: true,
+  &quot;harm&quot;: &quot;낮음&quot;,
+  &quot;security&quot;: &quot;승인&quot;,
+  &quot;owner&quot;: &quot;품질팀&quot;
+ },
+ {
+… 모두 98줄</pre></div></details></li><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/fde_pilot.csv" target="_blank" rel="noopener"><code>data/fde_pilot.csv</code></a><span class="muted small">시범 사용 기록 60건</span><a class="fl" href="data/fde_pilot.csv" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">case,segment,correct,critical,before_min,after_min,used
+p01,기존,1,0,12,4,1
+p02,기존,1,0,12,5,1
+p03,신형,1,0,12,3,1
+p04,기존,1,0,12,4,1
+p05,기존,1,0,12,5,1
+p06,신형,0,0,12,3,1
+p07,기존,1,0,12,4,1
+p08,기존,1,0,12,12,0
+p09,신형,1,0,12,3,1
+p10,기존,1,0,12,4,1
+p11,기존,1,0,12,5,1
+p12,신형,1,0,12,3,1
+p13,기존,1,0,12,4,1
+… 모두 61줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="fde:pr1"><span class="sn">1</span><span class="st"><b>TODO 1~3</b>으로 줄일 시간과 막힌 이유를 구하고 셋을 고르기. 줄일 시간이 두 번째로 큰 만능 챗봇이 왜 빠지는지 봅니다.</span></label></li><li><label><input type="checkbox" data-key="fde:pr2"><span class="sn">2</span><span class="st"><b>TODO 4, 5</b>로 시범 결과를 기준과 견주기.</span></label></li><li><label><input type="checkbox" data-key="fde:pr3"><span class="sn">3</span><span class="st">전체, 기존 모델, 신형 모델을 나눠 보고 고객에게 보낼 결론을 두 문장으로 쓰기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/fde_scope.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/fde_scope.py" target="_blank" rel="noopener"><code>practice/fde_scope.py</code></a> · <a href="practice/fde_scope.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FDE 실습 1: 무엇부터 만들지 고르고, 시범 결과로 갈지 말지 정하기.
+고객사 이름, 업무, 숫자는 모두 지어낸 것입니다 (시작 코드).
+실행: python practice/fde_scope.py
+&quot;&quot;&quot;
+import csv
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+USECASES = json.loads((DATA / &quot;fde_usecases.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+with open(DATA / &quot;fde_pilot.csv&quot;, encoding=&quot;utf-8&quot;) as f:
+    PILOT = [{k: (v if k in (&quot;case&quot;, &quot;segment&quot;) else int(v)) for k, v in r.items()} for r in csv.DictReader(f)]
+# 시범을 시작하기 전에 고객과 합의했다고 치는 기준
+CRITERIA = {&quot;correct&quot;: 0.85, &quot;critical&quot;: 0, &quot;used&quot;: 0.7, &quot;saved_min&quot;: 5}
+
+
+def hours(u):
+    &quot;&quot;&quot;TODO 1: 한 달에 줄일 수 있는 시간. 건수 x 분 x 맡길 수 있는 비율(share) / 60, 소수 첫째 자리까지&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def blockers(u):
+    &quot;&quot;&quot;TODO 2: 지금 시작하면 안 되는 이유 목록. 순서대로
+    data 가 &quot;있음&quot;이 아니면 &quot;자료&quot;, checkable 이 False 면 &quot;정답 확인 불가&quot;, harm 이 &quot;높음&quot;이면 &quot;틀리면 위험&quot;,
+    security 가 &quot;승인&quot;이 아니면 &quot;보안 심사&quot;, owner 가 없으면 &quot;담당자 없음&quot; &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def shortlist(usecases, n=3):
+    &quot;&quot;&quot;TODO 3: 막힌 이유가 없는 것만, 줄일 시간이 큰 순서로 n 개의 id&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def measure(rows):
+    &quot;&quot;&quot;TODO 4: {&quot;n&quot;, &quot;correct&quot;(비율), &quot;critical&quot;(건수), &quot;used&quot;(비율), &quot;saved_min&quot;(쓴 건의 before-after 평균)}. 비율과 평균은 소수 셋째 자리까지&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def missed(m):
+    &quot;&quot;&quot;TODO 5: 기준에 못 미친 항목 이름 목록 (CRITERIA 순서). critical 은 기준보다 크면, 나머지는 기준보다 작으면 못 미친 것&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 5&quot;)
+
+
+def check():
+    seg = lambda s: [r for r in PILOT if r[&quot;segment&quot;] == s]
+    try:
+        h = {u[&quot;id&quot;]: hours(u) for u in USECASES}
+        b = {u[&quot;id&quot;]: blockers(u) for u in USECASES}
+        top = shortlist(USECASES)
+        m, old, new = measure(PILOT), measure(seg(&quot;기존&quot;)), measure(seg(&quot;신형&quot;))
+        miss = [missed(x) for x in (m, old, new)]
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;줄일 시간: u1 126.0, u7 125.0&quot;, (h[&quot;u1&quot;], h[&quot;u7&quot;]) == (126.0, 125.0)),
+        (&quot;만능 챗봇은 막힌 이유가 4개&quot;, b[&quot;u7&quot;] == [&quot;자료&quot;, &quot;정답 확인 불가&quot;, &quot;보안 심사&quot;, &quot;담당자 없음&quot;]),
+        (&quot;자동 발주는 위험과 보안 심사&quot;, b[&quot;u3&quot;] == [&quot;틀리면 위험&quot;, &quot;보안 심사&quot;]),
+        (&quot;먼저 할 셋: u1, u4, u8&quot;, top == [&quot;u1&quot;, &quot;u4&quot;, &quot;u8&quot;]),
+        (&quot;전체 정답률 0.883, 쓴 비율 0.883&quot;, (m[&quot;correct&quot;], m[&quot;used&quot;]) == (0.883, 0.883)),
+        (&quot;전체는 위험한 실수 때문에 기준 미달&quot;, miss[0] == [&quot;critical&quot;]),
+        (&quot;기존 모델만 보면 기준 통과&quot;, miss[1] == [] and old[&quot;correct&quot;] == 0.975),
+        (&quot;신형은 정답률과 위험한 실수 둘 다 미달&quot;, miss[2] == [&quot;correct&quot;, &quot;critical&quot;] and new[&quot;correct&quot;] == 0.7),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: 이 결과로 고객에게 보낼 결론을 두 문장으로 써 보세요. (범위를 나누는 것도 답입니다)&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 8줄이 모두 <b>통과</b></li><li>먼저 할 셋: u1, u4, u8</li><li>기존 모델은 통과, 신형은 정답률과 위험한 실수가 미달</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>전체 평균만 보면 '정답 88%인데 위험한 실수 1건'이라 전부 멈추기 쉽습니다. 나눠 보면 기존 모델은 바로 열 수 있습니다. 평균 뒤에 숨은 무리를 찾는 것이 현장에서 가장 자주 쓰는 기술입니다.</p><p>줄일 시간은 <b>고르는 순서</b>일 뿐입니다. 막힌 이유가 풀리면 순서도 바뀝니다. 보안 심사는 오늘 신청해 두면 다음 달의 후보가 됩니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/fde_scope.py" target="_blank" rel="noopener"><code>solutions/fde_scope.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FDE 실습 1: 무엇부터 만들지 고르고, 시범 결과로 갈지 말지 정하기.
+고객사 이름, 업무, 숫자는 모두 지어낸 것입니다 (풀이).
+실행: python solutions/fde_scope.py
+&quot;&quot;&quot;
+import csv
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+USECASES = json.loads((DATA / &quot;fde_usecases.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+with open(DATA / &quot;fde_pilot.csv&quot;, encoding=&quot;utf-8&quot;) as f:
+    PILOT = [{k: (v if k in (&quot;case&quot;, &quot;segment&quot;) else int(v)) for k, v in r.items()} for r in csv.DictReader(f)]
+# 시범을 시작하기 전에 고객과 합의했다고 치는 기준
+CRITERIA = {&quot;correct&quot;: 0.85, &quot;critical&quot;: 0, &quot;used&quot;: 0.7, &quot;saved_min&quot;: 5}
+
+
+def hours(u):
+    &quot;&quot;&quot;한 달에 줄일 수 있는 시간. 건수 x 분 x 맡길 수 있는 비율(share) / 60, 소수 첫째 자리까지&quot;&quot;&quot;
+    return round(u[&quot;cases_per_month&quot;] * u[&quot;minutes_per_case&quot;] * u[&quot;share&quot;] / 60, 1)
+
+
+def blockers(u):
+    &quot;&quot;&quot;지금 시작하면 안 되는 이유 목록. 순서대로
+    data 가 &quot;있음&quot;이 아니면 &quot;자료&quot;, checkable 이 False 면 &quot;정답 확인 불가&quot;, harm 이 &quot;높음&quot;이면 &quot;틀리면 위험&quot;,
+    security 가 &quot;승인&quot;이 아니면 &quot;보안 심사&quot;, owner 가 없으면 &quot;담당자 없음&quot; &quot;&quot;&quot;
+    out = []
+    if u[&quot;data&quot;] != &quot;있음&quot;:
+        out.append(&quot;자료&quot;)
+    if not u[&quot;checkable&quot;]:
+        out.append(&quot;정답 확인 불가&quot;)
+    if u[&quot;harm&quot;] == &quot;높음&quot;:
+        out.append(&quot;틀리면 위험&quot;)
+    if u[&quot;security&quot;] != &quot;승인&quot;:
+        out.append(&quot;보안 심사&quot;)
+    if not u[&quot;owner&quot;]:
+        out.append(&quot;담당자 없음&quot;)
+    return out
+
+
+def shortlist(usecases, n=3):
+    &quot;&quot;&quot;막힌 이유가 없는 것만, 줄일 시간이 큰 순서로 n 개의 id&quot;&quot;&quot;
+    ok = [u for u in usecases if not blockers(u)]
+    return [u[&quot;id&quot;] for u in sorted(ok, key=hours, reverse=True)[:n]]
+
+
+def measure(rows):
+    &quot;&quot;&quot;{&quot;n&quot;, &quot;correct&quot;(비율), &quot;critical&quot;(건수), &quot;used&quot;(비율), &quot;saved_min&quot;(쓴 건의 before-after 평균)}. 비율과 평균은 소수 셋째 자리까지&quot;&quot;&quot;
+    used = [r for r in rows if r[&quot;used&quot;]]
+    return {&quot;n&quot;: len(rows), &quot;correct&quot;: round(sum(r[&quot;correct&quot;] for r in rows) / len(rows), 3),
+            &quot;critical&quot;: sum(r[&quot;critical&quot;] for r in rows), &quot;used&quot;: round(len(used) / len(rows), 3),
+            &quot;saved_min&quot;: round(sum(r[&quot;before_min&quot;] - r[&quot;after_min&quot;] for r in used) / len(used), 3)}
+
+
+def missed(m):
+    &quot;&quot;&quot;기준에 못 미친 항목 이름 목록 (CRITERIA 순서). critical 은 기준보다 크면, 나머지는 기준보다 작으면 못 미친 것&quot;&quot;&quot;
+    return [k for k, v in CRITERIA.items() if (m[k] &gt; v if k == &quot;critical&quot; else m[k] &lt; v)]
+
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;한 달에 줄일 시간 | 막힌 이유&quot;)
+    for u in sorted(USECASES, key=hours, reverse=True):
+        print(f&quot;{hours(u):&gt;7} 시간  {u[&#x27;id&#x27;]} {u[&#x27;title&#x27;]}: {&#x27;, &#x27;.join(blockers(u)) or &#x27;바로 시작 가능&#x27;}&quot;)
+    print(&quot;\n먼저 할 셋:&quot;, &quot;, &quot;.join(shortlist(USECASES)))
+    print(&quot;\n시범 결과 (기준: 정답 85% 이상, 위험한 실수 0건, 쓴 비율 70% 이상, 건당 5분 이상 절약)&quot;)
+    for name, rows in ((&quot;전체&quot;, PILOT), (&quot;기존 모델&quot;, [r for r in PILOT if r[&quot;segment&quot;] == &quot;기존&quot;]), (&quot;신형 모델&quot;, [r for r in PILOT if r[&quot;segment&quot;] == &quot;신형&quot;])):
+        m = measure(rows)
+        print(f&quot;{name}: {m[&#x27;n&#x27;]}건, 정답 {m[&#x27;correct&#x27;]:.1%}, 위험한 실수 {m[&#x27;critical&#x27;]}건, 쓴 비율 {m[&#x27;used&#x27;]:.1%}, 건당 {m[&#x27;saved_min&#x27;]:.1f}분 절약 -&gt; {&#x27;통과&#x27; if not missed(m) else &#x27;미달: &#x27; + &#x27;, &#x27;.join(missed(m))}&quot;)
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">한 달에 줄일 시간 | 막힌 이유
+  126.0 시간  u1 사양서에서 값 찾아 답하기: 바로 시작 가능
+  125.0 시간  u7 전 직원용 만능 챗봇: 자료, 정답 확인 불가, 보안 심사, 담당자 없음
+  120.0 시간  u4 시험 보고서 초안 쓰기: 바로 시작 가능
+  112.0 시간  u8 서비스 기사 교체 부품 안내: 바로 시작 가능
+   96.0 시간  u2 고객 불만 메일 분류: 바로 시작 가능
+   96.0 시간  u6 도면 변경 영향 찾기: 자료, 보안 심사
+   75.0 시간  u3 부품 자동 발주: 틀리면 위험, 보안 심사
+   75.0 시간  u5 회의록 요약: 정답 확인 불가
+
+먼저 할 셋: u1, u4, u8
+
+시범 결과 (기준: 정답 85% 이상, 위험한 실수 0건, 쓴 비율 70% 이상, 건당 5분 이상 절약)
+전체: 60건, 정답 88.3%, 위험한 실수 1건, 쓴 비율 88.3%, 건당 8.0분 절약 -&gt; 미달: critical
+기존 모델: 40건, 정답 97.5%, 위험한 실수 0건, 쓴 비율 87.5%, 건당 7.5분 절약 -&gt; 통과
+신형 모델: 20건, 정답 70.0%, 위험한 실수 1건, 쓴 비율 90.0%, 건당 9.0분 절약 -&gt; 미달: correct, critical</pre>
+</div></details>
+</section>
+<section class="task" id="p2">
+<h3>실습 2. MCP 서버를 규격대로 만들기</h3>
+<p class="muted" style="margin:0">공고가 결과물로 꼽은 MCP 서버를 가장 작은 모양으로 직접 만듭니다. 2026년 7월 28일 판은 연결 인사(<code>initialize</code>)가 없어지고 요청마다 판 번호를 싣는 등 크게 바뀌었습니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이를 돌리고 공식 SDK로도 붙여 봄</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">가짜 사양표</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">소개, 도구 목록, 도구 부르기, 오류</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">진짜로 붙는 서버</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/fde_specs.json" target="_blank" rel="noopener"><code>data/fde_specs.json</code></a><span class="muted small">가상 모델 3개의 사양</span><a class="fl" href="data/fde_specs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;AP-100&quot;: {
+  &quot;CADR&quot;: &quot;210 m3/h&quot;,
+  &quot;소음&quot;: &quot;46 dB&quot;
+ },
+ &quot;AP-300&quot;: {
+  &quot;CADR&quot;: &quot;350 m3/h&quot;,
+  &quot;소음&quot;: &quot;49 dB&quot;,
+  &quot;무게&quot;: &quot;7.8 kg&quot;
+ },
+ &quot;AP-500&quot;: {
+  &quot;CADR&quot;: &quot;500 m3/h&quot;,
+  &quot;소음&quot;: &quot;52 dB&quot;,
+  &quot;소비전력&quot;: &quot;55 W&quot;
+… 모두 16줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="fde:pr4"><span class="sn">1</span><span class="st"><b>TODO 1, 2</b>로 성공 답과 규격 오류의 모양 만들기.</span></label></li><li><label><input type="checkbox" data-key="fde:pr5"><span class="sn">2</span><span class="st"><b>TODO 3</b>으로 도구 만들기. 없는 이름이면 <b>있는 이름</b>을 알려 줍니다.</span></label></li><li><label><input type="checkbox" data-key="fde:pr6"><span class="sn">3</span><span class="st"><b>TODO 4</b>로 요청 나누기. 판이 다르면 지원하는 판을 알려 줍니다.</span></label></li><li><label><input type="checkbox" data-key="fde:pr7"><span class="sn">4</span><span class="st">규격 오류(<code>error</code>)와 도구 안의 오류(<code>isError</code>)를 언제 쓰는지 한 줄로 적기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/fde_mcp_server.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/fde_mcp_server.py" target="_blank" rel="noopener"><code>practice/fde_mcp_server.py</code></a> · <a href="practice/fde_mcp_server.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FDE 실습 2: MCP 서버를 규격대로 직접 만들기 (2026-07-28 판, stdio, 표준 라이브러리만).
+실제 일에서는 공식 SDK 를 씁니다. 여기서는 오가는 글이 어떤 모양인지 보는 것이 목적입니다 (시작 코드).
+실행: python practice/fde_mcp_server.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import subprocess
+import sys
+
+SPECS = json.loads((pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot; / &quot;fde_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+VERSION = &quot;2026-07-28&quot;
+V = &quot;io.modelcontextprotocol/&quot;  # _meta 안의 정해진 앞말
+INFO = {V + &quot;serverInfo&quot;: {&quot;name&quot;: &quot;fake-spec-server&quot;, &quot;version&quot;: &quot;0.1.0&quot;}}
+CACHE = {&quot;ttlMs&quot;: 300000, &quot;cacheScope&quot;: &quot;public&quot;}
+TOOLS = [{
+    &quot;name&quot;: &quot;spec_get_value&quot;,
+    &quot;description&quot;: &quot;공기청정기(가짜) 한 모델의 사양 값 하나를 찾습니다. 모델 이름과 항목을 알 때 쓰세요. 여러 모델 비교는 모델마다 한 번씩 부릅니다.&quot;,
+    &quot;inputSchema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;model&quot;, &quot;field&quot;], &quot;properties&quot;: {
+        &quot;model&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;모델 이름. 예: AP-300&quot;},
+        &quot;field&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;항목 이름. 예: 소음, CADR, 무게&quot;}}},
+    &quot;annotations&quot;: {&quot;readOnlyHint&quot;: True},
+}]
+
+
+def reply(msg, result):
+    &quot;&quot;&quot;TODO 1: 성공 답. {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 요청의 id, &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, ...result, &quot;_meta&quot;: INFO}}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def fail(msg, code, message, data=None):
+    &quot;&quot;&quot;TODO 2: 규격 오류. {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 요청의 id, &quot;error&quot;: {&quot;code&quot;, &quot;message&quot;}}. data 가 있으면 error 안에 같이&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def call_spec(args):
+    &quot;&quot;&quot;TODO 3: 도구 결과. 찾으면 {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;AP-300 소음: 49 dB&quot;}], &quot;isError&quot;: False}
+    모델이나 항목이 없으면 isError True 로, 있는 이름들을 알려 주기: &quot;&#x27;AP-900&#x27; 모델이 없습니다. 있는 모델: AP-100, AP-300, AP-500&quot;
+    / &quot;&#x27;색상&#x27; 항목이 없습니다. AP-300 에 있는 항목: CADR, 소음, 무게&quot; &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def handle(msg):
+    &quot;&quot;&quot;TODO 4: 요청 하나를 받아 답 하나를. id 가 없는 알림이면 None. 순서대로
+    1) _meta 의 V + &quot;protocolVersion&quot; 이 VERSION 이 아니면 fail(-32022, &quot;Unsupported protocol version&quot;, {&quot;supported&quot;: [VERSION], &quot;requested&quot;: 온 값})
+    2) server/discover -&gt; reply 에 {&quot;supportedVersions&quot;: [VERSION], &quot;capabilities&quot;: {&quot;tools&quot;: {}}, ...CACHE}
+    3) tools/list -&gt; {&quot;tools&quot;: TOOLS, ...CACHE}   4) tools/call -&gt; 이름이 맞으면 call_spec, 아니면 fail(-32602, &quot;Unknown tool: 이름&quot;)
+    5) 그 밖의 method -&gt; fail(-32601, &quot;Method not found&quot;)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def serve():
+    &quot;&quot;&quot;한 줄에 요청 하나. 답 말고는 stdout 에 아무것도 쓰지 않습니다 (기록은 stderr 로)&quot;&quot;&quot;
+    sys.stdin.reconfigure(encoding=&quot;utf-8&quot;)
+    sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)
+    for line in sys.stdin:
+        if line.strip():
+            out = handle(json.loads(line))
+            if out is not None:
+                print(json.dumps(out, ensure_ascii=False), flush=True)
+
+
+def ask(n, method, version=VERSION, **params):
+    &quot;&quot;&quot;연습용 요청 하나를 만듦&quot;&quot;&quot;
+    meta = {V + &quot;protocolVersion&quot;: version, V + &quot;clientInfo&quot;: {&quot;name&quot;: &quot;practice&quot;, &quot;version&quot;: &quot;0&quot;}, V + &quot;clientCapabilities&quot;: {}}
+    return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: n, &quot;method&quot;: method, &quot;params&quot;: {**params, &quot;_meta&quot;: meta}}
+
+
+def check():
+    call = lambda n, **a: handle(ask(n, &quot;tools/call&quot;, name=&quot;spec_get_value&quot;, arguments=a))
+    try:
+        reply({&quot;id&quot;: 0}, {}), fail({&quot;id&quot;: 0}, 0, &quot;&quot;), call_spec({})
+        disc, lst = handle(ask(1, &quot;server/discover&quot;)), handle(ask(2, &quot;tools/list&quot;))
+        good, no_model, no_field = call(3, model=&quot;AP-300&quot;, field=&quot;소음&quot;), call(4, model=&quot;AP-900&quot;, field=&quot;소음&quot;), call(5, model=&quot;AP-300&quot;, field=&quot;색상&quot;)
+        old = handle(ask(6, &quot;tools/list&quot;, version=&quot;2025-11-25&quot;))
+        unknown, method = handle(ask(7, &quot;tools/call&quot;, name=&quot;delete_all&quot;, arguments={})), handle(ask(8, &quot;ping&quot;))
+        note = handle({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;method&quot;: &quot;notifications/cancelled&quot;, &quot;params&quot;: {}})
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    text = lambda r: r[&quot;result&quot;][&quot;content&quot;][0][&quot;text&quot;]
+    tests = [
+        (&quot;discover: 지원 판과 이름을 알려 줌&quot;, disc[&quot;result&quot;][&quot;supportedVersions&quot;] == [VERSION] and V + &quot;serverInfo&quot; in disc[&quot;result&quot;][&quot;_meta&quot;]),
+        (&quot;list: 도구 1개, 캐시 시간 포함&quot;, len(lst[&quot;result&quot;][&quot;tools&quot;]) == 1 and lst[&quot;result&quot;][&quot;ttlMs&quot;] == 300000),
+        (&quot;모든 성공 답에 resultType&quot;, all(r[&quot;result&quot;][&quot;resultType&quot;] == &quot;complete&quot; for r in (disc, lst, good))),
+        (&quot;call: AP-300 소음 49 dB&quot;, text(good) == &quot;AP-300 소음: 49 dB&quot; and good[&quot;result&quot;][&quot;isError&quot;] is False),
+        (&quot;없는 모델: 도구 결과 안의 오류, 있는 이름 안내&quot;, no_model[&quot;result&quot;][&quot;isError&quot;] and &quot;AP-100, AP-300, AP-500&quot; in text(no_model)),
+        (&quot;없는 항목도 같은 방식&quot;, no_field[&quot;result&quot;][&quot;isError&quot;] and &quot;CADR, 소음, 무게&quot; in text(no_field)),
+        (&quot;옛 판은 -32022 와 지원 목록&quot;, old[&quot;error&quot;][&quot;code&quot;] == -32022 and old[&quot;error&quot;][&quot;data&quot;][&quot;supported&quot;] == [VERSION]),
+        (&quot;없는 도구 -32602, 없는 method -32601&quot;, (unknown[&quot;error&quot;][&quot;code&quot;], method[&quot;error&quot;][&quot;code&quot;]) == (-32602, -32601)),
+        (&quot;알림에는 답하지 않음&quot;, note is None),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n다음: python practice/fde_mcp_server.py --serve 로 띄우면 진짜 서버로 돕니다 (한 줄에 요청 하나).&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    serve() if &quot;--serve&quot; in sys.argv else check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 9줄이 모두 <b>통과</b></li><li><code>--serve</code>로 띄우고 한 줄씩 물어도 같은 답</li></ul></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">server/discover</span><span class="d">무엇을 할 줄 아니?</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">tools/list</span><span class="d">도구 이름, 설명, 받는 값</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">tools/call</span><span class="d">이름과 값</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">답</span><span class="d">글과 isError</span></div></div><figcaption>그림: 오가는 글. 요청마다 판 번호가 실려 있어 서버가 앞의 대화를 기억할 필요가 없습니다.</figcaption></figure>
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>도구 안의 오류는 모델이 읽고 고쳐 부르라고 <code>result</code>에 넣습니다. 규격 오류는 부르는 프로그램이 처리할 일입니다. 둘을 섞으면 모델이 고칠 기회를 잃습니다.</p><p>이 풀이 서버에 공식 Python SDK(mcp 2.4.1)의 클라이언트를 붙여, 목록 보기와 도구 부르기가 되는 것을 확인했습니다. 실제 일에서는 SDK로 만드세요. 인증, 긴 작업, 원격 연결까지 챙겨 줍니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/fde_mcp_server.py" target="_blank" rel="noopener"><code>solutions/fde_mcp_server.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FDE 실습 2: MCP 서버를 규격대로 직접 만들기 (2026-07-28 판, stdio, 표준 라이브러리만).
+실제 일에서는 공식 SDK 를 씁니다. 여기서는 오가는 글이 어떤 모양인지 보는 것이 목적입니다 (풀이).
+실행: python solutions/fde_mcp_server.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import subprocess
+import sys
+
+SPECS = json.loads((pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot; / &quot;fde_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+VERSION = &quot;2026-07-28&quot;
+V = &quot;io.modelcontextprotocol/&quot;  # _meta 안의 정해진 앞말
+INFO = {V + &quot;serverInfo&quot;: {&quot;name&quot;: &quot;fake-spec-server&quot;, &quot;version&quot;: &quot;0.1.0&quot;}}
+CACHE = {&quot;ttlMs&quot;: 300000, &quot;cacheScope&quot;: &quot;public&quot;}
+TOOLS = [{
+    &quot;name&quot;: &quot;spec_get_value&quot;,
+    &quot;description&quot;: &quot;공기청정기(가짜) 한 모델의 사양 값 하나를 찾습니다. 모델 이름과 항목을 알 때 쓰세요. 여러 모델 비교는 모델마다 한 번씩 부릅니다.&quot;,
+    &quot;inputSchema&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;required&quot;: [&quot;model&quot;, &quot;field&quot;], &quot;properties&quot;: {
+        &quot;model&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;모델 이름. 예: AP-300&quot;},
+        &quot;field&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;항목 이름. 예: 소음, CADR, 무게&quot;}}},
+    &quot;annotations&quot;: {&quot;readOnlyHint&quot;: True},
+}]
+
+
+def reply(msg, result):
+    &quot;&quot;&quot;성공 답. {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 요청의 id, &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, ...result, &quot;_meta&quot;: INFO}}&quot;&quot;&quot;
+    return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: msg[&quot;id&quot;], &quot;result&quot;: {&quot;resultType&quot;: &quot;complete&quot;, **result, &quot;_meta&quot;: INFO}}
+
+
+def fail(msg, code, message, data=None):
+    &quot;&quot;&quot;규격 오류. {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 요청의 id, &quot;error&quot;: {&quot;code&quot;, &quot;message&quot;}}. data 가 있으면 error 안에 같이&quot;&quot;&quot;
+    return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: msg[&quot;id&quot;], &quot;error&quot;: {&quot;code&quot;: code, &quot;message&quot;: message, **({&quot;data&quot;: data} if data else {})}}
+
+
+def call_spec(args):
+    &quot;&quot;&quot;도구 결과. 찾으면 {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;AP-300 소음: 49 dB&quot;}], &quot;isError&quot;: False}
+    모델이나 항목이 없으면 isError True 로, 있는 이름들을 알려 주기: &quot;&#x27;AP-900&#x27; 모델이 없습니다. 있는 모델: AP-100, AP-300, AP-500&quot;
+    / &quot;&#x27;색상&#x27; 항목이 없습니다. AP-300 에 있는 항목: CADR, 소음, 무게&quot; &quot;&quot;&quot;
+    model, field = args.get(&quot;model&quot;), args.get(&quot;field&quot;)
+    if model not in SPECS:
+        text, bad = f&quot;&#x27;{model}&#x27; 모델이 없습니다. 있는 모델: {&#x27;, &#x27;.join(SPECS)}&quot;, True
+    elif field not in SPECS[model]:
+        text, bad = f&quot;&#x27;{field}&#x27; 항목이 없습니다. {model} 에 있는 항목: {&#x27;, &#x27;.join(SPECS[model])}&quot;, True
+    else:
+        text, bad = f&quot;{model} {field}: {SPECS[model][field]}&quot;, False
+    return {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: text}], &quot;isError&quot;: bad}
+
+
+def handle(msg):
+    &quot;&quot;&quot;요청 하나를 받아 답 하나를. id 가 없는 알림이면 None. 순서대로
+    1) _meta 의 V + &quot;protocolVersion&quot; 이 VERSION 이 아니면 fail(-32022, &quot;Unsupported protocol version&quot;, {&quot;supported&quot;: [VERSION], &quot;requested&quot;: 온 값})
+    2) server/discover -&gt; reply 에 {&quot;supportedVersions&quot;: [VERSION], &quot;capabilities&quot;: {&quot;tools&quot;: {}}, ...CACHE}
+    3) tools/list -&gt; {&quot;tools&quot;: TOOLS, ...CACHE}   4) tools/call -&gt; 이름이 맞으면 call_spec, 아니면 fail(-32602, &quot;Unknown tool: 이름&quot;)
+    5) 그 밖의 method -&gt; fail(-32601, &quot;Method not found&quot;)&quot;&quot;&quot;
+    if &quot;id&quot; not in msg:
+        return None
+    params = msg.get(&quot;params&quot;, {})
+    asked = params.get(&quot;_meta&quot;, {}).get(V + &quot;protocolVersion&quot;)
+    if asked != VERSION:
+        return fail(msg, -32022, &quot;Unsupported protocol version&quot;, {&quot;supported&quot;: [VERSION], &quot;requested&quot;: asked})
+    if msg[&quot;method&quot;] == &quot;server/discover&quot;:
+        return reply(msg, {&quot;supportedVersions&quot;: [VERSION], &quot;capabilities&quot;: {&quot;tools&quot;: {}}, **CACHE})
+    if msg[&quot;method&quot;] == &quot;tools/list&quot;:
+        return reply(msg, {&quot;tools&quot;: TOOLS, **CACHE})
+    if msg[&quot;method&quot;] == &quot;tools/call&quot;:
+        if params.get(&quot;name&quot;) != TOOLS[0][&quot;name&quot;]:
+            return fail(msg, -32602, f&quot;Unknown tool: {params.get(&#x27;name&#x27;)}&quot;)
+        return reply(msg, call_spec(params.get(&quot;arguments&quot;, {})))
+    return fail(msg, -32601, &quot;Method not found&quot;)
+
+
+def serve():
+    &quot;&quot;&quot;한 줄에 요청 하나. 답 말고는 stdout 에 아무것도 쓰지 않습니다 (기록은 stderr 로)&quot;&quot;&quot;
+    sys.stdin.reconfigure(encoding=&quot;utf-8&quot;)
+    sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)
+    for line in sys.stdin:
+        if line.strip():
+            out = handle(json.loads(line))
+            if out is not None:
+                print(json.dumps(out, ensure_ascii=False), flush=True)
+
+
+def ask(n, method, version=VERSION, **params):
+    &quot;&quot;&quot;연습용 요청 하나를 만듦&quot;&quot;&quot;
+    meta = {V + &quot;protocolVersion&quot;: version, V + &quot;clientInfo&quot;: {&quot;name&quot;: &quot;practice&quot;, &quot;version&quot;: &quot;0&quot;}, V + &quot;clientCapabilities&quot;: {}}
+    return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: n, &quot;method&quot;: method, &quot;params&quot;: {**params, &quot;_meta&quot;: meta}}
+
+
+if __name__ == &quot;__main__&quot;:
+    if &quot;--serve&quot; in sys.argv:
+        serve()
+    else:  # 자기 자신을 서버로 띄워 네 번 물어봄
+        asks = [ask(1, &quot;server/discover&quot;), ask(2, &quot;tools/list&quot;),
+                ask(3, &quot;tools/call&quot;, name=&quot;spec_get_value&quot;, arguments={&quot;model&quot;: &quot;AP-300&quot;, &quot;field&quot;: &quot;소음&quot;}),
+                ask(4, &quot;tools/call&quot;, name=&quot;spec_get_value&quot;, arguments={&quot;model&quot;: &quot;AP-900&quot;, &quot;field&quot;: &quot;소음&quot;})]
+        r = subprocess.run([sys.executable, __file__, &quot;--serve&quot;], input=&quot;\n&quot;.join(json.dumps(a) for a in asks) + &quot;\n&quot;,
+                           capture_output=True, text=True, encoding=&quot;utf-8&quot;, timeout=20)
+        for a, line in zip(asks, r.stdout.splitlines()):
+            res = json.loads(line)[&quot;result&quot;]
+            brief = res.get(&quot;supportedVersions&quot;) or [t[&quot;name&quot;] for t in res.get(&quot;tools&quot;, [])] or res[&quot;content&quot;][0][&quot;text&quot;]
+            print(f&quot;{a[&#x27;method&#x27;]:&lt;16} -&gt; {brief}{&#x27;  (isError)&#x27; if res.get(&#x27;isError&#x27;) else &#x27;&#x27;}&quot;)
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">server/discover  -&gt; [&#x27;2026-07-28&#x27;]
+tools/list       -&gt; [&#x27;spec_get_value&#x27;]
+tools/call       -&gt; AP-300 소음: 49 dB
+tools/call       -&gt; &#x27;AP-900&#x27; 모델이 없습니다. 있는 모델: AP-100, AP-300, AP-500  (isError)</pre>
+</div></details>
+</section>
+<section class="task" id="p3">
+<h3>실습 3. 찾는 대화와 한 장 제안서</h3>
+<p class="muted" style="margin:0">만들어 달라는 것 뒤의 진짜 문제를 찾고, 한 장으로 합의하고, 나쁜 소식을 전하는 연습입니다. 영어 문장은 소리 내어 읽어 보세요.</p>
+<p class="docmark ok">✍️ 코드 없이 글과 말로 · 상황은 모두 지어낸 것</p>
+<div class="callout" style="margin-top:12px"><p><b>상황 (가짜)</b> · 공조 장비를 만드는 한빛공조의 시험팀장이 말합니다. "시험 보고서 쓰는 데 너무 오래 걸려요. AI로 자동으로 써 주는 것 만들어 주세요. 다음 달 임원 보고에 보여 주고 싶어요."</p></div>
+<div class="sub-h">찾는 대화에서 쓸 질문 여덟 개</div>
+<ul class="bi"><li><span class="en">Could you walk me through the last report you wrote, start to finish?</span><span class="ko">지난주에 쓴 보고서 하나를 처음부터 끝까지 보여 주시겠어요?</span></li><li><span class="en">Which part takes the most time?</span><span class="ko">가장 시간이 많이 드는 곳은 어디인가요?</span></li><li><span class="en">If something is wrong, who notices, and when?</span><span class="ko">틀리면 누가, 언제 알게 되나요?</span></li><li><span class="en">Can I see one good report and one that was sent back?</span><span class="ko">잘 쓴 보고서와 다시 쓰게 한 보고서를 하나씩 볼 수 있을까요?</span></li><li><span class="en">Where does that data live, and who has access to it?</span><span class="ko">그 자료는 어디에 있고, 누가 볼 수 있나요?</span></li><li><span class="en">If this works, what changes? What number would move?</span><span class="ko">이것이 되면 무엇이 달라지나요? 숫자로는요?</span></li><li><span class="en">What can we leave out this time?</span><span class="ko">이번에 하지 않아도 되는 것은 무엇인가요?</span></li><li><span class="en">Who will use this every day, and could I meet them for thirty minutes next week?</span><span class="ko">매일 쓰실 분은 누구이고, 다음 주에 30분 만날 수 있을까요?</span></li></ul>
+<div class="sub-h">역할극 상대가 없을 때</div><p class="small muted" style="margin:0">평소 쓰는 AI에 붙여 넣으세요. 회사 이야기는 넣지 말고 이 가짜 상황으로 합니다.</p>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>당신은 가상의 회사 한빛공조의 시험팀장입니다. 바쁘고, AI에 기대가 크지만 자세한 것은 모릅니다.
+저는 기술 담당자이고 당신의 문제를 알아내려 합니다.
+- 한 번에 한두 문장으로만 답하세요.
+- 제가 묻지 않은 중요한 사실은 먼저 말하지 마세요. 숨은 사실: 보고서의 절반은 다른 팀 숫자를 옮겨 적는 일이고, 작년에 숫자를 틀려 크게 혼난 적이 있습니다.
+- 제가 해결책부터 말하면 조금 불안해하세요.
+- 제가 &#x27;끝&#x27;이라고 하면 역할을 멈추고, 알아낸 것, 놓친 것, 더 좋은 질문 두 개를 알려 주세요.</code></pre></div>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="fde:pr8"><span class="sn">1</span><span class="st">상황만 읽고, 아래 목록을 보기 전에 <b>먼저 물을 다섯 가지</b>를 적기</span></label></li><li><label><input type="checkbox" data-key="fde:pr9"><span class="sn">2</span><span class="st">역할극 10분. 해결책은 마지막 2분 전까지 말하지 않습니다.</span></label></li><li><label><input type="checkbox" data-key="fde:pr10"><span class="sn">3</span><span class="st">문제, 할 것, 하지 않을 것, 성공 기준, 위험, 필요한 것을 <b>한 장</b>에 적기</span></label></li><li><label><input type="checkbox" data-key="fde:pr11"><span class="sn">4</span><span class="st">실습 1의 신형 모델 결과를 고객에게 전하는 <b>두 문장</b> 쓰기. 결론, 까닭, 다음 날짜가 들어가야 합니다.</span></label></li><li><label><input type="checkbox" data-key="fde:pr12"><span class="sn">5</span><span class="st">같은 내용을 <b>영어 세 문장</b>으로 말하고 녹음해 듣기</span></label></li></ol>
+<details class="sol"><summary>예시 답 보기 (먼저 직접 써 보고 여세요)</summary><div class="inner"><div class="tablewrap stack-sm"><table><thead><tr><th>한 장 제안서의 칸</th><th>예시</th></tr></thead><tbody><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>문제</b></td><td data-h="예시">시험 보고서 한 건에 90분. 그중 약 45분이 다른 팀 숫자를 옮겨 적고 확인하는 시간 (다섯 건을 함께 보며 잼)</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>이번에 할 것</b></td><td data-h="예시">숫자 표를 자료에서 뽑아 채우고, 값마다 어디서 왔는지 붙인다</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>하지 않을 것</b></td><td data-h="예시">결론 문단 쓰기, 자동 발송</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>성공 기준</b></td><td data-h="예시">값 정확도 99% 이상, 틀린 값은 모두 출처로 찾아낼 수 있음, 건당 30분 이상 줄어듦, 시험팀 5명 중 4명이 2주 뒤에도 씀</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>위험과 대비</b></td><td data-h="예시">틀린 숫자 → 사람이 확인하고 누르기 전에는 확정되지 않음</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>필요한 것</b></td><td data-h="예시">자료 읽기 권한, 보안 심사 시작, 매주 30분</td></tr><tr><td class=nowrap data-h="한 장 제안서의 칸"><b>다음 달 보고</b></td><td data-h="예시">5건의 전후 시간과 틀린 값 목록. 시연보다 숫자</td></tr></tbody></table></div><p><b>나쁜 소식 두 문장의 예</b>: '신형 장비 보고서에서는 정확도가 70%라 이번 달에는 넣지 않는 것이 좋겠습니다. 기존 장비 40건은 기준을 넘었으니 그쪽부터 열고, 신형은 자료를 보탠 뒤 2주 안에 다시 재서 말씀드리겠습니다.'</p><p><b>영어 세 문장의 예</b>: <i>We are ready to launch for the existing models. The new models are not there yet; accuracy is seventy percent, and we saw one serious error. I suggest we go live with the first group now and retest the second in two weeks.</i></p><p><b>숨은 핵심</b>: 부탁은 '글 써 주는 AI'였지만 문제는 '숫자 옮겨 적기'였습니다. 해결책을 그대로 받았다면 가장 위험한 부분을 AI에게 맡기고, 시간이 드는 부분은 그대로 남았을 것입니다.</p></div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 7</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="fde:ck1"><span class="ck-t"><span>FDE의 일을 네 가지로 설명할 수 있다</span><small>만들기, 옮기기, 방법으로 남기기, 사람 사이</small></span></label></li><li><label><input type="checkbox" data-key="fde:ck2"><span class="ck-t"><span>비슷한 역할 셋과 다른 점을 말할 수 있다</span><small>Applied AI Architect, Applied AI Engineer, Technical Deployment Lead</small></span></label></li><li><label><input type="checkbox" data-key="fde:ck3"><span class="ck-t"><span>일 한 건의 단계마다 '끝난 증거'를 댈 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="fde:ck4"><span class="ck-t"><span>지금 공고가 있는 곳을 공식 목록에서 직접 확인했다</span><small>목록은 자주 바뀝니다</small></span></label></li><li><label><input type="checkbox" data-key="fde:ck5"><span class="ck-t"><span>면접 정보를 볼 때 공식과 소문을 나눠 읽는다</span></span></label></li><li><label><input type="checkbox" data-key="fde:ck6"><span class="ck-t"><span>후보 업무 가운데 하지 않을 것을 까닭과 함께 말할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="fde:ck7"><span class="ck-t"><span>MCP 서버의 세 가지 요청을 설명할 수 있다</span><small>discover, list, call</small></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="fde"><details><summary><span class="qn">Q1</span><span class="q">고객이 '챗봇을 만들어 달라'고 합니다. 첫 질문은?</span><span class="chev">›</span></summary><div class="ans"><p>'최근에 겪은 일 하나를 보여 주시겠어요?'처럼 지금 하는 일을 보는 질문입니다. 무엇을 만들지는 그다음입니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">FDE와 Applied AI Architect 공고의 가장 큰 차이는?</span><span class="chev">›</span></summary><div class="ans"><p>FDE는 고객 시스템 안에서 운영 코드를 만들어 넘기고, Architect는 계약 전부터 설계와 평가를 조언합니다. 2026년 12월 29일 서울 목록에는 뒤쪽만 있습니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">보안 심사는 언제 시작하나요?</span><span class="chev">›</span></summary><div class="ans"><p>범위를 정할 때입니다. Staff 공고도 보안과 구매 관문을 미리 내다보는 것을 일로 적습니다. 자료가 어디로 가는지 그린 그림을 먼저 준비합니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">시범에서 정확도는 높은데 아무도 안 씁니다. 성공인가요?</span><span class="chev">›</span></summary><div class="ans"><p>아니요. 쓰는 비율도 처음에 합의하는 기준에 넣습니다. 안 쓰는 사람을 만나 까닭을 듣는 것이 다음 할 일입니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">Claude Frontier Academy에 개인으로 신청할 수 있나요?</span><span class="chev">›</span></summary><div class="ans"><p>안내로는 회사가 추천해야 합니다. 개인은 공개된 Claude Academy 자료와, 이 페이지의 12주 계획 같은 혼자 하는 과제로 시작할 수 있습니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="fde" placeholder="예: 내가 아는 업무 하나의 '끝난 증거' 여섯 칸"></textarea>
+<div class="saved" data-saved="fde">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/careers/jobs" target="_blank" rel="noopener">채용 목록</a> (2026-12-29에 직접 엶), <a href="https://www.anthropic.com/careers" target="_blank" rel="noopener">채용 안내와 면접</a> , <a href="https://www.anthropic.com/candidate-ai-guidance" target="_blank" rel="noopener">지원자의 AI 사용 안내</a> (2025-07-10 판)</li><li><span class="chip acc">Anthropic</span> 공고: <a href="https://job-boards.greenhouse.io/anthropic/jobs/5497409008" target="_blank" rel="noopener">FDE 도쿄</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5302966008" target="_blank" rel="noopener">FDE 미국</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5423029008" target="_blank" rel="noopener">FDE 런던</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5449229008" target="_blank" rel="noopener">Staff FDE</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5099753008" target="_blank" rel="noopener">FDE 관리자</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5476577008" target="_blank" rel="noopener">Applied AI Architect 서울</a>, <a href="https://job-boards.greenhouse.io/anthropic/jobs/5057647008" target="_blank" rel="noopener">Applied AI Engineer</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/news/claude-frontier-academy" target="_blank" rel="noopener">Claude Frontier Academy 발표 (2026-10-02)</a>, <a href="https://claude.com/programs/frontier-academy" target="_blank" rel="noopener">프로그램 안내</a>, <a href="https://www.anthropic.com/news/claude-partner-network" target="_blank" rel="noopener">Claude Partner Network (2026-03-12)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/news/enterprise-ai-services-company" target="_blank" rel="noopener">AI 서비스 회사 설립 발표 (2026-05-04)</a>, <a href="https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem" target="_blank" rel="noopener">서울 사무소 개소 (2026-06-17)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://jobs.generalcatalyst.com/companies/anthropic/jobs/63169869-technical-deployment-lead" target="_blank" rel="noopener">Technical Deployment Lead (투자사 채용 게시판에 실린 Anthropic 공고)</a>, <a href="https://jobs.menlovc.com/companies/anthropic/jobs/95151414-applied-ai-architects-partner" target="_blank" rel="noopener">Applied AI Architects, Partner 서울 (같은 종류)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers" target="_blank" rel="noopener">The Pragmatic Engineer: What are Forward Deployed Engineers (2025-08-12)</a></li><li><span class="chip warn">다른 곳</span> 면접 이야기: <a href="https://www.aicodex.to/articles/anthropic-forward-deployed-engineer" target="_blank" rel="noopener">AI Codex (2026-12-21 갱신)</a>, <a href="https://fdeinterviews.com/company/anthropic" target="_blank" rel="noopener">FDEInterviews (2026-09-23 검토)</a>, <a href="https://www.aced.io/blog/forward-deployed-engineer-interview-the-definitive-2026-guide-fde" target="_blank" rel="noopener">Aced</a> · 서로 내용이 달라 참고만</li><li><span class="chip warn">다른 곳</span> <a href="https://meethayat.com/blog/anthropic-forward-deployed-engineer-2026-10-12" target="_blank" rel="noopener">10월 12일 공고 조사 글</a> (목록이 얼마나 빨리 바뀌는지 견주는 데만 씀)</li><li><span class="chip warn">다른 곳</span> <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener">MCP 문서: Architecture overview (2026-07-28 판)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">MCP 블로그: The 2026-07-28 Specification</a></li></ul>
+<div class="callout" style="margin-top:16px"><p><b>이 페이지를 읽는 법</b> · <span class="chip acc">Anthropic</span> 표시는 Anthropic이 직접 쓴 글이나 공고, <span class="chip warn">다른 곳</span> 표시는 그 밖의 글, <span class="chip ">내 정리</span> 표시는 제가 엮은 생각입니다. 확인한 날은 모두 2026-12-29이고, 저장된 사본으로 읽은 공고는 표에 사본 날짜를 적었습니다. 역할을 이해하고 기술을 익히기 위한 학습 자료입니다.</p></div>
+<div class="pager"><a href="e5.html"><small>← E5</small>그래프 엔지니어링</a><a class="next" href="agent.html"><small>처음으로 →</small>과정 전체 보기</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="fde">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

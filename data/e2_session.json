@@ -1,0 +1,107 @@
+{
+ "system_tokens": 600,
+ "messages": [
+  {
+   "id": "m01",
+   "kind": "user",
+   "text": "AP-300과 AP-500을 비교하는 검토 자료를 만들어 줘",
+   "tokens": 24
+  },
+  {
+   "id": "m02",
+   "kind": "tool_result",
+   "text": "사양 전체 목록 (AP-100~AP-700, 210줄)",
+   "tokens": 2600,
+   "ref": "specs/all.csv"
+  },
+  {
+   "id": "m03",
+   "kind": "chat",
+   "text": "먼저 두 모델의 값만 뽑겠습니다",
+   "tokens": 30
+  },
+  {
+   "id": "m04",
+   "kind": "tool_result",
+   "text": "AP-300 사양: CADR 350, 소음 49 dB, 7.8 kg",
+   "tokens": 180,
+   "ref": "specs/ap300.csv"
+  },
+  {
+   "id": "m05",
+   "kind": "tool_result",
+   "text": "AP-500 사양: CADR 500, 소음 52 dB, 55 W",
+   "tokens": 190,
+   "ref": "specs/ap500.csv"
+  },
+  {
+   "id": "m06",
+   "kind": "decision",
+   "text": "결정: AP-500 소음은 2차 시험 값(52 dB)을 쓴다",
+   "tokens": 26
+  },
+  {
+   "id": "m07",
+   "kind": "chat",
+   "text": "표의 틀을 만들었습니다",
+   "tokens": 40
+  },
+  {
+   "id": "m08",
+   "kind": "tool_result",
+   "text": "소음 시험 기록 (1~3차, 480줄)",
+   "tokens": 3100,
+   "ref": "tests/noise.log"
+  },
+  {
+   "id": "m09",
+   "kind": "open",
+   "text": "남은 일: AP-300 필터 교체 주기를 확인해야 한다",
+   "tokens": 25
+  },
+  {
+   "id": "m10",
+   "kind": "user",
+   "text": "필터 이야기도 넣어 줘",
+   "tokens": 12
+  },
+  {
+   "id": "m11",
+   "kind": "tool_result",
+   "text": "필터 시험 기록 (320줄)",
+   "tokens": 2100,
+   "ref": "tests/filter.log"
+  },
+  {
+   "id": "m12",
+   "kind": "decision",
+   "text": "결정: 비교표는 모델이 열, 항목이 행",
+   "tokens": 20
+  },
+  {
+   "id": "m13",
+   "kind": "chat",
+   "text": "필터 항목을 표에 더했습니다",
+   "tokens": 35
+  },
+  {
+   "id": "m14",
+   "kind": "tool_result",
+   "text": "지난 검토 자료 3건의 본문",
+   "tokens": 2400,
+   "ref": "docs/reviews.md"
+  },
+  {
+   "id": "m15",
+   "kind": "chat",
+   "text": "지난 자료와 같은 순서로 맞췄습니다",
+   "tokens": 40
+  },
+  {
+   "id": "m16",
+   "kind": "user",
+   "text": "이제 첫 문단을 써 줘",
+   "tokens": 14
+  }
+ ]
+}

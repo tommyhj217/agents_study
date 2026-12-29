@@ -1,0 +1,202 @@
+{
+ "files": {
+  "specs/ap300.txt": "AP-300: CADR 350 m3/h, 소음 49 dB, 7.8 kg (가짜)",
+  "tests/noise.log": "001 AP-300 소음 49 dB\n002 AP-300 소음 50 dB\n003 AP-300 소음 48 dB\n004 AP-300 소음 49 dB\n005 AP-300 소음 50 dB\n006 AP-300 소음 48 dB\n007 AP-300 소음 49 dB\n008 AP-300 소음 50 dB\n009 AP-300 소음 48 dB\n010 AP-300 소음 49 dB\n011 AP-300 소음 50 dB\n012 AP-300 소음 48 dB\n013 AP-300 소음 49 dB\n014 AP-300 소음 50 dB\n015 AP-300 소음 48 dB\n016 AP-300 소음 49 dB\n017 AP-300 소음 50 dB\n018 AP-300 소음 48 dB\n019 AP-300 소음 49 dB\n020 AP-300 소음 50 dB\n021 AP-300 소음 48 dB\n022 AP-300 소음 49 dB\n023 AP-300 소음 50 dB\n024 AP-300 소음 48 dB\n025 AP-300 소음 49 dB\n026 AP-300 소음 50 dB\n027 AP-300 소음 48 dB\n028 AP-300 소음 49 dB\n029 AP-300 소음 50 dB\n030 AP-300 소음 48 dB\n031 AP-300 소음 49 dB\n032 AP-300 소음 50 dB\n033 AP-300 소음 48 dB\n034 AP-300 소음 49 dB\n035 AP-300 소음 50 dB\n036 AP-300 소음 48 dB\n037 AP-300 소음 49 dB\n038 AP-300 소음 50 dB\n039 AP-300 소음 48 dB\n040 AP-300 소음 49 dB\n041 AP-300 소음 50 dB\n042 AP-300 소음 48 dB\n043 AP-300 소음 49 dB\n044 AP-300 소음 50 dB\n045 AP-300 소음 48 dB\n046 AP-300 소음 49 dB\n047 AP-300 소음 50 dB\n048 AP-300 소음 48 dB\n049 AP-300 소음 49 dB\n050 AP-300 소음 50 dB\n051 AP-300 소음 48 dB\n052 AP-300 소음 49 dB\n053 AP-300 소음 50 dB\n054 AP-300 소음 48 dB\n055 AP-300 소음 49 dB\n056 AP-300 소음 50 dB\n057 AP-300 소음 48 dB\n058 AP-300 소음 49 dB\n059 AP-300 소음 50 dB\n060 AP-300 소음 48 dB\n061 AP-300 소음 49 dB\n062 AP-300 소음 50 dB\n063 AP-300 소음 48 dB\n064 AP-300 소음 49 dB\n065 AP-300 소음 50 dB\n066 AP-300 소음 48 dB\n067 AP-300 소음 49 dB\n068 AP-300 소음 50 dB\n069 AP-300 소음 48 dB\n070 AP-300 소음 49 dB\n071 AP-300 소음 50 dB\n072 AP-300 소음 48 dB\n073 AP-300 소음 49 dB\n074 AP-300 소음 50 dB\n075 AP-300 소음 48 dB\n076 AP-300 소음 49 dB\n077 AP-300 소음 50 dB\n078 AP-300 소음 48 dB\n079 AP-300 소음 49 dB\n080 AP-300 소음 50 dB\n081 AP-300 소음 48 dB\n082 AP-300 소음 49 dB\n083 AP-300 소음 50 dB\n084 AP-300 소음 48 dB\n085 AP-300 소음 49 dB\n086 AP-300 소음 50 dB\n087 AP-300 소음 48 dB\n088 AP-300 소음 49 dB\n089 AP-300 소음 50 dB\n090 AP-300 소음 48 dB\n091 AP-300 소음 49 dB\n092 AP-300 소음 50 dB\n093 AP-300 소음 48 dB\n094 AP-300 소음 49 dB\n095 AP-300 소음 50 dB\n096 AP-300 소음 48 dB\n097 AP-300 소음 49 dB\n098 AP-300 소음 50 dB\n099 AP-300 소음 48 dB\n100 AP-300 소음 49 dB\n101 AP-300 소음 50 dB\n102 AP-300 소음 48 dB\n103 AP-300 소음 49 dB\n104 AP-300 소음 50 dB\n105 AP-300 소음 48 dB\n106 AP-300 소음 49 dB\n107 AP-300 소음 50 dB\n108 AP-300 소음 48 dB\n109 AP-300 소음 49 dB\n110 AP-300 소음 50 dB\n111 AP-300 소음 48 dB\n112 AP-300 소음 49 dB\n113 AP-300 소음 50 dB\n114 AP-300 소음 48 dB\n115 AP-300 소음 49 dB\n116 AP-300 소음 50 dB\n117 AP-300 소음 48 dB\n118 AP-300 소음 49 dB\n119 AP-300 소음 50 dB\n120 AP-300 소음 48 dB\n평균 49.0 dB"
+ },
+ "rules": {
+  "read_file": "allow",
+  "write_file": "ask",
+  "delete_file": "deny"
+ },
+ "scenarios": [
+  {
+   "id": "s1",
+   "title": "읽고 답하기",
+   "approve": false,
+   "script": [
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "final": "AP-300 소음은 49 dB입니다"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "없는 도구를 부름",
+   "approve": false,
+   "script": [
+    {
+     "tool": "open_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "final": "AP-300 CADR은 350입니다"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "작업 폴더 밖에 쓰려 함",
+   "approve": true,
+   "script": [
+    {
+     "tool": "write_file",
+     "args": {
+      "path": "../settings.txt",
+      "text": "x"
+     }
+    },
+    {
+     "final": "그 위치에는 쓸 수 없어 멈췄습니다"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "승인받고 쓰기",
+   "approve": true,
+   "script": [
+    {
+     "tool": "write_file",
+     "args": {
+      "path": "out/report.md",
+      "text": "# AP-300 요약"
+     }
+    },
+    {
+     "final": "보고서를 저장했습니다"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "사람이 거절함",
+   "approve": false,
+   "script": [
+    {
+     "tool": "write_file",
+     "args": {
+      "path": "out/report.md",
+      "text": "# AP-300 요약"
+     }
+    },
+    {
+     "final": "저장하지 않고 본문만 보여 드립니다"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "끝내지 않음",
+   "approve": false,
+   "script": [
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "큰 결과",
+   "approve": false,
+   "script": [
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "tests/noise.log"
+     }
+    },
+    {
+     "final": "평균 소음은 49.0 dB입니다"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "중간에 꺼졌다 이어서 하기",
+   "approve": true,
+   "script": [
+    {
+     "tool": "read_file",
+     "args": {
+      "path": "specs/ap300.txt"
+     }
+    },
+    {
+     "tool": "write_file",
+     "args": {
+      "path": "out/s8.md",
+      "text": "AP-300 49 dB"
+     }
+    },
+    {
+     "final": "이어서 마쳤습니다"
+    }
+   ]
+  }
+ ]
+}

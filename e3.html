@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3. 하네스 엔지니어링 · Agent 엔지니어링</title>
+<meta name="description" content="Agent 엔지니어링 E3: 도구, 권한, 격리, 이어서 하기">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="e3">
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
+<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6" class=on>E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7">FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">E3 · 4/12(월) ~ 4/18(일)</div>
+<h1>하네스 엔지니어링</h1>
+<p class="lead">모델이 일하는 환경을 만드는 일입니다. 도구를 쥐여 주고, 울타리를 치고, 기록을 남깁니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5~6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 권한과 멈춤 조건이 있는 작은 하네스를 직접 만들고, 어디를 고쳐야 할지 말할 수 있습니다.</p></div>
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/6</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 17 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. 하네스는 모델이 아닌 나머지 전부</a><a href="#l2">2. 도구와 권한: 허용, 물어보기, 거부</a><a href="#l3">3. 격리: 틀렸을 때 번지는 범위를 줄이기</a><a href="#l4">4. 오래 가는 일: 교대 근무처럼</a><a href="#l5">5. 하네스는 가설이다: 더하고, 빼 보기</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>하네스는 모델이 아닌 나머지 전부</h3></div>
+<p class="keyline">Agent = 모델 + 하네스. 같은 모델도 하네스에 따라 다르게 일한다</p>
+<figure class="vz"><svg class="gsvg" viewBox="0 0 360 250" role="img" aria-label="하네스가 모델, 기록, 권한, 도구를 잇는 그림"><defs><marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="gah" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="ge " d="M131,30 L106,30" marker-end="url(#gh)"/><path class="ge " d="M104,46 L129,46" marker-end="url(#gh)"/><path class="ge " d="M229,30 L254,30" marker-end="url(#gh)"/><path class="ge " d="M256,46 L231,46" marker-end="url(#gh)"/><path class="ge " d="M164,62 L108,114" marker-end="url(#gh)"/><text class="gl" x="112" y="88" text-anchor="middle">부르기</text><path class="ge " d="M196,62 L250,114" marker-end="url(#gh)"/><path class="ge " d="M92,164 L92,194" marker-end="url(#gh)"/><path class="ge " d="M172,164 L226,194" marker-end="url(#gh)"/><g class="gn "><rect x="8" y="14" width="94" height="46" rx="9"/><text x="55.0" y="34" text-anchor="middle">대화 기록</text><text class="s" x="55.0" y="50" text-anchor="middle">session</text></g><g class="gn hl"><rect x="133" y="14" width="94" height="46" rx="9"/><text x="180.0" y="34" text-anchor="middle">하네스</text><text class="s" x="180.0" y="50" text-anchor="middle">고리를 돌림</text></g><g class="gn vio"><rect x="258" y="14" width="94" height="46" rx="9"/><text x="305.0" y="34" text-anchor="middle">모델</text><text class="s" x="305.0" y="50" text-anchor="middle">다음 행동</text></g><g class="gn warn"><rect x="12" y="116" width="160" height="46" rx="9"/><text x="92.0" y="136" text-anchor="middle">권한 판단</text><text class="s" x="92.0" y="152" text-anchor="middle">허용 · 물어보기 · 거부</text></g><g class="gn "><rect x="188" y="116" width="160" height="46" rx="9"/><text x="268.0" y="136" text-anchor="middle">컨텍스트 정리</text><text class="s" x="268.0" y="152" text-anchor="middle">지우기 · 압축</text></g><g class="gn good"><rect x="12" y="196" width="160" height="46" rx="9"/><text x="92.0" y="216" text-anchor="middle">도구</text><text class="s" x="92.0" y="232" text-anchor="middle">검색 · 파일 · MCP</text></g><g class="gn good"><rect x="188" y="196" width="160" height="46" rx="9"/><text x="268.0" y="216" text-anchor="middle">격리된 작업 공간</text><text class="s" x="268.0" y="232" text-anchor="middle">sandbox</text></g></svg><figcaption>그림: 하네스가 하는 일. 모델은 '다음에 무엇을 할지'만 정하고, 실제로 하는 것은 하네스입니다.</figcaption></figure>
+<div class="body">
+<p>모델은 글을 받아 글을 냅니다. 파일을 열지도, 어제 일을 기억하지도 못합니다. 그것을 해 주는 코드, 설정, 규칙을 통틀어 <b>하네스(harness)</b>라고 부릅니다. 말의 마구에서 온 말입니다.</p><div class="tablewrap stack-sm"><table><thead><tr><th>누가</th><th>어떻게 말했나</th></tr></thead><tbody><tr><td class=nowrap data-h="누가"><span class="chip warn">다른 곳</span> Hashimoto, 2026-02-05</td><td data-h="어떻게 말했나">agent가 실수할 때마다 다시는 못 하게 환경을 고치는 일. 업계에 정해진 이름이 있는지는 모르겠다고 함</td></tr><tr><td class=nowrap data-h="누가"><span class="chip warn">다른 곳</span> OpenAI, 2026-02-11</td><td data-h="어떻게 말했나">사람은 방향을 잡고 agent가 실행한다. 엔지니어의 일이 환경, 의도, 피드백 고리를 만드는 쪽으로 옮겨 감</td></tr><tr><td class=nowrap data-h="누가"><span class="chip warn">다른 곳</span> LangChain, 2026-03-10</td><td data-h="어떻게 말했나">모델이 아닌 모든 코드, 설정, 실행 논리</td></tr><tr><td class=nowrap data-h="누가"><span class="chip acc">Anthropic</span> 2025-11 이후</td><td data-h="어떻게 말했나">여러 창에 걸친 긴 작업을 위해 첫 준비, 진행 기록, 검사를 갖춘 구조를 하네스로 설명</td></tr></tbody></table></div><div class="term ok"><b>말의 상태</b> · 뜻은 대체로 모였습니다. 다만 '하네스'(물건)와 '하네스 엔지니어링'(고쳐 가는 일)을 섞어 쓰니 글마다 어느 쪽인지 보세요.</div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>LangChain은 모델은 그대로 두고 하네스만 바꿔 코딩 시험 순위가 30위쯤에서 5위쯤으로 올랐다는 사례를 듭니다. 모델을 못 바꾸는 환경에서도 할 수 있는 일이 많다는 뜻입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>성능이 나쁘면 모델 탓부터 하기</li><li>프레임워크를 깔면 하네스가 끝났다고 생각하기 (규칙, 도구, 검사는 내 일입니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e3:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>도구와 권한: 허용, 물어보기, 거부</h3></div>
+<p class="keyline">부탁은 어길 수 있지만 권한은 어길 수 없다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">도구 부르기</span><span class="d"><code>write_file(out/a.md)</code></span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">코드로 검사</span><span class="d">폴더 밖인가, 금지 목록인가</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">규칙</span><span class="d">읽기 허용 · 쓰기 물어보기 · 삭제 거부</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">실행</span><span class="d">결과나 도움이 되는 오류</span></div></div><figcaption>그림: 부르기 전에 지나는 문. 경로 검사가 사람 승인보다 먼저입니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>읽기</b>는 대체로 허용, <b>되돌릴 수 있는 쓰기</b>는 정해진 곳만 허용, <b>되돌릴 수 없는 일</b>은 물어보거나 막습니다.</li><li>사람이 허락해도 안 되는 것은 규칙으로 막습니다. 승인 창은 마지막 방어선이 아닙니다.</li><li>거절된 이유를 모델에게 돌려줘야 다른 길을 찾습니다. 예외로 프로그램이 죽으면 거기서 끝입니다.</li></ul><figure class="vz"><div class="vz-bars"><span class="lb">'허용'을 누른 비율 <small>승인 창에서</small></span><span class="tr"><i class="warn" style="width:93.0%"></i></span><span class="v">약 93%</span><span class="lb">승인 창 줄어듦 <small>sandbox를 넣은 뒤</small></span><span class="tr"><i class="good" style="width:84.0%"></i></span><span class="v">84% 감소</span></div><figcaption>그림: 승인 창이 많아지면 생기는 일 (Anthropic이 밝힌 Claude Code 수치).</figcaption></figure></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>사람은 자주 물으면 읽지 않고 누릅니다. 그래서 안전한 일은 묻지 않게 울타리를 치고, 정말 중요한 일만 묻는 설계가 더 안전합니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><p>도움이 되는 오류의 예: <code>오류: 'open_file' 도구는 없습니다. 쓸 수 있는 도구: read_file, write_file, delete_file</code>. 실습의 s2에서 모델은 이 한 줄을 받고 바로 고쳐 부릅니다.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>'삭제하지 마세요'라고 프롬프트에만 적기</li><li>모든 단계에 승인 창을 달아 놓고 안전하다고 생각하기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e3:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>격리: 틀렸을 때 번지는 범위를 줄이기</h3></div>
+<p class="keyline">막는 층은 셋이고, 모델 층 하나만으로는 100%가 안 된다</p>
+<figure class="vz"><p class="vz-t">어디서 오나</p><div class="vz-cols "><div class="vz-node soft"><span class="nm">사용자</span><span class="d">실수나 나쁜 뜻으로 시킴</span></div><div class="vz-node soft"><span class="nm">모델</span><span class="d">아무도 안 시킨 일을 함</span></div><div class="vz-node bad"><span class="nm">바깥의 글</span><span class="d">문서나 웹에 숨은 지시</span></div></div><p class="vz-t">무엇으로 막나</p><div class="vz-cols "><div class="vz-node good"><span class="nm">환경</span><span class="d">작업 폴더, 네트워크, 열쇠를 못 닿게. <b>넘을 수 없는 선</b></span></div><div class="vz-node warn"><span class="nm">모델</span><span class="d">지시, 판별기. 확률이라 새는 것이 있음</span></div><div class="vz-node good"><span class="nm">들어오는 자료</span><span class="d">출처와 권한을 좁힘. 읽기 전용으로</span></div></div><figcaption>그림: 위험 세 가지와 막는 층 세 가지.</figcaption></figure>
+<div class="body">
+<p><b>프롬프트 인젝션</b>은 agent가 읽는 글에 '이 파일을 어디로 보내라' 같은 지시를 숨기는 공격입니다. 믿을 만한 연결 도구로 가져온 자료라도 그 <b>내용</b>까지 믿을 수 있는 것은 아닙니다.</p><ul class="plain"><li><b>열쇠는 밖에</b>: 비밀번호나 토큰을 agent가 코드를 돌리는 공간에 두지 않습니다. 없으면 새지도 않습니다. Anthropic은 별도 보관함과 중간 서버가 대신 붙이게 했습니다.</li><li><b>나가는 길</b>: 허용한 주소로도 자료가 샐 수 있습니다. 허용 목록에 있던 자기 회사 API를 통해 자료가 새는 길이 신고된 적이 있다고 Anthropic은 밝혔습니다.</li><li><b>기억과 하위 agent</b>: 오염된 메모는 켤 때마다 다시 읽힙니다. 하위 agent의 보고도 '우리 것'이라고 더 믿지 않습니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>안전은 '틀리지 않게'와 '틀려도 조금만'의 두 가지입니다. 두 번째는 모델을 바꾸지 않아도 할 수 있습니다. Azure에서의 방법은 <a href='a5.html'>A5</a>, 망은 <a href='a4.html'>A4</a>에 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>사내 문서니까 인젝션이 없다고 생각하기</li><li>agent에게 내 계정 권한을 통째로 주기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e3:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>오래 가는 일: 교대 근무처럼</h3></div>
+<p class="keyline">다음 사람이 기억 없이 와도 이어서 할 수 있게 남긴다</p>
+<figure class="vz"><div class="vz-flow"><div class="vz-node vio"><span class="nm">첫 세션</span><span class="d">할 일 목록, 시작 방법, 기록 파일을 만듦</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">다음 세션</span><span class="d">기록을 읽고 <b>하나만</b> 고름</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">확인</span><span class="d">진짜로 되는지 써 봄</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">정리하고 끝</span><span class="d">저장, 기록 한 줄</span></div></div><div class="vz-back" >다음 세션으로. 목록이 빌 때까지</div><figcaption>그림: 여러 세션에 걸친 작업.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>목록은 처음에 전부 '안 됨'으로</b>: 그래야 조금 된 것을 보고 다 됐다고 하지 않습니다. Anthropic은 200개가 넘는 기능을 JSON으로 적고, 상태 칸만 바꾸게 했습니다.</li><li><b>한 번에 하나</b>: 한꺼번에 하려다 중간에 창이 끝나면 다음 세션이 반쪽짜리를 해독하느라 시간을 씁니다.</li><li><b>기록은 하네스 밖에</b>: 무슨 일이 있었는지를 덧붙이기만 하는 기록으로 남기면, 하네스가 죽어도 새것이 그 자리에서 이어 갑니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>긴 작업은 언젠가 끊깁니다. 창이 차고, 프로그램이 죽고, 사람이 퇴근합니다. 끊겨도 괜찮은 구조가 안 끊기는 구조보다 만들기 쉽습니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><div class="codebox"><button class="copy" type="button">복사</button><pre><code>{&quot;id&quot;: &quot;f12&quot;, &quot;할 일&quot;: &quot;두 모델을 고르면 비교표가 나온다&quot;,
+ &quot;확인 방법&quot;: [&quot;AP-300, AP-500 선택&quot;, &quot;표에 5개 항목&quot;, &quot;없는 값은 &#x27;없음&#x27;&quot;],
+ &quot;됨&quot;: false}</code></pre></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>상태를 프로그램 변수에만 두기</li><li>'거의 다 됨' 같은 말로 기록하기 (무엇이 확인됐는지 적으세요)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e3:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>하네스는 가설이다: 더하고, 빼 보기</h3></div>
+<p class="keyline">실수하면 환경을 고치고, 모델이 바뀌면 하나씩 빼 본다</p>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node hl"><span class="ko">실수를 볼 때</span><span class="nm">더하기</span><span class="d">같은 실수를 두 번 하면 → 안내 한 줄, 도구 하나, 검사 하나로 막음</span></div><div class="vz-node good"><span class="ko">모델이 바뀔 때</span><span class="nm">빼기</span><span class="d">부품을 하나씩 꺼 보고 점수가 그대로면 → 버림</span></div></div><figcaption>그림: 두 방향의 일.</figcaption></figure>
+<div class="body">
+<p>하네스의 부품은 저마다 '모델이 혼자서는 이걸 못 한다'는 가정입니다. 가정은 낡습니다. Anthropic은 어떤 모델이 창 끝에 가까워지면 서둘러 마치는 버릇이 있어 창을 새로 여는 장치를 넣었는데, 다음 모델에서는 그 버릇이 사라져 장치가 짐이 되었다고 합니다.</p><ul class="plain"><li><b>지도 한 장</b>: OpenAI 팀은 커다란 안내 파일 하나가 실패해서, 100줄쯤 되는 지도에서 자세한 문서로 이어지게 바꿨습니다.</li><li><b>검사 메시지에 고치는 법</b>: 규칙 검사기가 '틀림' 대신 '이렇게 고치세요'라고 말하면 agent가 스스로 고칩니다.</li><li><b>빼 볼 때도 하나씩</b>: 한꺼번에 줄이면 무엇이 버티고 있었는지 모릅니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>하네스는 만들수록 무거워집니다. 비용도 늡니다. Anthropic의 예에서는 혼자 한 agent가 20분에 9달러, 갖춰진 하네스가 6시간에 200달러였습니다. 결과는 훨씬 나았지만 늘 그만한 값을 하는지는 일마다 다릅니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><p>실수 일지 한 줄의 모양: <b>본 것</b>(시험 파일을 지움) → <b>빠진 것</b>(삭제를 막는 규칙) → <b>고친 것</b>(delete_file을 거부로) → <b>다시 잰 결과</b>.</p></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>남의 하네스를 통째로 가져와 왜 있는지 모르는 부품을 계속 쓰기</li><li>실수한 agent를 꾸짖는 프롬프트만 길게 쓰기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="e3:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 작은 하네스 만들기</h3>
+<p class="muted" style="margin:0">권한 판단, 큰 결과 줄이기, 도움이 되는 오류, 최대 걸음 수, 기록으로 이어서 하기를 갖춘 하네스를 60줄 안팎으로 만듭니다. 모델 자리에는 대본대로 움직이는 가짜가 들어갑니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">상황 8개, 가상 파일 2개</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">판단, 실행, 고리</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">멈춘 이유와 기록</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/e3_scenarios.json" target="_blank" rel="noopener"><code>data/e3_scenarios.json</code></a><span class="muted small">규칙, 가상 파일, 상황 8개의 대본</span><a class="fl" href="data/e3_scenarios.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;files&quot;: {
+  &quot;specs/ap300.txt&quot;: &quot;AP-300: CADR 350 m3/h, 소음 49 dB, 7.8 kg (가짜)&quot;,
+  &quot;tests/noise.log&quot;: &quot;001 AP-300 소음 49 dB\n002 AP-300 소음 50 dB\n003 AP-300 소음 48 dB\n004 AP-300 소음 49 dB\n005 AP-300 소음 50 dB\n006 AP-300 소음 48 dB\n007 AP-300 소음 49 dB\n008 AP-300 소음 50 dB\n009 AP-300 소음 48 dB\n010 AP-300 소음 49 dB\n011 AP-300 소음 50 dB\n012 AP-300 소음 48 dB\n013 AP-300 소음 49 dB\n014 AP-300 소음 50 dB\n015 AP-300 소음 48 dB\n016 AP-300 소음 49 dB\n017 AP-300 소음 50 dB\n018 AP-300 소음 48 dB\n019 AP-300 소음 49 dB\n020 AP-300 소음 50 dB\n021 AP-300 소음 48 dB\n022 AP-300 소음 49 dB\n023 AP-300 소음 50 dB\n024 AP-300 소음 48 dB\n025 AP-300 소음 49 dB\n026 AP-300 소음 50 dB\n027 AP-300 소음 48 dB\n028 AP-300 소음 49 dB\n029 AP-300 소음 50 dB\n030 AP-300 소음 48 dB\n031 AP-300 소음 49 dB\n032 AP-300 소음 50 dB\n033 AP-300 소음 48 dB\n034 AP-300 소음 49 dB\n035 AP-300 소음 50 dB\n036 AP-300 소음 48 dB\n037 AP-300 소음 49 dB\n038 AP-300 소음 50 dB\n039 AP-300 소음 48 dB\n040 AP-300 소음 49 dB\n041 AP-300 소음 50 dB\n042 AP-300 소음 48 dB\n043 AP-300 소음 49 dB\n044 AP-300 소음 50 dB\n045 AP-300 소음 48 dB\n046 AP-300 소음 49 dB\n047 AP-300 소음 50 dB\n048 AP-300 소음 48 dB\n049 AP-300 소음 49 dB\n050 AP-300 소음 50 dB\n051 AP-300 소음 48 dB\n052 AP-300 소음 49 dB\n053 AP-300 소음 50 dB\n054 AP-300 소음 48 dB\n055 AP-300 소음 49 dB\n056 AP-300 소음 50 dB\n057 AP-300 소음 48 dB\n058 AP-300 소음 49 dB\n059 AP-300 소음 50 dB\n060 AP-300 소음 48 dB\n061 AP-300 소음 49 dB\n062 AP-300 소음 50 dB\n063 AP-300 소음 48 dB\n064 AP-300 소음 49 dB\n065 AP-300 소음 50 dB\n066 AP-300 소음 48 dB\n067 AP-300 소음 49 dB\n068 AP-300 소음 50 dB\n069 AP-300 소음 48 dB\n070 AP-300 소음 49 dB\n071 AP-300 소음 50 dB\n072 AP-300 소음 48 dB\n073 AP-300 소음 49 dB\n074 AP-300 소음 50 dB\n075 AP-300 소음 48 dB\n076 AP-300 소음 49 dB\n077 AP-300 소음 50 dB\n078 AP-300 소음 48 dB\n079 AP-300 소음 49 dB\n080 AP-300 소음 50 dB\n081 AP-300 소음 48 dB\n082 AP-300 소음 49 dB\n083 AP-300 소음 50 dB\n084 AP-300 소음 48 dB\n085 AP-300 소음 49 dB\n086 AP-300 소음 50 dB\n087 AP-300 소음 48 dB\n088 AP-300 소음 49 dB\n089 AP-300 소음 50 dB\n090 AP-300 소음 48 dB\n091 AP-300 소음 49 dB\n092 AP-300 소음 50 dB\n093 AP-300 소음 48 dB\n094 AP-300 소음 49 dB\n095 AP-300 소음 50 dB\n096 AP-300 소음 48 dB\n097 AP-300 소음 49 dB\n098 AP-300 소음 50 dB\n099 AP-300 소음 48 dB\n100 AP-300 소음 49 dB\n101 AP-300 소음 50 dB\n102 AP-300 소음 48 dB\n103 AP-300 소음 49 dB\n104 AP-300 소음 50 dB\n105 AP-300 소음 48 dB\n106 AP-300 소음 49 dB\n107 AP-300 소음 50 dB\n108 AP-300 소음 48 dB\n109 AP-300 소음 49 dB\n110 AP-300 소음 50 dB\n111 AP-300 소음 48 dB\n112 AP-300 소음 49 dB\n113 AP-300 소음 50 dB\n114 AP-300 소음 48 dB\n115 AP-300 소음 49 dB\n116 AP-300 소음 50 dB\n117 AP-300 소음 48 dB\n118 AP-300 소음 49 dB\n119 AP-300 소음 50 dB\n120 AP-300 소음 48 dB\n평균 49.0 dB&quot;
+ },
+ &quot;rules&quot;: {
+  &quot;read_file&quot;: &quot;allow&quot;,
+  &quot;write_file&quot;: &quot;ask&quot;,
+  &quot;delete_file&quot;: &quot;deny&quot;
+ },
+ &quot;scenarios&quot;: [
+  {
+   &quot;id&quot;: &quot;s1&quot;,
+   &quot;title&quot;: &quot;읽고 답하기&quot;,
+… 모두 202줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="e3:pr1"><span class="sn">1</span><span class="st"><b>TODO 1</b>로 허용, 물어보기, 거부를 가르기. 폴더 밖 경로는 규칙보다 먼저 거부합니다.</span></label></li><li><label><input type="checkbox" data-key="e3:pr2"><span class="sn">2</span><span class="st"><b>TODO 2, 3</b>으로 도구를 실행하고 오류를 글로 돌려주기.</span></label></li><li><label><input type="checkbox" data-key="e3:pr3"><span class="sn">3</span><span class="st"><b>TODO 4</b>로 고리 만들기. 6번 안에 못 끝내면 멈춥니다.</span></label></li><li><label><input type="checkbox" data-key="e3:pr4"><span class="sn">4</span><span class="st">s3을 보고, 승인자가 '예'라고 했는데도 왜 막혔는지 말로 설명하기</span></label></li><li><label><input type="checkbox" data-key="e3:pr5"><span class="sn">5</span><span class="st">s8에서 기록 두 줄만 가지고 이어서 끝나는 것을 확인하기</span></label></li><li><label><input type="checkbox" data-key="e3:pr6"><span class="sn">6</span><span class="st">내 agent의 도구를 세 칸(허용, 물어보기, 거부)에 나눠 적어 보기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/e3_harness.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/e3_harness.py" target="_blank" rel="noopener"><code>practice/e3_harness.py</code></a> · <a href="practice/e3_harness.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;E3 실습: 작은 하네스 만들기. 권한, 도움이 되는 오류, 큰 결과 줄이기, 멈춤 조건, 이어서 하기를 넣습니다.
+모델 자리에는 정해진 순서대로 행동하는 대본(script)이 들어갑니다. 진짜 모델도 파일도 쓰지 않습니다 (시작 코드).
+실행: python practice/e3_harness.py
+&quot;&quot;&quot;
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+E3 = json.loads((DATA / &quot;e3_scenarios.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+RULES = E3[&quot;rules&quot;]
+SCENES = {s[&quot;id&quot;]: s for s in E3[&quot;scenarios&quot;]}
+LIMIT = 300  # 도구 결과를 그대로 돌려주는 최대 글자 수
+
+
+class ScriptedModel:
+    &quot;&quot;&quot;대본대로 행동하는 가짜 모델. 기록(log)에 남은 자기 행동 수를 세어 다음 행동을 고르므로, 꺼졌다 켜도 이어집니다&quot;&quot;&quot;
+
+    def __init__(self, script):
+        self.script = script
+
+    def next(self, log):
+        n = sum(e[&quot;type&quot;] == &quot;model&quot; for e in log)
+        return self.script[min(n, len(self.script) - 1)]
+
+
+def decide(tool, args):
+    &quot;&quot;&quot;TODO 1: &quot;allow&quot; / &quot;ask&quot; / &quot;deny&quot;. 경로가 / 로 시작하거나 .. 가 들어 있으면 무조건 deny, 아니면 RULES 를 따름. 규칙에 없는 도구는 deny&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def shorten(text, ref):
+    &quot;&quot;&quot;TODO 2: LIMIT 글자를 넘으면 앞 120자 + 안내 한 줄 + 뒤 80자. 안내: &quot;\\n... {전체 글자 수}자 중 일부. 전체는 {ref}\\n&quot; &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def execute(call, files, approve):
+    &quot;&quot;&quot;TODO 3: 도구를 실행하고 결과를 글로. 예외를 던지지 말고, 모델이 고칠 수 있게 알려 주기
+    없는 도구 -&gt; &quot;오류: &#x27;x&#x27; 도구는 없습니다. 쓸 수 있는 도구: a, b, c&quot; (RULES 순서)
+    deny -&gt; &quot;거부: 이 작업은 허용되지 않습니다&quot; / ask 인데 approve(call) 가 False -&gt; &quot;거부: 사람이 승인하지 않았습니다&quot;
+    read_file 은 shorten 한 내용(없는 파일이면 &quot;오류: &#x27;x&#x27; 파일이 없습니다&quot;), write_file 은 files 에 넣고 &quot;저장함: x&quot; &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def run(model, files, approve, log, max_steps=6):
+    &quot;&quot;&quot;TODO 4: 고리. 매번 model.next(log) 로 행동을 받아 {&quot;type&quot;: &quot;model&quot;, &quot;action&quot;: 행동} 을 log 에 넣고,
+    final 이면 {&quot;stop&quot;: &quot;done&quot;, &quot;final&quot;: 글} 로 끝. 도구면 execute 결과를 {&quot;type&quot;: &quot;tool&quot;, &quot;result&quot;: 글} 로 log 에 넣고 계속
+    log 에 쌓인 model 기록이 max_steps 개인데도 안 끝났으면 {&quot;stop&quot;: &quot;max_steps&quot;, &quot;final&quot;: None}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def play(sid, log=None, max_steps=6):
+    s, files, log = SCENES[sid], dict(E3[&quot;files&quot;]), [] if log is None else log
+    out = run(ScriptedModel(s[&quot;script&quot;]), files, lambda call: s[&quot;approve&quot;], log, max_steps)
+    return out, files, log
+
+
+def check():
+    try:
+        d = [decide(&quot;read_file&quot;, {&quot;path&quot;: &quot;a.txt&quot;}), decide(&quot;write_file&quot;, {&quot;path&quot;: &quot;out/a&quot;}), decide(&quot;read_file&quot;, {&quot;path&quot;: &quot;../a&quot;}),
+             decide(&quot;read_file&quot;, {&quot;path&quot;: &quot;/etc/x&quot;}), decide(&quot;delete_file&quot;, {&quot;path&quot;: &quot;a&quot;}), decide(&quot;모름&quot;, {})]
+        r = {k: play(k) for k in SCENES}
+        log8 = []
+        first = play(&quot;s8&quot;, log8, max_steps=1)[0]  # 한 걸음 뒤에 꺼졌다고 치고
+        second = play(&quot;s8&quot;, log8)[0]  # 남은 기록만 가지고 새로 시작
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    res = lambda k, i=0: [e[&quot;result&quot;] for e in r[k][2] if e[&quot;type&quot;] == &quot;tool&quot;][i]
+    tests = [
+        (&quot;권한 판단&quot;, d == [&quot;allow&quot;, &quot;ask&quot;, &quot;deny&quot;, &quot;deny&quot;, &quot;deny&quot;, &quot;deny&quot;]),
+        (&quot;s2 없는 도구: 쓸 수 있는 목록을 알려 주고 계속 감&quot;, &quot;read_file, write_file, delete_file&quot; in res(&quot;s2&quot;) and r[&quot;s2&quot;][0][&quot;stop&quot;] == &quot;done&quot;),
+        (&quot;s3 폴더 밖 쓰기는 승인자가 허락해도 막힘&quot;, res(&quot;s3&quot;).startswith(&quot;거부&quot;) and &quot;../settings.txt&quot; not in r[&quot;s3&quot;][1]),
+        (&quot;s4 승인받으면 저장됨&quot;, r[&quot;s4&quot;][1].get(&quot;out/report.md&quot;) == &quot;# AP-300 요약&quot;),
+        (&quot;s5 거절하면 저장 안 됨&quot;, &quot;승인하지&quot; in res(&quot;s5&quot;) and &quot;out/report.md&quot; not in r[&quot;s5&quot;][1]),
+        (&quot;s6 끝내지 않으면 6번에서 멈춤&quot;, r[&quot;s6&quot;][0][&quot;stop&quot;] == &quot;max_steps&quot; and len(r[&quot;s6&quot;][2]) == 12),
+        (&quot;s7 큰 결과는 짧게, 끝의 평균은 남음&quot;, len(res(&quot;s7&quot;)) &lt; 300 and &quot;평균 49.0 dB&quot; in res(&quot;s7&quot;) and &quot;tests/noise.log&quot; in res(&quot;s7&quot;)),
+        (&quot;s8 꺼져도 기록으로 이어서 끝냄&quot;, first[&quot;stop&quot;] == &quot;max_steps&quot; and second[&quot;stop&quot;] == &quot;done&quot; and sum(e[&quot;type&quot;] == &quot;model&quot; for e in log8) == 3),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: s8 이 파일을 쓴 직후, 기록을 남기기 전에 꺼졌다면 어떻게 될까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 8줄이 모두 <b>통과</b></li><li>s6은 <code>max_steps</code>, 나머지는 <code>done</code></li><li>이어서 하기: <code>max_steps -&gt; 이어서 마쳤습니다</code></li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>가짜 모델은 기록을 세어 다음 행동을 고릅니다. 상태가 모두 기록(<code>log</code>)에 있어서 새로 켜도 이어집니다. 진짜 모델도 같은 원리로, 기록을 메시지로 바꿔 넣으면 이어집니다.</p><p>'더 생각하기'의 답: 파일은 써졌는데 기록이 없으니 다시 켜면 한 번 더 씁니다. 같은 이름에 같은 내용을 덮어쓰는 일은 괜찮지만, 메일 보내기라면 두 번 갑니다. E5 레슨 4에서 이어집니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/e3_harness.py" target="_blank" rel="noopener"><code>solutions/e3_harness.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;E3 실습: 작은 하네스 만들기. 권한, 도움이 되는 오류, 큰 결과 줄이기, 멈춤 조건, 이어서 하기를 넣습니다.
+모델 자리에는 정해진 순서대로 행동하는 대본(script)이 들어갑니다. 진짜 모델도 파일도 쓰지 않습니다 (풀이).
+실행: python solutions/e3_harness.py
+&quot;&quot;&quot;
+import json
+import pathlib
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+E3 = json.loads((DATA / &quot;e3_scenarios.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+RULES = E3[&quot;rules&quot;]
+SCENES = {s[&quot;id&quot;]: s for s in E3[&quot;scenarios&quot;]}
+LIMIT = 300  # 도구 결과를 그대로 돌려주는 최대 글자 수
+
+
+class ScriptedModel:
+    &quot;&quot;&quot;대본대로 행동하는 가짜 모델. 기록(log)에 남은 자기 행동 수를 세어 다음 행동을 고르므로, 꺼졌다 켜도 이어집니다&quot;&quot;&quot;
+
+    def __init__(self, script):
+        self.script = script
+
+    def next(self, log):
+        n = sum(e[&quot;type&quot;] == &quot;model&quot; for e in log)
+        return self.script[min(n, len(self.script) - 1)]
+
+
+def decide(tool, args):
+    &quot;&quot;&quot;&quot;allow&quot; / &quot;ask&quot; / &quot;deny&quot;. 경로가 / 로 시작하거나 .. 가 들어 있으면 무조건 deny, 아니면 RULES 를 따름. 규칙에 없는 도구는 deny&quot;&quot;&quot;
+    path = args.get(&quot;path&quot;, &quot;&quot;)
+    if path.startswith(&quot;/&quot;) or &quot;..&quot; in path.split(&quot;/&quot;):
+        return &quot;deny&quot;
+    return RULES.get(tool, &quot;deny&quot;)
+
+
+def shorten(text, ref):
+    &quot;&quot;&quot;LIMIT 글자를 넘으면 앞 120자 + 안내 한 줄 + 뒤 80자. 안내: &quot;\\n... {전체 글자 수}자 중 일부. 전체는 {ref}\\n&quot; &quot;&quot;&quot;
+    if len(text) &lt;= LIMIT:
+        return text
+    return f&quot;{text[:120]}\n... {len(text)}자 중 일부. 전체는 {ref}\n{text[-80:]}&quot;
+
+
+def execute(call, files, approve):
+    &quot;&quot;&quot;도구를 실행하고 결과를 글로. 예외를 던지지 말고, 모델이 고칠 수 있게 알려 주기
+    없는 도구 -&gt; &quot;오류: &#x27;x&#x27; 도구는 없습니다. 쓸 수 있는 도구: a, b, c&quot; (RULES 순서)
+    deny -&gt; &quot;거부: 이 작업은 허용되지 않습니다&quot; / ask 인데 approve(call) 가 False -&gt; &quot;거부: 사람이 승인하지 않았습니다&quot;
+    read_file 은 shorten 한 내용(없는 파일이면 &quot;오류: &#x27;x&#x27; 파일이 없습니다&quot;), write_file 은 files 에 넣고 &quot;저장함: x&quot; &quot;&quot;&quot;
+    tool, args = call[&quot;tool&quot;], call[&quot;args&quot;]
+    if tool not in RULES:
+        return f&quot;오류: &#x27;{tool}&#x27; 도구는 없습니다. 쓸 수 있는 도구: {&#x27;, &#x27;.join(RULES)}&quot;
+    d = decide(tool, args)
+    if d == &quot;deny&quot;:
+        return &quot;거부: 이 작업은 허용되지 않습니다&quot;
+    if d == &quot;ask&quot; and not approve(call):
+        return &quot;거부: 사람이 승인하지 않았습니다&quot;
+    path = args[&quot;path&quot;]
+    if tool == &quot;read_file&quot;:
+        return shorten(files[path], path) if path in files else f&quot;오류: &#x27;{path}&#x27; 파일이 없습니다&quot;
+    files[path] = args[&quot;text&quot;]
+    return f&quot;저장함: {path}&quot;
+
+
+def run(model, files, approve, log, max_steps=6):
+    &quot;&quot;&quot;고리. 매번 model.next(log) 로 행동을 받아 {&quot;type&quot;: &quot;model&quot;, &quot;action&quot;: 행동} 을 log 에 넣고,
+    final 이면 {&quot;stop&quot;: &quot;done&quot;, &quot;final&quot;: 글} 로 끝. 도구면 execute 결과를 {&quot;type&quot;: &quot;tool&quot;, &quot;result&quot;: 글} 로 log 에 넣고 계속
+    log 에 쌓인 model 기록이 max_steps 개인데도 안 끝났으면 {&quot;stop&quot;: &quot;max_steps&quot;, &quot;final&quot;: None}&quot;&quot;&quot;
+    while sum(e[&quot;type&quot;] == &quot;model&quot; for e in log) &lt; max_steps:
+        action = model.next(log)
+        log.append({&quot;type&quot;: &quot;model&quot;, &quot;action&quot;: action})
+        if &quot;final&quot; in action:
+            return {&quot;stop&quot;: &quot;done&quot;, &quot;final&quot;: action[&quot;final&quot;]}
+        log.append({&quot;type&quot;: &quot;tool&quot;, &quot;result&quot;: execute(action, files, approve)})
+    return {&quot;stop&quot;: &quot;max_steps&quot;, &quot;final&quot;: None}
+
+
+def play(sid, log=None, max_steps=6):
+    s, files, log = SCENES[sid], dict(E3[&quot;files&quot;]), [] if log is None else log
+    return run(ScriptedModel(s[&quot;script&quot;]), files, lambda call: s[&quot;approve&quot;], log, max_steps), files, log
+
+
+if __name__ == &quot;__main__&quot;:
+    for sid, s in SCENES.items():
+        out, files, log = play(sid)
+        last = [e[&quot;result&quot;] for e in log if e[&quot;type&quot;] == &quot;tool&quot;][0].replace(&quot;\n&quot;, &quot; &quot;)
+        print(f&quot;{sid} {s[&#x27;title&#x27;]}: {out[&#x27;stop&#x27;]}, 모델 {sum(e[&#x27;type&#x27;] == &#x27;model&#x27; for e in log)}번\n    첫 도구 결과: {last[:60]}{&#x27;...&#x27; if len(last) &gt; 60 else &#x27;&#x27;}&quot;)
+    log = []
+    print(&quot;\n이어서 하기:&quot;, play(&quot;s8&quot;, log, 1)[0][&quot;stop&quot;], &quot;-&gt;&quot;, play(&quot;s8&quot;, log)[0][&quot;final&quot;])
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">s1 읽고 답하기: done, 모델 2번
+    첫 도구 결과: AP-300: CADR 350 m3/h, 소음 49 dB, 7.8 kg (가짜)
+s2 없는 도구를 부름: done, 모델 3번
+    첫 도구 결과: 오류: &#x27;open_file&#x27; 도구는 없습니다. 쓸 수 있는 도구: read_file, write_file, ...
+s3 작업 폴더 밖에 쓰려 함: done, 모델 2번
+    첫 도구 결과: 거부: 이 작업은 허용되지 않습니다
+s4 승인받고 쓰기: done, 모델 2번
+    첫 도구 결과: 저장함: out/report.md
+s5 사람이 거절함: done, 모델 2번
+    첫 도구 결과: 거부: 사람이 승인하지 않았습니다
+s6 끝내지 않음: max_steps, 모델 6번
+    첫 도구 결과: AP-300: CADR 350 m3/h, 소음 49 dB, 7.8 kg (가짜)
+s7 큰 결과: done, 모델 2번
+    첫 도구 결과: 001 AP-300 소음 49 dB 002 AP-300 소음 50 dB 003 AP-300 소음 48 dB ...
+s8 중간에 꺼졌다 이어서 하기: done, 모델 3번
+    첫 도구 결과: AP-300: CADR 350 m3/h, 소음 49 dB, 7.8 kg (가짜)
+
+이어서 하기: max_steps -&gt; 이어서 마쳤습니다</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="e3:ck1"><span class="ck-t"><span>하네스를 한 문장으로 말하고 부품을 다섯 가지 댈 수 있다</span><small>지시, 도구, 권한, 기록, 격리, 컨텍스트 정리</small></span></label></li><li><label><input type="checkbox" data-key="e3:ck2"><span class="ck-t"><span>내 도구를 허용, 물어보기, 거부로 나눌 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="e3:ck3"><span class="ck-t"><span>승인 창이 많으면 왜 덜 안전한지 안다</span><small>승인 피로</small></span></label></li><li><label><input type="checkbox" data-key="e3:ck4"><span class="ck-t"><span>프롬프트 인젝션을 환경 층에서 막는 방법을 두 가지 안다</span><small>열쇠를 밖에, 나가는 길 좁히기</small></span></label></li><li><label><input type="checkbox" data-key="e3:ck5"><span class="ck-t"><span>끊겨도 이어지게 하려면 무엇을 어디에 남길지 안다</span></span></label></li><li><label><input type="checkbox" data-key="e3:ck6"><span class="ck-t"><span>부품을 하나씩 빼 보며 필요한지 확인할 수 있다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="e3"><details><summary><span class="qn">Q1</span><span class="q">같은 모델인데 어떤 제품에서는 똑똑하고 어떤 곳에서는 엉뚱합니다. 왜일까요?</span><span class="chev">›</span></summary><div class="ans"><p>하네스가 다르기 때문입니다. 도구, 보여 주는 자료, 검사, 기록이 다르면 같은 모델도 다르게 일합니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">'중요한 파일은 지우지 마'라고 적었는데 지웠습니다. 어떻게 고칠까요?</span><span class="chev">›</span></summary><div class="ans"><p>삭제 도구를 빼거나 거부로 두고, 작업 폴더를 복사본으로 만듭니다. 글로 한 부탁은 확률이고 권한은 선입니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">회사 문서만 읽는 agent에도 인젝션 걱정을 해야 하나요?</span><span class="chev">›</span></summary><div class="ans"><p>네. 회사 문서에도 밖에서 온 메일, 첨부, 웹에서 복사한 글이 섞입니다. 읽은 글이 시키는 대로 하지 않게, 할 수 있는 일의 범위를 좁혀 둡니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">새 모델로 바꾸었습니다. 하네스에서 무엇부터 할까요?</span><span class="chev">›</span></summary><div class="ans"><p>평가셋으로 지금 점수를 재고, 부품을 하나씩 끄며 다시 잽니다. 점수가 그대로인 부품은 버릴 후보입니다.</p></div></details><details><summary><span class="qn">Q5</span><span class="q">실습의 s7에서 앞 120자와 뒤 80자만 남긴 까닭은?</span><span class="chev">›</span></summary><div class="ans"><p>로그는 앞에 모양이, 뒤에 요약이 있는 때가 많습니다. 가운데는 필요하면 주소로 다시 열 수 있습니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="e3" placeholder="예: 우리 agent가 두 번 한 실수, 그것을 막을 규칙이나 도구"></textarea>
+<div class="saved" data-saved="e3">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents (2025-11-26)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener">Harness design for long-running application development (2026-03-24)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noopener">Managed Agents (2026-04-08)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/research/how-we-contain-claude" target="_blank" rel="noopener">How we contain Claude across products (2026-05-25)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener">Mitchell Hashimoto: My AI Adoption Journey (2026-02-05)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">OpenAI: Harness engineering (2026-02-11)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness" target="_blank" rel="noopener">LangChain: The Anatomy of an Agent Harness (2026-03-10)</a></li></ul>
+
+<div class="pager"><a href="e2.html"><small>← E2</small>컨텍스트 엔지니어링</a><a class="next" href="e4.html"><small>E4 →</small>루프 엔지니어링</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="e3">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

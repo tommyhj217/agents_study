@@ -1,5 +1,5 @@
 // 체크 상태와 메모는 이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않습니다.
-// 키 모양: agents_study:w1:ls1 (레슨), :pr1 (실습 단계), :ck1 (알아야 할 것), Azure 과정은 agents_study:a1:st1 (설정 단계)도 있음
+// 키 모양: agents_study:w1:ls1 (레슨), :pr1 (실습 단계), :ck1 (알아야 할 것), Azure 과정은 agents_study:a1:st1 (설정 단계)도 있음. Agent 과정은 e1~e5, fde
 (function () {
   var PREFIX = "agents_study:";
   var GROUPS = ["ls", "st", "pr", "ck"];
@@ -146,17 +146,18 @@
     btn.addEventListener("click", function () {
       var scope = btn.getAttribute("data-reset");
       var msg = {
-        all: "평가·tracing 과정의 체크와 메모, 실습실 기록을 모두 지울까요? Azure 과정 기록은 남습니다.",
-        azure: "Azure 과정의 체크와 메모를 모두 지울까요? 평가·tracing 과정 기록은 남습니다."
-      }[scope] || (/^a\d$/.test(scope) ? "이 파트의 체크(레슨·설정·실습·확인)를 지울까요? 메모는 남습니다." : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.");
+        all: "평가·tracing 과정의 체크와 메모, 실습실 기록을 모두 지울까요? Azure 과정과 Agent 과정 기록은 남습니다.",
+        azure: "Azure 과정의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다.",
+        agent: "Agent 과정(E1~E5, FDE)의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다."
+      }[scope] || (/^a\d$/.test(scope) ? "이 파트의 체크(레슨·설정·실습·확인)를 지울까요? 메모는 남습니다." : /^(e\d|fde)$/.test(scope) ? "이 파트의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다." : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.");
       if (!window.confirm(msg)) return;
       try {
         Object.keys(localStorage).forEach(function (k) {
           if (k.indexOf(PREFIX) !== 0) return;
           var rest = k.slice(PREFIX.length);
-          var isAzure = /^(a\d|azure):/.test(rest);
-          if (scope === "all" || scope === "azure") {
-            if (isAzure === (scope === "azure")) localStorage.removeItem(k);
+          var course = /^(a\d|azure):/.test(rest) ? "azure" : /^(e\d|agent|fde):/.test(rest) ? "agent" : "all";
+          if (scope === "all" || scope === "azure" || scope === "agent") {
+            if (course === scope) localStorage.removeItem(k);
             return;
           }
           GROUPS.forEach(function (g) { if (rest.indexOf(scope + ":" + g) === 0) localStorage.removeItem(k); });

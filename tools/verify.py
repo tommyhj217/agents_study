@@ -1,5 +1,5 @@
 """저장소 점검: 풀이 코드를 돌리고, 시작 코드의 자체 확인이 풀이로 채웠을 때 모두 '통과'하는지 봅니다.
-실행: python tools/verify.py        (3주 항목은 opentelemetry-sdk 가 있어야 돌아감)
+실행: python tools/verify.py        (3주는 opentelemetry-sdk, e5_langgraph 는 langgraph 가 있어야 돌아감. 없으면 건너뜀)
 """
 import contextlib
 import importlib.util
@@ -31,7 +31,10 @@ def run_check(m, *args):
 def main():
     fails = 0
     py = sys.executable
-    for f in sorted((ROOT / "solutions").glob("[aw][1-6]_*.py")):
+    for f in sorted((ROOT / "solutions").glob("*.py")):
+        if f.stem == "e5_langgraph" and not importlib.util.find_spec("langgraph"):
+            print("SKIP 풀이 e5_langgraph.py (langgraph 없음)")
+            continue
         args = ["v1", "v2"] if f.stem == "w6_regression" else []
         r = subprocess.run([py, str(f), *args], capture_output=True, text=True)
         ok = r.returncode in (0, 1) and not r.stderr.strip()
@@ -79,6 +82,19 @@ def main():
         "a4_diagnose": ("is_private", "diagnose", "review"),
         "a5_kql": ("by_name", "tokens_by_deployment", "slowest", "alert_windows"),
         "a6_hybrid": ("to_chunks", "rrf", "recall_at"),
+    }.items():
+        s = mod(S / f"{name}.py")
+        patches[name] = {k: getattr(s, k) for k in fns}
+
+    # 에이전트 엔지니어링 과정(E1~E5)과 FDE 실습
+    for name, fns in {
+        "e1_prompt_kit": ("clean", "render", "lint", "parse", "score"),
+        "e2_context": ("total", "clear_results", "compact", "fit", "pick_docs"),
+        "e3_harness": ("decide", "shorten", "execute", "run"),
+        "e4_loop": ("verify", "pick", "stuck", "loop"),
+        "e5_graph": ("merge", "next_of", "run", "resume"),
+        "fde_scope": ("hours", "blockers", "shortlist", "measure", "missed"),
+        "fde_mcp_server": ("reply", "fail", "call_spec", "handle"),
     }.items():
         s = mod(S / f"{name}.py")
         patches[name] = {k: getattr(s, k) for k in fns}
