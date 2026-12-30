@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent 공부 첫걸음 · Agent 공부</title>
+<meta name="description" content="시작: AI 모델, 도구, 다섯 가지 흐름, 실습 준비">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="s0">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html" class=on>시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html">만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">시작 · 언제든 · 약 3시간</div>
+<h1>agent 공부 첫걸음</h1>
+<p class="lead">AI 모델이 무엇을 하는지, agent가 무엇인지, 이 사이트로 어떻게 공부하는지를 처음부터 봅니다. 아무것도 몰라도 됩니다. Python 기초(변수, 함수, if, for)만 있으면 됩니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>5</b>개</span><span class="pill">⏱ 약 3시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 모델, 도구, 되풀이, 기록이라는 네 낱말로 agent를 설명하고, 첫 실습 파일을 내 PC에서 돌려 봅니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li>Python 기초: 변수, 함수, if, for (모르면 <a href="https://docs.python.org/ko/3/tutorial/index.html" target="_blank" rel="noopener">Python 자습서</a> 3~4장)</li><li>그 밖에는 아무것도 몰라도 됩니다</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="w1.html">평가 1주</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>모델에게 지난주 대화를 다시 넣지 않으면 왜 모르나요?</summary><p>모델은 이번 컨텍스트 창에 든 글만 봅니다.</p></details></li><li><details><summary>agent에서 도구를 실제로 실행하는 쪽은?</summary><p>모델이 아니라 우리 코드입니다.</p></details></li><li><details><summary>python practice/x.py를 어느 폴더에서 돌리나요?</summary><p>저장소 맨 위 폴더입니다.</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/6</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/5</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. AI 모델은 무엇을 하나</a><a href="#l2">2. agent는 모델 + 도구 + 되풀이</a><a href="#l3">3. 다섯 가지 흐름과 agent</a><a href="#l4">4. 좋은지 어떻게 아나: 재고, 기록하기</a><a href="#l5">5. 실습 준비: 터미널, Python, 파일</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>AI 모델은 무엇을 하나</h3></div>
+<p class="keyline">글을 받아, 그다음에 올 글을 이어 쓰는 프로그램</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>아주 많이 읽은 사람이 다음에 올 말을 짐작해 이어 말하는 것과 비슷합니다. 그래서 모르는 것도 그럴듯하게 이어 말할 수 있습니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">프롬프트</span><span class="d">지시 + 질문 + 자료</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델 (LLM)</span><span class="d">다음에 올 글을 한 조각씩 고름</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">답</span><span class="d">글, 또는 '이 도구를 불러 줘'</span></div></div><figcaption>그림: 모델 한 번 부르기. 들어가는 글을 프롬프트, 나오는 글을 답이라고 부릅니다.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>말</th><th>쉬운 뜻</th><th>예</th></tr></thead><tbody><tr><td class=nowrap data-h="말"><b>LLM</b> (큰 언어 모델)</td><td data-h="쉬운 뜻">아주 많은 글을 읽고, 글 다음에 올 말을 맞히도록 익힌 프로그램</td><td data-h="예">Claude, GPT</td></tr><tr><td class=nowrap data-h="말"><b>프롬프트</b></td><td data-h="쉬운 뜻">모델에게 건네는 글 전체</td><td data-h="예">'AP-300 사양을 표로 정리해 줘' + 자료</td></tr><tr><td class=nowrap data-h="말"><b>토큰</b></td><td data-h="쉬운 뜻">모델이 글을 자르는 조각. 값과 한도를 이 단위로 셈</td><td data-h="예">한글 한 낱말이 1~3개쯤</td></tr><tr><td class=nowrap data-h="말"><b>컨텍스트 창</b></td><td data-h="쉬운 뜻">한 번에 넣을 수 있는 글의 양. 모델은 창 안의 글만 안다</td><td data-h="예">지난주 대화는 다시 넣지 않으면 모름</td></tr><tr><td class=nowrap data-h="말"><b>지어내기</b> (환각)</td><td data-h="쉬운 뜻">모르는 것을 그럴듯하게 만들어 말함</td><td data-h="예">없는 모델의 소음 값을 만들어 냄</td></tr></tbody></table></div><p>같은 질문에도 답이 조금씩 달라질 수 있습니다. 다음 조각을 고를 때 확률을 쓰기 때문입니다. 그래서 이 사이트는 '한 번 잘 됐다'보다 '여러 번 해도 되나'를 잽니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>모델이 무엇을 알고 무엇을 모르는지 알아야, 어디를 코드로 지키고 어디를 모델에게 맡길지 정할 수 있습니다. 뒤의 모든 과정이 이 그림 위에 서 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모델이 회사 자료를 이미 안다고 생각하기 (넣어 주지 않으면 모릅니다)</li><li>그럴듯한 답이면 맞는 답이라고 믿기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="s0:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>agent는 모델 + 도구 + 되풀이</h3></div>
+<p class="keyline">모델은 '이 도구를 불러 줘'라고 말만 하고, 실제로 부르는 것은 우리 코드다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>전화로 일을 시키는 상사(모델)와 실제로 서류를 찾아오는 비서(우리 코드)입니다. 상사가 '그 서류 가져와'라고 하면 비서가 가져오고, 상사가 보고 다음을 정합니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">질문</span><span class="d">AP-300 사양 알려 줘</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델</span><span class="d">search_spec을 AP-300으로 불러 줘</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">우리 코드</span><span class="d">도구를 실제로 부르고 결과를 붙임</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">모델</span><span class="d">결과를 보고 답을 씀</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">답 + 기록</span><span class="d">단계 3개</span></div></div><div class="vz-back" >↺ 모델이 또 도구를 부르면 다시 · 5번이 넘으면 멈춤</div><figcaption>그림: 이번 실습의 agent가 한 질문을 처리하는 모습. 고리를 몇 번 도는지는 모델이 정하고, 최대 횟수는 코드가 정합니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>도구 (tool)</b>: 모델이 부를 수 있게 이름과 설명을 붙여 둔 함수. 검색, 계산, 파일 저장 같은 일.</li><li><b>되풀이 (loop)</b>: 모델 → 도구 → 모델 … 답이 나올 때까지. 끝없이 돌지 않게 최대 횟수를 둡니다.</li><li><b>기록 (trace)</b>: 모델이 무엇을 말했고 어떤 도구를 어떤 값으로 불렀는지 단계마다 남긴 것. 틀렸을 때 원인을 찾는 재료입니다.</li></ul><p>모델 혼자서는 회사 DB를 열 수 없습니다. 모델이 '이렇게 불러 줘'라고 쓰면, 우리 코드가 정말 불러도 되는지 보고 부릅니다. 그래서 <b>권한과 안전은 모델이 아니라 코드에서</b> 지킵니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>agent가 이상하게 굴 때, 모델이 잘못 판단했는지, 도구가 틀린 값을 줬는지, 코드가 잘못 이었는지를 나눠 볼 수 있어야 고칠 수 있습니다. 평가 과정 2주가 바로 이것입니다.</p></div>
+<div class="box ex"><span class="bt">예시</span><div class="codebox"><button class="copy" type="button">복사</button><pre><code>for _ in range(5):                    # 최대 5번
+    out = model(messages)             # 모델: 답 또는 &quot;도구를 불러 줘&quot;
+    if &quot;answer&quot; in out:
+        return out[&quot;answer&quot;]
+    result = search_spec(**out[&quot;args&quot;])  # 실제로 부르는 것은 우리 코드
+    messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result})
+return &quot;멈춤: 단계가 너무 많아요&quot;</code></pre></div></div>
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모델이 도구를 직접 실행한다고 생각하기</li><li>최대 횟수 없이 돌려 비용이 끝없이 나가기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="s0:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>다섯 가지 흐름과 agent</h3></div>
+<p class="keyline">길을 코드가 정하면 '흐름(workflow)', 모델이 정하면 'agent'. 가장 단순한 것부터</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>집안일에도 순서가 정해진 일(설거지: 헹구기 → 닦기 → 말리기)과, 그때그때 판단이 필요한 일(이사 준비)이 있습니다. 정해진 일은 순서표로, 판단이 많은 일만 사람에게.</p></div>
+<figure class="vz"><div class="vz-cols "><div class="vz-node soft"><span class="nm">이어 하기</span><span class="d">번역 → 검사 → 다듬기</span></div><div class="vz-node soft"><span class="nm">갈라 보내기</span><span class="d">질문 종류별 담당</span></div><div class="vz-node soft"><span class="nm">동시에</span><span class="d">세 관점 동시 검토, 또는 여러 번 묻고 다수결</span></div><div class="vz-node hl"><span class="nm">나눠 맡기기</span><span class="d">지휘 모델이 그때그때 일을 나눔</span></div><div class="vz-node hl"><span class="nm">쓰고 검사하기</span><span class="d">떨어지면 다시 씀</span></div><div class="vz-node vio"><span class="nm">agent</span><span class="d">몇 단계일지 모르는 열린 일</span></div></div><figcaption>그림: Anthropic이 정리한 다섯 가지 흐름. 오른쪽으로 갈수록 모델에게 맡기는 몫이 커집니다.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>흐름</th><th>일상의 예</th><th>언제</th></tr></thead><tbody><tr><td class=nowrap data-h="흐름"><b>이어 하기</b> (prompt chaining)</td><td data-h="일상의 예">초안 → 맞춤법 검사 → 다듬기</td><td data-h="언제">단계가 늘 같음. 사이에 검사를 둠</td></tr><tr><td class=nowrap data-h="흐름"><b>갈라 보내기</b> (routing)</td><td data-h="일상의 예">콜센터가 문의를 담당 부서로 돌림</td><td data-h="언제">종류마다 처리가 다름</td></tr><tr><td class=nowrap data-h="흐름"><b>동시에</b> (parallelization)</td><td data-h="일상의 예">보고서를 세 사람이 나눠 읽기, 또는 셋에게 묻고 다수결</td><td data-h="언제">서로 기다릴 필요 없음</td></tr><tr><td class=nowrap data-h="흐름"><b>나눠 맡기기</b> (orchestrator-workers)</td><td data-h="일상의 예">반장이 일을 보고 그때그때 나눠 줌</td><td data-h="언제">몇 조각일지 미리 모름</td></tr><tr><td class=nowrap data-h="흐름"><b>쓰고 검사하기</b> (evaluator-optimizer)</td><td data-h="일상의 예">선생님이 첨삭하고 다시 쓰게 함</td><td data-h="언제">기준이 분명함</td></tr></tbody></table></div><p>이 글은 <b>가장 단순한 방법부터</b> 쓰라고 권합니다. 프롬프트 한 번으로 되면 거기서 멈추고, 안 될 때만 흐름을, 그래도 안 될 때만 agent를 씁니다. 이 사이트의 E5(그래프)와 E4(루프)가 이 표를 더 깊이 다룹니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>무엇이든 agent로 만들면 느리고 비싸고 예측하기 어렵습니다. 일의 모양을 보고 맞는 흐름을 고르는 눈이 agent 개발자의 첫 번째 실력입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>처음부터 여러 agent를 잇는 큰 구조로 시작하기</li><li>흐름 이름을 외우는 데서 멈추기 (내 일 하나를 골라 어느 모양인지 그려 보는 것이 공부입니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="s0:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>좋은지 어떻게 아나: 재고, 기록하기</h3></div>
+<p class="keyline">'잘 되는 것 같다'를 '20건 중 17건'으로 바꾸는 것이 첫 과정의 일</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>다이어트를 하려면 먼저 체중계와 기록장이 있어야 합니다. 그래야 무엇이 효과 있었는지 압니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">기록</span><span class="d">단계마다 무엇을 했나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">재기</span><span class="d">정답과 견줘 몇 건 맞았나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">고치기</span><span class="d">프롬프트, 도구, 흐름</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">다시 재기</span><span class="d">같은 문제로</span></div></div><div class="vz-back" >↺ 고칠 때마다 다시</div><figcaption>그림: 이 사이트가 순서를 정한 까닭. 재는 법을 먼저 익혀야 뒤에서 만든 것이 나아졌는지 알 수 있습니다.</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>평가</b>: 정해 둔 문제들(평가셋)로 agent를 돌리고 맞았는지 채점해 숫자로 남기는 일.</li><li><b>tracing</b>: agent가 일하는 동안 단계마다 기록을 남기는 일. 틀린 답의 원인을 찾는 재료.</li><li><b>회귀</b>: 하나를 고쳤더니 되던 것이 망가지는 일. 같은 평가셋을 다시 돌려 잡습니다.</li></ul><p>그래서 첫 과정이 <a href="eval.html">평가·tracing 6주</a>입니다. 클라우드(Azure), 도구 잇기(MCP), 흐름(LangGraph), 만들기 다섯 단계, 보안, 서비스로 내보내기(FastAPI, Docker)는 모두 이 위에 쌓입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>회사에서도, 면접에서도 '얼마나 좋아졌나'를 숫자로 말할 수 있어야 합니다. 재는 법이 없으면 무엇을 고쳐도 좋아졌는지 모릅니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>평가를 다 만든 뒤에 하는 일로 미루기</li><li>평균 점수 하나만 보고 틀린 건을 읽지 않기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="s0:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>실습 준비: 터미널, Python, 파일</h3></div>
+<p class="keyline">저장소를 받아, 맨 위 폴더에서 python practice/파일이름.py</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>요리 실습 전에 앞치마 입고 재료 꺼내 두기입니다. 한 번 해 두면 다음부터는 바로 시작합니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">받기</span><span class="d">GitHub에서 Code → Download ZIP, 압축 풀기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">터미널 열기</span><span class="d">Windows: PowerShell · Mac: 터미널</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">폴더로 가기</span><span class="d">cd agents_study-main</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">돌리기</span><span class="d">python practice/s0_first_agent.py</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">읽기</span><span class="d">통과 / 다시 보기 / 아직</span></div></div><figcaption>그림: 실습 한 번의 순서. 한 번만 해 두면 모든 과정에서 같습니다.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>필요한 것</th><th>어느 과정</th><th>설치</th></tr></thead><tbody><tr><td class=nowrap data-h="필요한 것"><b>Python 3.11 이상</b></td><td data-h="어느 과정">전부 (3.9로도 대부분 되지만 LangGraph와 FastAPI는 3.11부터)</td><td data-h="설치">python.org에서 내려받기. 설치 때 'Add to PATH' 체크(Windows)</td></tr><tr><td class=nowrap data-h="필요한 것"><b>가상 환경</b></td><td data-h="어느 과정">따로 설치할 것이 있는 과정</td><td data-h="설치"><code>python -m venv .venv</code> 뒤 켜기: Windows <code>.venv\Scripts\activate</code>, Mac <code>source .venv/bin/activate</code></td></tr><tr><td class=nowrap data-h="필요한 것"><b>pip로 설치</b></td><td data-h="어느 과정">평가 3주, LangGraph, FastAPI</td><td data-h="설치"><code>pip install opentelemetry-sdk</code>, <code>pip install langgraph</code>, <code>pip install "fastapi[standard]"</code></td></tr><tr><td class=nowrap data-h="필요한 것"><b>Docker</b> (선택)</td><td data-h="어느 과정">Docker 파트의 직접 빌드</td><td data-h="설치">Docker Desktop. 없어도 점검 실습은 됨</td></tr></tbody></table></div><p>실습 파일 맨 위에는 할 일(TODO)이 있고, 맨 아래 <b>자체 확인</b>이 줄마다 <b>통과</b> 또는 <b>다시 보기</b>를 알려 줍니다. 아직 채우지 않은 TODO가 있으면 '아직: TODO 1'처럼 나옵니다. 막히면 같은 이름의 <code>solutions/</code> 파일이 풀이입니다.</p><p>데이터는 <b>JSON</b> 파일이 많습니다. 중괄호 {이름: 값}과 대괄호 [목록]으로 된 글이고, Python의 사전(dict)과 목록(list)으로 그대로 읽힙니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>실행 준비에서 막히면 공부를 시작도 못 합니다. 한 번만 맞춰 두면 25주 내내 같은 방법으로 돌립니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>저장소 맨 위 폴더가 아닌 곳에서 돌려 '파일이 없음' 오류 보기</li><li>가상 환경을 켜지 않고 pip install 해서 다른 프로그램과 섞이기</li><li>Python 2나 오래된 판으로 돌리기 (<code>python --version</code>으로 확인)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="s0:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 가장 작은 agent 돌려 보기</h3>
+<p class="muted" style="margin:0">JSON 읽기, 도구 하나, 모델과 도구를 오가는 고리, 기록 세기를 직접 채웁니다. 40줄 정도입니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · 표준 라이브러리만 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">질문 2개, 사양 파일</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">모델 → 도구 → 모델</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">답과 단계 기록</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/s0_specs.json" target="_blank" rel="noopener"><code>data/s0_specs.json</code></a><span class="muted small">가짜 공기청정기 3종의 사양</span><a class="fl" href="data/s0_specs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;AP-100&quot;: {
+  &quot;소비전력&quot;: &quot;25W&quot;,
+  &quot;소음&quot;: &quot;24dB&quot;,
+  &quot;적용면적&quot;: &quot;33㎡&quot;,
+  &quot;무게&quot;: &quot;4.2kg&quot;,
+  &quot;필터&quot;: &quot;H13&quot;
+ },
+ &quot;AP-300&quot;: {
+  &quot;소비전력&quot;: &quot;45W&quot;,
+  &quot;소음&quot;: &quot;29dB&quot;,
+  &quot;적용면적&quot;: &quot;66㎡&quot;,
+  &quot;무게&quot;: &quot;7.1kg&quot;,
+  &quot;필터&quot;: &quot;H14&quot;
+… 모두 23줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="s0:pr1"><span class="sn">1</span><span class="st"><b>TODO 1</b>: JSON 파일 읽기</span></label></li><li><label><input type="checkbox" data-key="s0:pr2"><span class="sn">2</span><span class="st"><b>TODO 2</b>: 도구 <code>search_spec</code> 만들기. 없는 모델이면 오류를 돌려줍니다.</span></label></li><li><label><input type="checkbox" data-key="s0:pr3"><span class="sn">3</span><span class="st"><b>TODO 3</b>: 모델과 도구를 오가는 고리. 단계마다 기록을 남깁니다.</span></label></li><li><label><input type="checkbox" data-key="s0:pr4"><span class="sn">4</span><span class="st"><b>TODO 4</b>: 기록에서 단계 수 세기</span></label></li><li><label><input type="checkbox" data-key="s0:pr5"><span class="sn">5</span><span class="st"><code>max_steps</code>를 1로 바꿔 돌려 보기. 무엇이 달라지나요?</span></label></li><li><label><input type="checkbox" data-key="s0:pr6"><span class="sn">6</span><span class="st">AP-900을 물었을 때의 기록을 읽고, 답이 왜 그렇게 나왔는지 한 줄로 적기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/s0_first_agent.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/s0_first_agent.py" target="_blank" rel="noopener"><code>practice/s0_first_agent.py</code></a> · <a href="practice/s0_first_agent.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;시작 실습: 가장 작은 agent 를 직접 돌려 봅니다. 가짜 모델이 &#x27;도구를 불러 줘&#x27;라고 하면 도구를 부르고, 결과를 다시 모델에게 줍니다.
+진짜 AI 모델은 부르지 않습니다. 모델 자리에는 정해진 대로 움직이는 가짜가 들어 있습니다 (시작 코드).
+실행: python practice/s0_first_agent.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import re
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+class FakeModel:
+    &quot;&quot;&quot;가짜 모델. 대화(messages)를 보고 &#x27;도구를 부르겠다&#x27; 또는 &#x27;답하겠다&#x27; 중 하나를 돌려줍니다.
+    진짜 모델도 이렇게 둘 중 하나를 돌려준다는 점이 같습니다.&quot;&quot;&quot;
+
+    def __call__(self, messages):
+        last = messages[-1]
+        if last[&quot;role&quot;] == &quot;user&quot;:  # 질문을 처음 받으면: 모델 이름을 찾아 도구를 부르겠다고 함
+            m = re.search(r&quot;AP-?\d+&quot;, last[&quot;content&quot;])
+            return {&quot;tool&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: m.group(0) if m else &quot;&quot;}}
+        result = last[&quot;content&quot;]  # 도구 결과를 받으면: 그걸 보고 답함
+        if &quot;error&quot; in result:
+            return {&quot;answer&quot;: f&quot;찾지 못했어요 ({result[&#x27;error&#x27;]}). 모델 이름을 다시 알려 주세요.&quot;}
+        return {&quot;answer&quot;: &quot;, &quot;.join(f&quot;{k} {v}&quot; for k, v in result.items())}
+
+
+class StubbornModel:
+    &quot;&quot;&quot;끝없이 도구만 부르는 가짜 모델. 멈춤 장치를 시험할 때 씁니다&quot;&quot;&quot;
+
+    def __call__(self, messages):
+        return {&quot;tool&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;AP-300&quot;}}
+
+
+def load_specs():
+    &quot;&quot;&quot;TODO 1: data/s0_specs.json 을 읽어 사전(dict)으로 돌려주기.
+    힌트: json.loads((DATA / &quot;s0_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def search_spec(model):
+    &quot;&quot;&quot;TODO 2: 도구. 모델이 있으면 그 사양 사전을, 없으면 {&quot;error&quot;: &quot;not_found: 모델이름&quot;} 을 돌려주기&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def run_agent(question, model, log, max_steps=5):
+    &quot;&quot;&quot;TODO 3: agent 한 번 돌리기. 아래 순서를 max_steps 번까지 되풀이합니다.
+    1) out = model(messages) 를 부르고 log 에 {&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: out} 를 남긴다
+    2) out 에 &quot;answer&quot; 가 있으면 그 글을 돌려주고 끝
+    3) 아니면 도구를 부른다: result = search_spec(**out[&quot;args&quot;]), log 에 {&quot;kind&quot;: &quot;tool&quot;, &quot;name&quot;: out[&quot;tool&quot;], &quot;args&quot;: out[&quot;args&quot;], &quot;result&quot;: result}
+    4) messages 에 {&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result} 를 붙이고 1)로
+    max_steps 번 돌아도 답이 없으면 &quot;멈춤: 단계가 너무 많아요&quot; 를 돌려준다&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def count(log):
+    &quot;&quot;&quot;TODO 4: 기록(log)에서 종류별 단계 수 세기. 예: {&quot;model&quot;: 2, &quot;tool&quot;: 1}&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def check():
+    try:
+        specs = load_specs()
+        miss = search_spec(&quot;AP-900&quot;)
+        log1, log2, log3 = [], [], []
+        a1 = run_agent(&quot;AP-300 사양 알려 줘&quot;, FakeModel(), log1)
+        a2 = run_agent(&quot;AP-900 사양 알려 줘&quot;, FakeModel(), log2)
+        a3 = run_agent(&quot;AP-300 사양 알려 줘&quot;, StubbornModel(), log3)
+        c1 = count(log1)
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;파일을 읽어 모델 3개를 찾음&quot;, sorted(specs) == [&quot;AP-100&quot;, &quot;AP-300&quot;, &quot;AP-500&quot;]),
+        (&quot;없는 모델은 오류로 알려 줌&quot;, miss == {&quot;error&quot;: &quot;not_found: AP-900&quot;}),
+        (&quot;AP-300 답에 소음 29dB가 들어 있음&quot;, &quot;소음 29dB&quot; in a1),
+        (&quot;기록이 모델 → 도구 → 모델 순서&quot;, [e[&quot;kind&quot;] for e in log1] == [&quot;model&quot;, &quot;tool&quot;, &quot;model&quot;]),
+        (&quot;없는 모델이면 지어내지 않고 되물음&quot;, &quot;찾지 못했어요&quot; in a2),
+        (&quot;도구만 부르는 모델은 5번에서 멈춤&quot;, a3.startswith(&quot;멈춤&quot;) and count(log3) == {&quot;model&quot;: 5, &quot;tool&quot;: 5}),
+        (&quot;단계 수 세기&quot;, c1 == {&quot;model&quot;: 2, &quot;tool&quot;: 1}),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: 기록(log)이 없었다면 a2 가 왜 &#x27;찾지 못했어요&#x27;라고 했는지 어떻게 알 수 있을까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 7줄이 모두 <b>통과</b></li><li>AP-300 답에 '소음 29dB'</li><li>기록이 모델 → 도구 → 모델 세 단계</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>가짜 모델(FakeModel)은 질문을 받으면 도구를 부르겠다고 하고, 결과를 받으면 답을 씁니다. 진짜 모델도 이 두 가지 중 하나를 돌려준다는 점이 같습니다. 고리를 도는 쪽, 도구를 실제로 부르는 쪽, 기록을 남기는 쪽은 모두 우리 코드입니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/s0_first_agent.py" target="_blank" rel="noopener"><code>solutions/s0_first_agent.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;시작 실습: 가장 작은 agent 를 직접 돌려 봅니다. 가짜 모델이 &#x27;도구를 불러 줘&#x27;라고 하면 도구를 부르고, 결과를 다시 모델에게 줍니다.
+진짜 AI 모델은 부르지 않습니다. 모델 자리에는 정해진 대로 움직이는 가짜가 들어 있습니다 (풀이).
+실행: python solutions/s0_first_agent.py
+&quot;&quot;&quot;
+import json
+import pathlib
+import re
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+
+
+class FakeModel:
+    &quot;&quot;&quot;가짜 모델. 대화(messages)를 보고 &#x27;도구를 부르겠다&#x27; 또는 &#x27;답하겠다&#x27; 중 하나를 돌려줍니다.
+    진짜 모델도 이렇게 둘 중 하나를 돌려준다는 점이 같습니다.&quot;&quot;&quot;
+
+    def __call__(self, messages):
+        last = messages[-1]
+        if last[&quot;role&quot;] == &quot;user&quot;:  # 질문을 처음 받으면: 모델 이름을 찾아 도구를 부르겠다고 함
+            m = re.search(r&quot;AP-?\d+&quot;, last[&quot;content&quot;])
+            return {&quot;tool&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: m.group(0) if m else &quot;&quot;}}
+        result = last[&quot;content&quot;]  # 도구 결과를 받으면: 그걸 보고 답함
+        if &quot;error&quot; in result:
+            return {&quot;answer&quot;: f&quot;찾지 못했어요 ({result[&#x27;error&#x27;]}). 모델 이름을 다시 알려 주세요.&quot;}
+        return {&quot;answer&quot;: &quot;, &quot;.join(f&quot;{k} {v}&quot; for k, v in result.items())}
+
+
+class StubbornModel:
+    &quot;&quot;&quot;끝없이 도구만 부르는 가짜 모델. 멈춤 장치를 시험할 때 씁니다&quot;&quot;&quot;
+
+    def __call__(self, messages):
+        return {&quot;tool&quot;: &quot;search_spec&quot;, &quot;args&quot;: {&quot;model&quot;: &quot;AP-300&quot;}}
+
+
+def load_specs():
+    &quot;&quot;&quot;data/s0_specs.json 을 읽어 사전(dict)으로 돌려주기.
+    힌트: json.loads((DATA / &quot;s0_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))&quot;&quot;&quot;
+    return json.loads((DATA / &quot;s0_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+
+
+def search_spec(model):
+    &quot;&quot;&quot;도구. 모델이 있으면 그 사양 사전을, 없으면 {&quot;error&quot;: &quot;not_found: 모델이름&quot;} 을 돌려주기&quot;&quot;&quot;
+    specs = load_specs()
+    return specs[model] if model in specs else {&quot;error&quot;: f&quot;not_found: {model}&quot;}
+
+
+def run_agent(question, model, log, max_steps=5):
+    &quot;&quot;&quot;agent 한 번 돌리기. 아래 순서를 max_steps 번까지 되풀이합니다.
+    1) out = model(messages) 를 부르고 log 에 {&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: out} 를 남긴다
+    2) out 에 &quot;answer&quot; 가 있으면 그 글을 돌려주고 끝
+    3) 아니면 도구를 부른다: result = search_spec(**out[&quot;args&quot;]), log 에 {&quot;kind&quot;: &quot;tool&quot;, &quot;name&quot;: out[&quot;tool&quot;], &quot;args&quot;: out[&quot;args&quot;], &quot;result&quot;: result}
+    4) messages 에 {&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result} 를 붙이고 1)로
+    max_steps 번 돌아도 답이 없으면 &quot;멈춤: 단계가 너무 많아요&quot; 를 돌려준다&quot;&quot;&quot;
+    messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}]
+    for _ in range(max_steps):
+        out = model(messages)
+        log.append({&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: out})
+        if &quot;answer&quot; in out:
+            return out[&quot;answer&quot;]
+        result = search_spec(**out[&quot;args&quot;])
+        log.append({&quot;kind&quot;: &quot;tool&quot;, &quot;name&quot;: out[&quot;tool&quot;], &quot;args&quot;: out[&quot;args&quot;], &quot;result&quot;: result})
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: result})
+    return &quot;멈춤: 단계가 너무 많아요&quot;
+
+
+def count(log):
+    &quot;&quot;&quot;기록(log)에서 종류별 단계 수 세기. 예: {&quot;model&quot;: 2, &quot;tool&quot;: 1}&quot;&quot;&quot;
+    c = {}
+    for e in log:
+        c[e[&quot;kind&quot;]] = c.get(e[&quot;kind&quot;], 0) + 1
+    return c
+
+
+if __name__ == &quot;__main__&quot;:
+    for q in (&quot;AP-300 사양 알려 줘&quot;, &quot;AP-900 사양 알려 줘&quot;):
+        log = []
+        print(&quot;질문:&quot;, q)
+        print(&quot;답:  &quot;, run_agent(q, FakeModel(), log))
+        for i, e in enumerate(log, 1):
+            print(f&quot;   {i}. {e[&#x27;kind&#x27;]:&lt;5}&quot;, e.get(&quot;out&quot;) or {&quot;도구&quot;: e[&quot;name&quot;], &quot;인자&quot;: e[&quot;args&quot;], &quot;결과&quot;: e[&quot;result&quot;]})
+        print(&quot;   단계 수:&quot;, count(log))
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">질문: AP-300 사양 알려 줘
+답:   소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14
+   1. model {&#x27;tool&#x27;: &#x27;search_spec&#x27;, &#x27;args&#x27;: {&#x27;model&#x27;: &#x27;AP-300&#x27;}}
+   2. tool  {&#x27;도구&#x27;: &#x27;search_spec&#x27;, &#x27;인자&#x27;: {&#x27;model&#x27;: &#x27;AP-300&#x27;}, &#x27;결과&#x27;: {&#x27;소비전력&#x27;: &#x27;45W&#x27;, &#x27;소음&#x27;: &#x27;29dB&#x27;, &#x27;적용면적&#x27;: &#x27;66㎡&#x27;, &#x27;무게&#x27;: &#x27;7.1kg&#x27;, &#x27;필터&#x27;: &#x27;H14&#x27;}}
+   3. model {&#x27;answer&#x27;: &#x27;소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14&#x27;}
+   단계 수: {&#x27;model&#x27;: 2, &#x27;tool&#x27;: 1}
+질문: AP-900 사양 알려 줘
+답:   찾지 못했어요 (not_found: AP-900). 모델 이름을 다시 알려 주세요.
+   1. model {&#x27;tool&#x27;: &#x27;search_spec&#x27;, &#x27;args&#x27;: {&#x27;model&#x27;: &#x27;AP-900&#x27;}}
+   2. tool  {&#x27;도구&#x27;: &#x27;search_spec&#x27;, &#x27;인자&#x27;: {&#x27;model&#x27;: &#x27;AP-900&#x27;}, &#x27;결과&#x27;: {&#x27;error&#x27;: &#x27;not_found: AP-900&#x27;}}
+   3. model {&#x27;answer&#x27;: &#x27;찾지 못했어요 (not_found: AP-900). 모델 이름을 다시 알려 주세요.&#x27;}
+   단계 수: {&#x27;model&#x27;: 2, &#x27;tool&#x27;: 1}</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 5</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="s0:ck1"><span class="ck-t"><span>LLM, 프롬프트, 토큰, 컨텍스트 창을 쉬운 말로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="s0:ck2"><span class="ck-t"><span>agent가 모델 + 도구 + 되풀이라는 것을 그림으로 그릴 수 있다</span><small>도구를 실제로 부르는 쪽은 코드</small></span></label></li><li><label><input type="checkbox" data-key="s0:ck3"><span class="ck-t"><span>다섯 가지 흐름 중 내 일에 맞는 것을 하나 고를 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="s0:ck4"><span class="ck-t"><span>평가와 tracing이 왜 먼저인지 말할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="s0:ck5"><span class="ck-t"><span>실습 파일을 내 PC에서 돌리고 통과/다시 보기를 읽을 수 있다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="s0"><details><summary><span class="qn">Q1</span><span class="q">모델에게 '지난주에 말한 그 모델'이라고 하면 왜 못 알아들을 수 있나요?</span><span class="chev">›</span></summary><div class="ans"><p>모델은 이번 컨텍스트 창에 든 글만 압니다. 지난 대화를 다시 넣어 주지 않으면 모릅니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">agent가 DB를 지웠다면 누구의 책임일까요?</span><span class="chev">›</span></summary><div class="ans"><p>지우는 도구를 주고, 묻지 않고 부르게 한 코드입니다. 모델은 '불러 줘'라고 말했을 뿐이고, 실제 실행과 권한은 코드가 정합니다. E3와 보안 파트에서 다룹니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">'자료를 요약해 표로 만들고, 빠진 값이 있으면 다시'는 어느 흐름인가요?</span><span class="chev">›</span></summary><div class="ans"><p>이어 하기와 쓰고 검사하기를 합친 모양입니다. 길이 정해져 있으니 agent까지 갈 필요가 없습니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">실습을 돌렸더니 '아직: TODO 3'이 나왔습니다. 무엇을 뜻하나요?</span><span class="chev">›</span></summary><div class="ans"><p>TODO 3 함수를 아직 채우지 않았다는 뜻입니다. 고장이 아닙니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="s0" placeholder="예: 내 일 하나와 그 흐름 모양"></textarea>
+<div class="saved" data-saved="s0">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (2024-12-19)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a></li><li><span class="chip acc">Anthropic</span> <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">Claude 문서: Tool use</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.python.org/ko/3/tutorial/index.html" target="_blank" rel="noopener">Python 자습서 (한국어)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.python.org/ko/3/library/venv.html" target="_blank" rel="noopener">Python 문서: venv 가상 환경 (한국어)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.python.org/ko/3/library/json.html" target="_blank" rel="noopener">Python 문서: json (한국어)</a></li></ul>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>학습 지도</a><a class="next" href="w1.html"><small>다음 →</small>평가 1주 생각의 틀</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="s0">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-30 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

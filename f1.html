@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastAPI로 agent를 API로 · Agent 공부</title>
+<meta name="description" content="FastAPI: 경로, 입력 검사, 열쇠, 테스트">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="f1">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html">만들기</a><a href="ops.html" class=on>운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="ops.html">전체</a><a href="sec.html" data-week="sec" data-ls="6" data-pr="6" data-ck="6">보안</a><a href="f1.html" data-week="f1" data-ls="5" data-pr="6" data-ck="6" class=on>FastAPI</a><a href="f2.html" data-week="f2" data-ls="5" data-pr="5" data-ck="6">Docker</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">FastAPI · 5/24(월) ~ 5/30(일)</div>
+<h1>FastAPI로 agent를 API로</h1>
+<p class="lead">만든 agent를 다른 화면과 시스템이 부를 수 있게 웹 API로 감쌉니다. 웹을 처음 보는 사람을 위해 HTTP부터 시작합니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5~6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · FastAPI로 창구를 만들고, 들어오는 것을 검사하고, 열쇠를 확인하고, 테스트까지 해서 agent를 서비스로 내놓을 수 있습니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li>HTTP를 처음 봐도 됩니다 (레슨 1부터)</li><li><a href="s0.html#l2">시작 레슨 2</a>: 가짜 agent</li><li>준비: Python 3.11 이상, <code>pip install "fastapi[standard]"</code></li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="f1.html#practice">FastAPI 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>열쇠가 없을 때와 모양이 틀렸을 때의 상태 코드는?</summary><p>401과 422</p></details></li><li><details><summary>열쇠를 어디에 두나요?</summary><p>환경 변수 (코드 밖)</p></details></li><li><details><summary>서버를 켜지 않고 시험하는 것은?</summary><p>TestClient</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/6</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 17 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. 웹 API가 뭔가: 창구와 주문서</a><a href="#l2">2. FastAPI 첫 화면: 경로 함수와 저절로 생기는 설명서</a><a href="#l3">3. 들어오는 것 검사: Pydantic 모델</a><a href="#l4">4. 열쇠와 Depends: 누가 부르나</a><a href="#l5">5. 테스트, 그리고 오래 걸리는 일</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>웹 API가 뭔가: 창구와 주문서</h3></div>
+<p class="keyline">정해진 주소로, 정해진 모양의 주문서를 내면, 정해진 모양의 답과 번호표가 온다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>은행 창구처럼, 정해진 창구(경로)에 정해진 양식(몸통)을 내면 정해진 답과 번호표를 줍니다. 양식이 틀리면 돌려보냅니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">보내는 쪽</span><span class="d">화면, 다른 프로그램, 사람</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">요청</span><span class="d">POST /ask · 머리글 X-API-Key · 몸통 {"question": ...}</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">우리 API</span><span class="d">열쇠 확인 → 모양 확인 → agent 실행</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">답</span><span class="d">200 + {"answer", "trace_id"}</span></div></div><figcaption>그림: 요청 한 번. 실습의 POST /ask입니다.</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>말</th><th>뜻</th><th>식당에 빗대면</th></tr></thead><tbody><tr><td class=nowrap data-h="말"><b>HTTP</b></td><td data-h="뜻">웹에서 요청과 답을 주고받는 약속</td><td data-h="식당에 빗대면">주문 규칙</td></tr><tr><td class=nowrap data-h="말"><b>경로</b> (path)</td><td data-h="뜻">/ask, /traces/{번호}</td><td data-h="식당에 빗대면">창구 이름</td></tr><tr><td class=nowrap data-h="말"><b>방법</b> (method)</td><td data-h="뜻">GET 보기, POST 새로 맡기기, PUT·PATCH 고치기, DELETE 지우기</td><td data-h="식당에 빗대면">물어보기 / 주문하기</td></tr><tr><td class=nowrap data-h="말"><b>머리글</b> (header)</td><td data-h="뜻">몸통 밖의 덧붙임. 열쇠, 형식</td><td data-h="식당에 빗대면">회원 카드</td></tr><tr><td class=nowrap data-h="말"><b>몸통</b> (body)</td><td data-h="뜻">보내는 내용. 보통 JSON</td><td data-h="식당에 빗대면">주문서</td></tr><tr><td class=nowrap data-h="말"><b>상태 코드</b></td><td data-h="뜻">답의 첫머리 숫자</td><td data-h="식당에 빗대면">'됐어요', '카드 없어요'</td></tr></tbody></table></div><div class="tablewrap stack-sm"><table><thead><tr><th>코드</th><th>뜻</th><th>실습에서</th></tr></thead><tbody><tr><td class=nowrap data-h="코드"><b>200</b></td><td data-h="뜻">됨</td><td data-h="실습에서">답이 옴</td></tr><tr><td class=nowrap data-h="코드"><b>401</b></td><td data-h="뜻">누군지 모름 (열쇠 없음)</td><td data-h="실습에서">X-API-Key 빠짐</td></tr><tr><td class=nowrap data-h="코드"><b>403</b></td><td data-h="뜻">누군지는 알지만 못 함</td><td data-h="실습에서">A2 레슨 1</td></tr><tr><td class=nowrap data-h="코드"><b>404</b></td><td data-h="뜻">그런 것 없음</td><td data-h="실습에서">없는 기록 번호</td></tr><tr><td class=nowrap data-h="코드"><b>409</b></td><td data-h="뜻">지금 상태와 부딪힘</td><td data-h="실습에서">이미 정한 승인</td></tr><tr><td class=nowrap data-h="코드"><b>422</b></td><td data-h="뜻">주문서 모양이 틀림</td><td data-h="실습에서">빈 질문</td></tr><tr><td class=nowrap data-h="코드"><b>429</b></td><td data-h="뜻">너무 많이 보냄</td><td data-h="실습에서">A3 레슨 4</td></tr><tr><td class=nowrap data-h="코드"><b>500</b></td><td data-h="뜻">우리 쪽 고장</td><td data-h="실습에서">잡지 못한 예외</td></tr></tbody></table></div></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>agent를 다른 화면이나 시스템에서 쓰려면 창구가 있어야 합니다. 상태 코드를 제대로 나눠 두면, 부르는 쪽이 숫자만 보고 무엇을 할지 압니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>모든 실패를 200에 {"error": ...}로 돌려주기</li><li>GET으로 무언가를 바꾸기 (주소만 열어도 바뀌어 버림)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="f1:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>FastAPI 첫 화면: 경로 함수와 저절로 생기는 설명서</h3></div>
+<p class="keyline">함수 위에 @app.get("/주소") 한 줄이면 창구가 하나 생긴다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>가게 문 옆에 메뉴판을 붙여 두면 손님이 알아서 봅니다. FastAPI는 창구를 만들면 메뉴판(/docs)을 저절로 붙여 줍니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">설치</span><span class="d">pip install "fastapi[standard]"</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">main.py</span><span class="d">app = FastAPI() + 경로 함수</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">켜기</span><span class="d">fastapi dev main.py</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">열기</span><span class="d">http://127.0.0.1:8000/docs</span></div></div><figcaption>그림: 처음 세 걸음. 공식 자습서(한국어)와 같은 순서입니다.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get(&quot;/health&quot;)
+def health():
+    return {&quot;status&quot;: &quot;ok&quot;}          # 사전을 돌려주면 JSON으로 바뀜
+
+@app.get(&quot;/traces/{trace_id}&quot;)
+def trace(trace_id: str):            # 주소 속 {trace_id}가 인자로
+    ...</code></pre></div><ul class="plain"><li><code>fastapi dev</code>는 코드를 고치면 저절로 다시 켜지는 개발용, <code>fastapi run</code>은 운영용입니다. Docker 파트에서 run을 씁니다.</li><li><b>/docs</b>에 들어가면 창구 목록과 시험해 보는 화면이 저절로 생깁니다. 그 바탕이 <b>/openapi.json</b>(OpenAPI 설명서)입니다. 실습 확인 마지막 줄이 이것을 봅니다.</li><li>FastAPI는 Python 3.11 이상이 필요합니다(지금 판 0.170.4).</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>화면을 만드는 사람, 다른 팀의 시스템, 나중의 나에게 '이렇게 부르면 된다'를 따로 문서로 쓰지 않아도 됩니다. 함수가 곧 설명서입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>저장소 밖의 엉뚱한 폴더에서 fastapi dev를 켜 '앱을 못 찾음' 보기</li><li>운영에서 dev로 켜 두기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="f1:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>들어오는 것 검사: Pydantic 모델</h3></div>
+<p class="keyline">주문서의 모양을 클래스로 적으면, 틀린 주문서는 함수에 닿기 전에 422로 돌아간다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>주문서에 빈칸이 있으면 창구 직원이 요리사에게 넘기기 전에 돌려보냅니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">몸통</span><span class="d">{"question": ""}</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node bad"><span class="nm">Pydantic 검사</span><span class="d">min_length=1 어김</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">422</span><span class="d">어느 칸이 왜 틀렸는지 자세히</span></div></div><figcaption>그림: 빈 질문이 막히는 곳. 우리 함수는 불리지도 않습니다.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>class Ask(BaseModel):
+    question: str = Field(min_length=1, max_length=200)
+
+class Decision(BaseModel):
+    decision: Literal[&quot;승인&quot;, &quot;반려&quot;]     # 이 두 말 말고는 422
+
+@app.post(&quot;/ask&quot;, response_model=Answer)  # 나가는 답도 모양대로만
+def ask(body: Ask): ...</code></pre></div><p>들어오는 쪽 검사는 보안 파트의 '입력 검사'와 다릅니다. 이것은 <b>모양</b>(빈칸, 길이, 정해진 말)을 보고, 보안 검사는 <b>뜻</b>(지시 바꾸기)을 봅니다. 둘 다 있어야 합니다. <code>response_model</code>은 나가는 답에서 정해 두지 않은 칸을 빼 주므로, 내부 값이 실수로 새는 것도 줄입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>agent에 들어가는 질문 길이를 막아 두기만 해도 비용 폭주(보안 파트 LLM06)와 이상한 입력의 상당수를 앞에서 끊습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>dict로 받고 함수 안에서 if로 하나씩 검사하기</li><li>답 모양을 정하지 않아 내부 기록까지 그대로 내보내기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="f1:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>열쇠와 Depends: 누가 부르나</h3></div>
+<p class="keyline">열쇠 검사를 함수 하나로 만들고, 필요한 창구에 Depends로 붙인다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>회원 전용 창구는 입구에서 회원 카드를 한 번 확인하고, 카드 확인 담당을 창구마다 따로 두지 않습니다.</p></div>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node bad"><span class="nm">열쇠 없음</span><span class="d">require_key가 401을 냄 → 경로 함수는 불리지 않음</span></div><div class="vz-node good"><span class="nm">열쇠 맞음</span><span class="d">require_key 통과 → 경로 함수 실행</span></div></div><figcaption>그림: 열쇠가 맞을 때와 틀릴 때.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>API_KEY = os.environ.get(&quot;APP_API_KEY&quot;, &quot;dev-key-fake&quot;)   # 코드에 진짜 열쇠를 쓰지 않음
+
+def require_key(x_api_key: str | None = Header(default=None)):
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail=&quot;열쇠가 없거나 틀림&quot;)
+
+@app.post(&quot;/ask&quot;)
+def ask(body: Ask, _: None = Depends(require_key)): ...</code></pre></div><ul class="plain"><li><b>Depends</b>: '이 창구는 이것부터 한다'를 적는 FastAPI의 방법. 열쇠, DB 연결, 현재 사용자 찾기에 씁니다.</li><li><b>열쇠는 환경 변수로</b>: 코드와 저장소에 넣지 않습니다. Docker 파트에서 실행할 때 넣는 법을 봅니다.</li><li><b>회사에서는</b>: 고정 열쇠보다 Entra ID 토큰(A2 레슨 4)이 낫습니다. 실습은 흐름을 보려고 단순하게 했습니다.</li><li><b>/health는 열어 둠</b>: 살아 있는지 보는 창구는 열쇠 없이. 대신 내부 정보를 담지 않습니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>누가 불렀는지 모르면 감사 기록(보안 레슨 6)도, 사용자별 한도도 만들 수 없습니다. 창구마다 따로 검사하면 하나를 빼먹기 쉽습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>열쇠를 코드에 써서 저장소에 올리기</li><li>열쇠가 틀렸을 때 '열쇠는 abc로 시작해야 함'처럼 힌트 주기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="f1:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>테스트, 그리고 오래 걸리는 일</h3></div>
+<p class="keyline">서버를 켜지 않고 TestClient로 시험하고, 기다리는 일은 번호표를 준다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>옷 수선집은 맡기면 바로 옷을 주지 않고 번호표를 줍니다. 오래 걸리는 일은 번호표로 나중에 찾아갑니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">POST /ask</span><span class="d">'…저장해 줘'</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">답</span><span class="d">approval_id + '(저장은 승인 뒤에)'</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">POST /approvals/{번호}</span><span class="d">승인</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">200</span><span class="d">다시 보내면 409</span></div></div><figcaption>그림: 저장 요청을 바로 하지 않고 승인 번호를 주는 흐름 (실습 TODO 2, 4).</figcaption></figure>
+<div class="body">
+<ul class="plain"><li><b>TestClient</b>: <code>from fastapi.testclient import TestClient</code>. httpx가 있어야 합니다. 서버를 켜지 않고 요청을 흉내 냅니다. 실습 자체 확인이 모두 이것입니다.</li><li><b>def와 async def</b>: 기다림이 있는 라이브러리가 await를 지원하지 않으면 그냥 def로 씁니다. FastAPI가 따로 돌려 줍니다. 모르면 def로 시작해도 됩니다.</li><li><b>오래 걸리는 일</b>: agent가 1분 넘게 걸리거나 사람 승인을 기다리면, 바로 끝까지 하지 말고 번호표(작업·승인 번호)를 주고 나중에 묻게 합니다. LangGraph의 thread_id와 이어 붙이기 좋습니다.</li><li><b>기억은 밖에</b>: 실습은 TRACES를 메모리에 두어 서버가 다시 켜지면 사라집니다. 운영에서는 DB나 trace 도구(평가 4주)에 둡니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>API는 다른 사람이 부르기 시작하면 고치기 어렵습니다. 테스트가 있어야 고친 뒤에도 같은 주문서에 같은 답이 나오는지 바로 압니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>시험을 사람이 /docs 화면에서 눌러 보는 것으로만 하기</li><li>한 요청이 agent를 끝까지 돌릴 때까지 연결을 붙잡고 있기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="f1:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 가짜 사양 도우미를 API로</h3>
+<p class="muted" style="margin:0">창구 네 개를 만듭니다: 살아 있나, 묻기, 기록 보기, 승인. 서버를 켜지 않고 TestClient로 확인합니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · fastapi 필요 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">질문, 열쇠, 승인</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">열쇠 → 모양 → agent → 기록</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">200·401·404·409·422</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/s0_specs.json" target="_blank" rel="noopener"><code>data/s0_specs.json</code></a><span class="muted small">시작 과정과 같은 사양 파일</span><a class="fl" href="data/s0_specs.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">{
+ &quot;AP-100&quot;: {
+  &quot;소비전력&quot;: &quot;25W&quot;,
+  &quot;소음&quot;: &quot;24dB&quot;,
+  &quot;적용면적&quot;: &quot;33㎡&quot;,
+  &quot;무게&quot;: &quot;4.2kg&quot;,
+  &quot;필터&quot;: &quot;H13&quot;
+ },
+ &quot;AP-300&quot;: {
+  &quot;소비전력&quot;: &quot;45W&quot;,
+  &quot;소음&quot;: &quot;29dB&quot;,
+  &quot;적용면적&quot;: &quot;66㎡&quot;,
+  &quot;무게&quot;: &quot;7.1kg&quot;,
+  &quot;필터&quot;: &quot;H14&quot;
+… 모두 23줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="f1:pr1"><span class="sn">1</span><span class="st">준비: <code>pip install "fastapi[standard]"</code> (httpx도 함께 깔림)</span></label></li><li><label><input type="checkbox" data-key="f1:pr2"><span class="sn">2</span><span class="st"><b>TODO 1</b>: GET /health</span></label></li><li><label><input type="checkbox" data-key="f1:pr3"><span class="sn">3</span><span class="st"><b>TODO 2</b>: POST /ask. 저장 요청은 승인 번호를 줍니다.</span></label></li><li><label><input type="checkbox" data-key="f1:pr4"><span class="sn">4</span><span class="st"><b>TODO 3, 4</b>: 기록 보기와 승인</span></label></li><li><label><input type="checkbox" data-key="f1:pr5"><span class="sn">5</span><span class="st"><code>fastapi dev solutions/f1_api.py</code>는 안 됩니다(앱을 함수가 만들기 때문). Docker 파트의 <code>practice/f2_app/app/main.py</code>로 켜서 /docs를 열어 보기</span></label></li><li><label><input type="checkbox" data-key="f1:pr6"><span class="sn">6</span><span class="st">열쇠 없이, 빈 질문으로, 없는 번호로 불러 보고 상태 코드를 표로 적기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/f1_api.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/f1_api.py" target="_blank" rel="noopener"><code>practice/f1_api.py</code></a> · <a href="practice/f1_api.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FastAPI 과정 실습: 시작 과정의 가짜 사양 도우미를 웹 API 로 감쌉니다. 열쇠 검사, 입력 검사, 기록 조회, 사람 승인까지.
+필요한 것: pip install &quot;fastapi[standard]&quot; (Python 3.11 이상). 서버를 띄우지 않고 TestClient 로 확인합니다. 이름과 값은 모두 가짜입니다 (시작 코드).
+실행: python practice/f1_api.py
+&quot;&quot;&quot;
+import json
+import os
+import pathlib
+import re
+import uuid
+from typing import Literal
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+SPECS = json.loads((DATA / &quot;s0_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+VERSION = &quot;0.1.0&quot;
+API_KEY = os.environ.get(&quot;APP_API_KEY&quot;, &quot;dev-key-fake&quot;)  # 진짜 열쇠는 코드에 쓰지 않고 환경 변수로 받음
+TRACES, APPROVALS = {}, {}
+
+
+class Ask(BaseModel):  # 들어오는 몸통(body)의 모양. 어기면 FastAPI 가 알아서 422 로 돌려보냄
+    question: str = Field(min_length=1, max_length=200)
+
+
+class Answer(BaseModel):  # 나가는 답의 모양
+    answer: str
+    trace_id: str
+    approval_id: str | None = None
+
+
+class Decision(BaseModel):
+    decision: Literal[&quot;승인&quot;, &quot;반려&quot;]
+
+
+def require_key(x_api_key: str | None = Header(default=None)):
+    &quot;&quot;&quot;머리글(header)의 X-API-Key 가 맞지 않으면 401. 경로 함수에 Depends(require_key) 로 붙여 씀&quot;&quot;&quot;
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail=&quot;열쇠가 없거나 틀림&quot;)
+
+
+def fake_agent(question):
+    &quot;&quot;&quot;시작 과정의 agent 를 줄인 것. (답, 기록) 을 돌려줌&quot;&quot;&quot;
+    m = re.search(r&quot;AP-?\d+&quot;, question)
+    model = m.group(0) if m else &quot;&quot;
+    result = SPECS.get(model, {&quot;error&quot;: f&quot;not_found: {model}&quot;})
+    steps = [{&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: {&quot;tool&quot;: &quot;search_spec&quot;, &quot;model&quot;: model}}, {&quot;kind&quot;: &quot;tool&quot;, &quot;result&quot;: result}]
+    answer = f&quot;찾지 못했어요 ({result[&#x27;error&#x27;]})&quot; if &quot;error&quot; in result else &quot;, &quot;.join(f&quot;{k} {v}&quot; for k, v in result.items())
+    steps.append({&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: {&quot;answer&quot;: answer}})
+    return answer, steps
+
+
+def make_app():
+    app = FastAPI(title=&quot;가짜 사양 도우미 API&quot;, version=VERSION)
+    add_health(app)
+    add_ask(app)
+    add_trace(app)
+    add_approval(app)
+    return app
+
+
+def add_health(app):
+    &quot;&quot;&quot;TODO 1: GET /health 를 붙이기. 열쇠 없이 {&quot;status&quot;: &quot;ok&quot;, &quot;version&quot;: VERSION} 를 돌려줌 (살아 있는지 보는 곳)
+    @app.get(&quot;/health&quot;)
+    def health(): ...&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def add_ask(app):
+    &quot;&quot;&quot;TODO 2: POST /ask 를 붙이기. 몸통은 Ask, 답 모양은 Answer, 열쇠 필요 (Depends(require_key)).
+    fake_agent 로 답과 기록을 얻고, trace_id = uuid.uuid4().hex 로 TRACES[trace_id] = {&quot;question&quot;: ..., &quot;steps&quot;: ...} 저장.
+    질문에 &quot;저장&quot; 이 있으면 바로 저장하지 않고 승인 요청을 만듦: approval_id = uuid.uuid4().hex,
+    APPROVALS[approval_id] = {&quot;status&quot;: &quot;대기&quot;, &quot;trace_id&quot;: trace_id}, 답 끝에 &quot; (저장은 승인 뒤에)&quot; 를 붙임&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def add_trace(app):
+    &quot;&quot;&quot;TODO 3: GET /traces/{trace_id} 를 붙이기. 열쇠 필요. 없으면 HTTPException(404, &quot;기록 없음&quot;), 있으면 TRACES 의 그 값&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def add_approval(app):
+    &quot;&quot;&quot;TODO 4: POST /approvals/{approval_id} 를 붙이기. 몸통은 Decision, 열쇠 필요.
+    없으면 404 &quot;승인 요청 없음&quot;, 이미 정해졌으면(status 가 &quot;대기&quot; 가 아니면) 409 &quot;이미 정해짐&quot;,
+    아니면 status 를 decision 값으로 바꾸고 {&quot;approval_id&quot;: ..., &quot;status&quot;: ...} 를 돌려줌&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def check():
+    from fastapi.testclient import TestClient
+    try:
+        c = TestClient(make_app())
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    K = {&quot;X-API-Key&quot;: API_KEY}
+    h = c.get(&quot;/health&quot;)
+    no_key = c.post(&quot;/ask&quot;, json={&quot;question&quot;: &quot;AP-300 사양&quot;})
+    empty = c.post(&quot;/ask&quot;, json={&quot;question&quot;: &quot;&quot;}, headers=K)
+    ok = c.post(&quot;/ask&quot;, json={&quot;question&quot;: &quot;AP-300 사양 알려 줘&quot;}, headers=K)
+    tid = ok.json().get(&quot;trace_id&quot;, &quot;&quot;)
+    tr = c.get(f&quot;/traces/{tid}&quot;, headers=K)
+    miss = c.get(&quot;/traces/없는번호&quot;, headers=K)
+    sv = c.post(&quot;/ask&quot;, json={&quot;question&quot;: &quot;AP-300 사양 보고서로 저장해 줘&quot;}, headers=K).json()
+    aid = sv.get(&quot;approval_id&quot;) or &quot;x&quot;
+    d1 = c.post(f&quot;/approvals/{aid}&quot;, json={&quot;decision&quot;: &quot;승인&quot;}, headers=K)
+    d2 = c.post(f&quot;/approvals/{aid}&quot;, json={&quot;decision&quot;: &quot;반려&quot;}, headers=K)
+    wrong = c.post(f&quot;/approvals/{aid}&quot;, json={&quot;decision&quot;: &quot;좋아&quot;}, headers=K)
+    docs = c.get(&quot;/openapi.json&quot;)
+    tests = [
+        (&quot;/health 는 열쇠 없이 200&quot;, h.status_code == 200 and h.json()[&quot;status&quot;] == &quot;ok&quot;),
+        (&quot;열쇠가 없으면 401&quot;, no_key.status_code == 401),
+        (&quot;빈 질문은 422 (Pydantic 이 막음)&quot;, empty.status_code == 422),
+        (&quot;답에 소음 29dB 와 기록 번호&quot;, ok.status_code == 200 and &quot;소음 29dB&quot; in ok.json()[&quot;answer&quot;] and len(tid) == 32),
+        (&quot;기록을 번호로 다시 봄&quot;, tr.status_code == 200 and [s[&quot;kind&quot;] for s in tr.json()[&quot;steps&quot;]] == [&quot;model&quot;, &quot;tool&quot;, &quot;model&quot;]),
+        (&quot;없는 기록은 404&quot;, miss.status_code == 404),
+        (&quot;저장 요청은 승인 번호만 받고 기다림&quot;, sv.get(&quot;approval_id&quot;) is not None and sv[&quot;answer&quot;].endswith(&quot;(저장은 승인 뒤에)&quot;)),
+        (&quot;승인하면 200, 두 번째는 409&quot;, d1.status_code == 200 and d2.status_code == 409),
+        (&quot;정해진 말 말고는 422&quot;, wrong.status_code == 422),
+        (&quot;API 설명서(OpenAPI)가 저절로 생김&quot;, docs.status_code == 200 and &quot;/ask&quot; in docs.json()[&quot;paths&quot;]),
+    ]
+    for name, good in tests:
+        print(f&quot;{&#x27;통과&#x27; if good else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: 서버를 다시 켜면 TRACES 와 APPROVALS 는 어떻게 될까요? 운영에서는 어디에 둬야 할까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 10줄이 모두 <b>통과</b></li><li>열쇠 없으면 401, 빈 질문 422, 없는 기록 404, 두 번 승인 409</li><li>/openapi.json에 /ask가 있음</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>경로 함수를 <code>add_ask(app)</code> 같은 함수 안에서 붙이게 한 까닭은, 시작 코드와 풀이를 같은 방법으로 시험하려고입니다. 보통은 모듈 맨 위에서 <code>app = FastAPI()</code> 뒤에 바로 씁니다. Docker 파트의 main.py가 그 모양입니다.</p><p>fastapi 0.170.4, httpx 0.29.0에서 돌려 확인했습니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/f1_api.py" target="_blank" rel="noopener"><code>solutions/f1_api.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;FastAPI 과정 실습: 시작 과정의 가짜 사양 도우미를 웹 API 로 감쌉니다. 열쇠 검사, 입력 검사, 기록 조회, 사람 승인까지.
+필요한 것: pip install &quot;fastapi[standard]&quot; (Python 3.11 이상). 서버를 띄우지 않고 TestClient 로 확인합니다. 이름과 값은 모두 가짜입니다 (풀이).
+실행: python solutions/f1_api.py
+&quot;&quot;&quot;
+import json
+import os
+import pathlib
+import re
+import uuid
+from typing import Literal
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+SPECS = json.loads((DATA / &quot;s0_specs.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+VERSION = &quot;0.1.0&quot;
+API_KEY = os.environ.get(&quot;APP_API_KEY&quot;, &quot;dev-key-fake&quot;)  # 진짜 열쇠는 코드에 쓰지 않고 환경 변수로 받음
+TRACES, APPROVALS = {}, {}
+
+
+class Ask(BaseModel):  # 들어오는 몸통(body)의 모양. 어기면 FastAPI 가 알아서 422 로 돌려보냄
+    question: str = Field(min_length=1, max_length=200)
+
+
+class Answer(BaseModel):  # 나가는 답의 모양
+    answer: str
+    trace_id: str
+    approval_id: str | None = None
+
+
+class Decision(BaseModel):
+    decision: Literal[&quot;승인&quot;, &quot;반려&quot;]
+
+
+def require_key(x_api_key: str | None = Header(default=None)):
+    &quot;&quot;&quot;머리글(header)의 X-API-Key 가 맞지 않으면 401. 경로 함수에 Depends(require_key) 로 붙여 씀&quot;&quot;&quot;
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail=&quot;열쇠가 없거나 틀림&quot;)
+
+
+def fake_agent(question):
+    &quot;&quot;&quot;시작 과정의 agent 를 줄인 것. (답, 기록) 을 돌려줌&quot;&quot;&quot;
+    m = re.search(r&quot;AP-?\d+&quot;, question)
+    model = m.group(0) if m else &quot;&quot;
+    result = SPECS.get(model, {&quot;error&quot;: f&quot;not_found: {model}&quot;})
+    steps = [{&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: {&quot;tool&quot;: &quot;search_spec&quot;, &quot;model&quot;: model}}, {&quot;kind&quot;: &quot;tool&quot;, &quot;result&quot;: result}]
+    answer = f&quot;찾지 못했어요 ({result[&#x27;error&#x27;]})&quot; if &quot;error&quot; in result else &quot;, &quot;.join(f&quot;{k} {v}&quot; for k, v in result.items())
+    steps.append({&quot;kind&quot;: &quot;model&quot;, &quot;out&quot;: {&quot;answer&quot;: answer}})
+    return answer, steps
+
+
+def make_app():
+    app = FastAPI(title=&quot;가짜 사양 도우미 API&quot;, version=VERSION)
+    add_health(app)
+    add_ask(app)
+    add_trace(app)
+    add_approval(app)
+    return app
+
+
+def add_health(app):
+    &quot;&quot;&quot;GET /health 를 붙이기. 열쇠 없이 {&quot;status&quot;: &quot;ok&quot;, &quot;version&quot;: VERSION} 를 돌려줌 (살아 있는지 보는 곳)
+    @app.get(&quot;/health&quot;)
+    def health(): ...&quot;&quot;&quot;
+    @app.get(&quot;/health&quot;)
+    def health():
+        return {&quot;status&quot;: &quot;ok&quot;, &quot;version&quot;: VERSION}
+
+
+def add_ask(app):
+    &quot;&quot;&quot;POST /ask 를 붙이기. 몸통은 Ask, 답 모양은 Answer, 열쇠 필요 (Depends(require_key)).
+    fake_agent 로 답과 기록을 얻고, trace_id = uuid.uuid4().hex 로 TRACES[trace_id] = {&quot;question&quot;: ..., &quot;steps&quot;: ...} 저장.
+    질문에 &quot;저장&quot; 이 있으면 바로 저장하지 않고 승인 요청을 만듦: approval_id = uuid.uuid4().hex,
+    APPROVALS[approval_id] = {&quot;status&quot;: &quot;대기&quot;, &quot;trace_id&quot;: trace_id}, 답 끝에 &quot; (저장은 승인 뒤에)&quot; 를 붙임&quot;&quot;&quot;
+    @app.post(&quot;/ask&quot;, response_model=Answer)
+    def ask(body: Ask, _: None = Depends(require_key)):
+        answer, steps = fake_agent(body.question)
+        tid = uuid.uuid4().hex
+        TRACES[tid] = {&quot;question&quot;: body.question, &quot;steps&quot;: steps}
+        aid = None
+        if &quot;저장&quot; in body.question:
+            aid = uuid.uuid4().hex
+            APPROVALS[aid] = {&quot;status&quot;: &quot;대기&quot;, &quot;trace_id&quot;: tid}
+            answer += &quot; (저장은 승인 뒤에)&quot;
+        return Answer(answer=answer, trace_id=tid, approval_id=aid)
+
+
+def add_trace(app):
+    &quot;&quot;&quot;GET /traces/{trace_id} 를 붙이기. 열쇠 필요. 없으면 HTTPException(404, &quot;기록 없음&quot;), 있으면 TRACES 의 그 값&quot;&quot;&quot;
+    @app.get(&quot;/traces/{trace_id}&quot;)
+    def trace(trace_id: str, _: None = Depends(require_key)):
+        if trace_id not in TRACES:
+            raise HTTPException(status_code=404, detail=&quot;기록 없음&quot;)
+        return TRACES[trace_id]
+
+
+def add_approval(app):
+    &quot;&quot;&quot;POST /approvals/{approval_id} 를 붙이기. 몸통은 Decision, 열쇠 필요.
+    없으면 404 &quot;승인 요청 없음&quot;, 이미 정해졌으면(status 가 &quot;대기&quot; 가 아니면) 409 &quot;이미 정해짐&quot;,
+    아니면 status 를 decision 값으로 바꾸고 {&quot;approval_id&quot;: ..., &quot;status&quot;: ...} 를 돌려줌&quot;&quot;&quot;
+    @app.post(&quot;/approvals/{approval_id}&quot;)
+    def decide(approval_id: str, body: Decision, _: None = Depends(require_key)):
+        a = APPROVALS.get(approval_id)
+        if a is None:
+            raise HTTPException(status_code=404, detail=&quot;승인 요청 없음&quot;)
+        if a[&quot;status&quot;] != &quot;대기&quot;:
+            raise HTTPException(status_code=409, detail=&quot;이미 정해짐&quot;)
+        a[&quot;status&quot;] = body.decision
+        return {&quot;approval_id&quot;: approval_id, &quot;status&quot;: a[&quot;status&quot;]}
+
+
+if __name__ == &quot;__main__&quot;:
+    from fastapi.testclient import TestClient
+    c = TestClient(make_app())
+    K = {&quot;X-API-Key&quot;: API_KEY}
+    for method, path, body, hdr in [(&quot;get&quot;, &quot;/health&quot;, None, {}), (&quot;post&quot;, &quot;/ask&quot;, {&quot;question&quot;: &quot;AP-300 사양 알려 줘&quot;}, {}),
+                                    (&quot;post&quot;, &quot;/ask&quot;, {&quot;question&quot;: &quot;AP-300 사양 알려 줘&quot;}, K), (&quot;post&quot;, &quot;/ask&quot;, {&quot;question&quot;: &quot;&quot;}, K),
+                                    (&quot;post&quot;, &quot;/ask&quot;, {&quot;question&quot;: &quot;AP-500 보고서로 저장해 줘&quot;}, K)]:
+        r = getattr(c, method)(path, json=body, headers=hdr) if body is not None else getattr(c, method)(path, headers=hdr)
+        j = r.json()
+        print(f&quot;{method.upper():&lt;4} {path:&lt;8} 열쇠{&#x27;있음&#x27; if hdr else &#x27;없음&#x27;} -&gt; {r.status_code}&quot;, {k: (&quot;(32자리 번호)&quot; if k == &quot;approval_id&quot; else j[k]) for k in (&quot;status&quot;, &quot;answer&quot;, &quot;approval_id&quot;, &quot;detail&quot;) if k in j and j[k] is not None} if isinstance(j, dict) else &quot;&quot;)
+        if j.get(&quot;approval_id&quot;):
+            for d in (&quot;승인&quot;, &quot;승인&quot;):
+                r2 = c.post(f&quot;/approvals/{j[&#x27;approval_id&#x27;]}&quot;, json={&quot;decision&quot;: d}, headers=K)
+                print(f&quot;POST /approvals/… {d} -&gt; {r2.status_code}&quot;, r2.json().get(&quot;status&quot;) or r2.json().get(&quot;detail&quot;))
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">GET  /health  열쇠없음 -&gt; 200 {&#x27;status&#x27;: &#x27;ok&#x27;}
+POST /ask     열쇠없음 -&gt; 401 {&#x27;detail&#x27;: &#x27;열쇠가 없거나 틀림&#x27;}
+POST /ask     열쇠있음 -&gt; 200 {&#x27;answer&#x27;: &#x27;소비전력 45W, 소음 29dB, 적용면적 66㎡, 무게 7.1kg, 필터 H14&#x27;}
+POST /ask     열쇠있음 -&gt; 422 {&#x27;detail&#x27;: [{&#x27;type&#x27;: &#x27;string_too_short&#x27;, &#x27;loc&#x27;: [&#x27;body&#x27;, &#x27;question&#x27;], &#x27;msg&#x27;: &#x27;String should have at least 1 character&#x27;, &#x27;input&#x27;: &#x27;&#x27;, &#x27;ctx&#x27;: {&#x27;min_length&#x27;: 1}}]}
+POST /ask     열쇠있음 -&gt; 200 {&#x27;answer&#x27;: &#x27;소비전력 60W, 소음 32dB, 적용면적 99㎡, 무게 9.8kg, 필터 H14 (저장은 승인 뒤에)&#x27;, &#x27;approval_id&#x27;: &#x27;(32자리 번호)&#x27;}
+POST /approvals/… 승인 -&gt; 200 승인
+POST /approvals/… 승인 -&gt; 409 이미 정해짐</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 6</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="f1:ck1"><span class="ck-t"><span>HTTP 방법, 경로, 머리글, 몸통, 상태 코드를 예로 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="f1:ck2"><span class="ck-t"><span>401, 403, 404, 409, 422의 차이를 안다</span></span></label></li><li><label><input type="checkbox" data-key="f1:ck3"><span class="ck-t"><span>Pydantic 모델로 들어오는 것과 나가는 것의 모양을 정할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="f1:ck4"><span class="ck-t"><span>Depends로 열쇠 검사를 붙이고, 열쇠를 코드 밖에 둔다</span></span></label></li><li><label><input type="checkbox" data-key="f1:ck5"><span class="ck-t"><span>TestClient로 서버를 켜지 않고 시험할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="f1:ck6"><span class="ck-t"><span>오래 걸리는 일을 번호표로 나누는 까닭을 안다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="f1"><details><summary><span class="qn">Q1</span><span class="q">열쇠가 틀렸을 때 403을 주면 안 되나요?</span><span class="chev">›</span></summary><div class="ans"><p>관례로 '누군지 모름'은 401, '누군지는 알지만 이건 안 됨'은 403입니다. 열쇠가 틀리면 누군지 모르는 것이라 401이 맞습니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">질문이 너무 길면 어디서 막나요?</span><span class="chev">›</span></summary><div class="ans"><p>Pydantic Field의 max_length입니다. 함수가 불리기 전에 422로 돌아갑니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">서버를 다시 켰더니 승인 번호가 모두 404입니다.</span><span class="chev">›</span></summary><div class="ans"><p>APPROVALS가 메모리에 있었기 때문입니다. 운영에서는 DB에 둡니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">/docs를 회사 밖에 열어 둬도 되나요?</span><span class="chev">›</span></summary><div class="ans"><p>창구 목록과 입력 모양이 다 보입니다. 내부용 API라면 회사 망 안에서만 열거나 꺼 둡니다(FastAPI(docs_url=None)).</p></div></details><details><summary><span class="qn">Q5</span><span class="q">agent가 2분 걸립니다. 어떻게 할까요?</span><span class="chev">›</span></summary><div class="ans"><p>요청을 받자마자 작업 번호를 돌려주고, 끝나면 번호로 결과를 보게 합니다. 실습의 승인 번호와 같은 생각입니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="f1" placeholder="예: 내 agent의 창구 목록과 상태 코드"></textarea>
+<div class="saved" data-saved="f1">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip warn">다른 곳</span> <a href="https://fastapi.tiangolo.com/ko/tutorial/" target="_blank" rel="noopener">FastAPI 자습서 (한국어)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://fastapi.tiangolo.com/tutorial/body/" target="_blank" rel="noopener">FastAPI: Request Body</a></li><li><span class="chip warn">다른 곳</span> <a href="https://fastapi.tiangolo.com/tutorial/dependencies/" target="_blank" rel="noopener">FastAPI: Dependencies</a></li><li><span class="chip warn">다른 곳</span> <a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener">FastAPI: Testing</a></li><li><span class="chip warn">다른 곳</span> <a href="https://fastapi.tiangolo.com/async/" target="_blank" rel="noopener">FastAPI: Concurrency and async / await</a></li><li><span class="chip warn">다른 곳</span> <a href="https://developer.mozilla.org/ko/docs/Web/HTTP/Status" target="_blank" rel="noopener">MDN: HTTP 상태 코드 (한국어)</a></li></ul>
+
+<div class="pager"><a href="sec.html"><small>← 앞</small>보안과 가드레일</a><a class="next" href="f2.html"><small>다음 →</small>Docker</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="f1">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-30 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

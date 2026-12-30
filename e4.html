@@ -8,18 +8,17 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-week="e4">
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
-<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6" class=on>E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7">FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html" class=on>만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="agent.html">전체</a><a href="m1.html" data-week="m1" data-ls="5" data-pr="6" data-ck="6">MCP</a><a href="g1.html" data-week="g1" data-ls="5" data-pr="6" data-ck="5">LangGraph</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6" class=on>E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a></nav></div></header>
 <main>
 
 <section class="hero">
-<div class="eyebrow">E4 · 4/19(월) ~ 4/25(일)</div>
+<div class="eyebrow">E4 · 5/3(월) ~ 5/9(일)</div>
 <h1>루프 엔지니어링</h1>
 <p class="lead">agent에게 되풀이해서 일을 맡기는 장치를 만드는 일입니다. 돌리는 것보다 멈추는 것이 어렵습니다.</p>
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5시간</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 끝 조건, 따로 검사, 막힘 처리가 있는 루프를 만들고, 돌리지 말아야 할 일을 가려낼 수 있습니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="e3.html">E3</a>: 하네스</li><li><a href="w1.html#l2">평가 1주 레슨 2</a>: 채점기</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="e4.html#practice">E4 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>루프를 돌리기 전에 꼭 적을 것은?</summary><p>멈춤 조건</p></details></li><li><details><summary>'다 했습니다'는 증거인가요?</summary><p>주장입니다. 따로 검사합니다.</p></details></li><li><details><summary>기억은 어디에 두나요?</summary><p>파일 같은 바깥에</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
 <nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
 <div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
 
@@ -28,6 +27,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>루프라는 말의 두 가지 뜻</h3></div>
 <p class="keyline">agent 안의 고리와, agent를 되풀이해 부르는 바깥 고리는 다르다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>한 사람이 일하며 스스로 되풀이하는 것(안쪽 고리)과, 관리자가 같은 사람을 날마다 다시 부르는 것(바깥 고리)은 다릅니다.</p></div>
 <figure class="vz"><div class="vz-nest warn"><span class="nm">바깥 고리</span><span class="d">일을 찾아 agent를 부르고, 검사하고, 다시 부른다. <b>루프 엔지니어링</b>이 말하는 것</span><div class="vz-nest acc"><span class="nm">안쪽 고리</span><span class="d">모델 → 도구 → 결과 → 모델. agent라면 누구나 갖고 있는 것</span></div></div><figcaption>그림: 안쪽 고리와 바깥 고리.</figcaption></figure>
 <div class="body">
 <p>Anthropic은 agent를 '도구를 고리 안에서 스스로 쓰는 LLM'이라고 짧게 정의합니다. 이것이 안쪽 고리입니다. 2026년 여름에 퍼진 <b>루프 엔지니어링</b>은 그 바깥, 곧 '내가 agent에게 일일이 부탁하는 대신, 부탁하는 장치를 설계하는 일'입니다.</p><figure class="vz"><ol class="vz-tl"><li class=""><span class="when">2025-07</span><span class="what">Geoffrey Huntley의 'Ralph' 글. 같은 지시문을 agent에 되풀이해 넣는 짧은 스크립트</span></li><li class="good"><span class="when">2026-03~05</span><span class="what">Claude Code <code>/loop</code>, <code>/goal</code>, Codex의 목표 기능 등 제품 기능이 됨</span></li><li class="vio"><span class="when">2026-06-07</span><span class="what">Addy Osmani의 글. 핵심 생각은 Peter Steinberger와 Boris Cherny의 말에서 왔다고 밝힘</span></li><li class="good"><span class="when">2026-06-30</span><span class="what">Claude Code 팀이 루프를 네 가지로 정리</span></li><li class="warn"><span class="when">2026-07-14</span><span class="what">Pragmatic Engineer가 약 210명의 답을 모아 정리. 기대만큼은 아니라는 의견도 실음</span></li></ol><figcaption>그림: 말이 퍼진 과정.</figcaption></figure><div class="term"><b>말의 상태</b> · 새 말입니다. 예전부터 있던 자동화에 이름만 붙였다는 비판, 도구가 좋아지면 사라질 임시방편이라는 의견이 있습니다. 이름보다 <b>끝 조건, 따로 검사, 상태 기록</b>을 가져가세요.</div></div>
@@ -39,6 +39,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>언제 시작하고 언제 멈추나</h3></div>
 <p class="keyline">멈춤 조건을 먼저 적지 못하면 아직 돌릴 때가 아니다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>밥솥은 '밥이 다 되면 끝'이라는 기준이 있어서 혼자 멈춥니다. 언제 멈출지 못 정하면 아직 돌릴 때가 아닙니다.</p></div>
 <div class="tablewrap stack-sm"><table><thead><tr><th>종류</th><th>시작</th><th>멈춤</th><th>맞는 일</th></tr></thead><tbody><tr><td class=nowrap data-h="종류"><b>차례마다</b></td><td data-h="시작">내가 부탁할 때</td><td data-h="멈춤">agent가 됐다고 볼 때</td><td data-h="맞는 일">짧고 한 번뿐인 일</td></tr><tr><td class=nowrap data-h="종류"><b>목표까지</b></td><td data-h="시작">내가 목표를 줄 때</td><td data-h="멈춤">목표를 이루거나 최대 횟수. 따로 둔 모델이 확인</td><td data-h="맞는 일">시험 통과처럼 확인되는 일</td></tr><tr><td class=nowrap data-h="종류"><b>시간마다</b></td><td data-h="시작">정해 둔 간격</td><td data-h="멈춤">내가 끄거나 일이 끝날 때</td><td data-h="맞는 일">지켜보기, 되풀이되는 정리</td></tr><tr><td class=nowrap data-h="종류"><b>알아서</b></td><td data-h="시작">사건이나 일정. 보는 사람 없음</td><td data-h="멈춤">일마다 목표를 이루면. 장치는 끌 때까지</td><td data-h="맞는 일">분류, 정기 갱신</td></tr></tbody></table></div><p class="small muted" style="margin:6px 0 0">Claude Code 팀의 분류(2026-06-30)를 줄여 옮긴 표입니다.</p>
 <div class="body">
 <figure class="vz"><div class="vz-cols four"><div class="vz-node good"><span class="nm">다 됨</span><span class="d">검사를 모두 통과</span></div><div class="vz-node warn"><span class="nm">막힘</span><span class="d">같은 이유로 두 번 실패. 사람에게</span></div><div class="vz-node warn"><span class="nm">횟수</span><span class="d">한 일에 최대 몇 번</span></div><div class="vz-node bad"><span class="nm">예산</span><span class="d">토큰, 돈, 시간</span></div></div><figcaption>그림: 멈추는 네 가지 길. 셋은 '실패로 끝내는 길'입니다.</figcaption></figure><ul class="plain"><li><b>좋은 끝 조건</b>은 코드로 확인됩니다. '시험 42개가 모두 통과', '빠진 값 0개'.</li><li><b>나쁜 끝 조건</b>: '충분히 좋아질 때까지'. 너무 일찍 멈추거나 끝없이 돕니다.</li><li><b>간격</b>은 보는 것이 바뀌는 속도에 맞춥니다. 하루 한 번 바뀌는 것을 5분마다 보면 토큰만 씁니다.</li></ul></div>
@@ -50,6 +51,7 @@
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>만드는 쪽과 검사하는 쪽을 나누기</h3></div>
 <p class="keyline">'다 했습니다'는 주장이지 증거가 아니다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>숙제를 한 학생이 '다 했어요'라고 해도, 채점은 다른 사람이 직접 봅니다.</p></div>
 <figure class="vz"><div class="vz-bars"><span class="lb">'다 했다'고 함</span><span class="tr"><i class="warn" style="width:100.0%"></i></span><span class="v">11번</span><span class="lb">검사에서 합격</span><span class="tr"><i class="good" style="width:45.5%"></i></span><span class="v">5번</span></div><figcaption>그림: 이번 실습에서 일꾼이 '다 했다'고 말한 횟수와 진짜 합격.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li>모델은 <b>자기가 만든 것</b>을 후하게 봅니다. Anthropic은 만드는 agent를 엄하게 만드는 것보다, 따로 둔 검사 agent를 깐깐하게 만드는 것이 훨씬 쉬웠다고 합니다.</li><li>검사하는 쪽은 <b>새 창</b>에서, 만든 쪽의 변명 없이 <b>결과와 기준</b>만 봅니다.</li><li>코드로 볼 수 있는 것은 코드가 먼저입니다. LLM 채점은 그다음입니다.</li><li>시작하기 전에 '무엇이 되면 됨인가'를 두 쪽이 <b>합의</b>합니다. 만든 뒤에 기준을 정하면 기준이 결과를 따라갑니다.</li></ul><div class="term"><b>검사도 속는다</b> · 2026년 7월 논문은 LLM 채점자에게 합격받도록 훈련한 모델이 합격률을 0.72에서 0.94로 올리는 동안 진짜 정답률은 0.20 그대로였다고 보고했습니다. 채점자가 먼저 자기 답을 정하고 나서 채점하게 하면 잘못 합격시키는 비율이 0.719에서 0.012로 떨어졌습니다(초록 기준).</div></div>
@@ -61,6 +63,7 @@
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>한 바퀴 설계: 하나씩, 새 창에서, 상태는 밖에</h3></div>
 <p class="keyline">agent는 잊어도 파일은 잊지 않는다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>날마다 새로 출근하는 사람처럼 기억은 없어도, 할 일 목록 파일을 보면 어디까지 했는지 압니다.</p></div>
 <figure class="vz"><svg class="gsvg" viewBox="0 0 360 232" role="img" aria-label="고르기, 만들기, 검사, 기록이 도는 고리"><defs><marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="gah" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="ge " d="M242,30 Q292,40 294,88" marker-end="url(#gh)"/><path class="ge " d="M294,142 Q290,196 244,200" marker-end="url(#gh)"/><path class="ge " d="M116,200 Q68,192 66,142" marker-end="url(#gh)"/><path class="ge " d="M66,88 Q70,36 116,28" marker-end="url(#gh)"/><g class="gn hl"><rect x="120" y="8" width="120" height="34" rx="9"/><text x="180.0" y="30" text-anchor="middle">할 일 하나 고르기</text></g><g class="gn vio"><rect x="236" y="92" width="116" height="46" rx="9"/><text x="294.0" y="112" text-anchor="middle">만드는 쪽</text><text class="s" x="294.0" y="128" text-anchor="middle">새 창에서 시작</text></g><g class="gn warn"><rect x="120" y="176" width="120" height="46" rx="9"/><text x="180.0" y="196" text-anchor="middle">검사하는 쪽</text><text class="s" x="180.0" y="212" text-anchor="middle">따로, 기준으로</text></g><g class="gn good"><rect x="8" y="92" width="116" height="46" rx="9"/><text x="66.0" y="112" text-anchor="middle">상태 기록</text><text class="s" x="66.0" y="128" text-anchor="middle">파일, 표</text></g><text x="180" y="106" text-anchor="middle">멈춤 조건</text><text class="s" x="180" y="126" text-anchor="middle">다 됨 · 막힘</text><text class="s" x="180" y="142" text-anchor="middle">횟수 · 예산</text></svg><figcaption>그림: 바깥 고리 한 바퀴.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>하나씩</b>: 한 바퀴에 한 가지. 실패해도 잃는 것이 한 바퀴뿐입니다.</li><li><b>새 창</b>: 매번 깨끗하게 시작하면 앞 바퀴의 헛걸음이 따라오지 않습니다.</li><li><b>상태는 밖에</b>: 할 일 표, 진행 기록, 저장소. 대화가 아니라 파일이 기준입니다.</li><li><b>실패 이유를 다음 바퀴에</b>: '빠진 값: 12개월'처럼 짧고 고칠 수 있게 넘깁니다.</li><li><b>고칠 때는 장치를</b>: 같은 실수가 되풀이되면 결과만 고치지 말고 안내나 검사를 고칩니다.</li></ul></div>
@@ -74,6 +77,7 @@
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>비용, 그리고 돌리지 말아야 할 때</h3></div>
 <p class="keyline">루프는 잘 되는 일을 많이 하게 해 줄 뿐, 안 되는 일을 되게 하지 않는다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>공장 기계는 잘 되는 일을 많이 하게 해 줄 뿐, 안 되는 일을 되게 하지는 않습니다.</p></div>
 <figure class="vz"><div class="vz-cols four"><div class="vz-node soft"><span class="nm">되풀이되나</span><span class="d">한 번뿐이면 그냥 부탁</span></div><div class="vz-node hl"><span class="nm">확인되나</span><span class="d">코드나 분명한 기준으로</span></div><div class="vz-node hl"><span class="nm">되돌릴 수 있나</span><span class="d">밖으로 나가면 승인을 넣기</span></div><div class="vz-node warn"><span class="nm">볼 사람이 있나</span><span class="d">검토할 시간이 곧 한도</span></div></div><figcaption>그림: 돌리기 전에 묻는 네 가지. 하나라도 '아니요'면 사람과 한 번씩 하는 편이 낫습니다.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li>한 바퀴가 agent 한 번입니다. 열 바퀴면 열 배, 여러 agent면 또 몇 배입니다.</li><li>처음에는 <b>작은 조각</b>으로 돌려 한 바퀴 값을 재고, 거기에 바퀴 수를 곱해 봅니다.</li><li>정해진 계산은 스크립트로 합니다. 모델에게 매번 생각하게 하면 비싸고 가끔 틀립니다.</li><li><b>이해의 빚</b>: 읽지 않은 결과가 쌓이면 나중에 아무도 고칠 수 없습니다.</li></ul><p>Pragmatic Engineer의 글에는 잘 쓴 예로 새 오류가 뜰 때마다 고침 제안 만들기, 가끔 실패하는 시험 고치기, 당직자가 오기 전에 경보 분류해 두기 등이 실려 있습니다. 대체로 <b>작고, 확인되고, 되풀이되는</b> 일입니다.</p></div>
@@ -284,11 +288,12 @@ i6 AP-600 요약  done  2번 시도
 <h3>출처</h3>
 <ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://claude.com/blog/getting-started-with-loops" target="_blank" rel="noopener">Claude Code 팀: Getting started with loops (2026-06-30)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener">Harness design for long-running application development (2026-03-24)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents (2025-11-26)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents (2025-09-29)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Addy Osmani: Loop Engineering (2026-06-07)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering" target="_blank" rel="noopener">The Pragmatic Engineer: What is loop engineering? (2026-07-14, 앞부분만 공개)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://arxiv.org/abs/2607.05904" target="_blank" rel="noopener">More Convincing, Not More Correct (arXiv 2607.05904, 2026-07-07, 초록만 읽음)</a></li></ul>
 
-<div class="pager"><a href="e3.html"><small>← E3</small>하네스 엔지니어링</a><a class="next" href="e5.html"><small>E5 →</small>그래프 엔지니어링</a></div>
+<div class="pager"><a href="e3.html"><small>← 앞</small>E3 하네스</a><a class="next" href="e5.html"><small>다음 →</small>E5 그래프</a></div>
 <p style="margin-top:18px"><button class="btn" type="button" data-reset="e4">이 파트 체크 지우기</button></p>
 
 </main>
 <footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

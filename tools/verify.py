@@ -1,5 +1,5 @@
 """저장소 점검: 풀이 코드를 돌리고, 시작 코드의 자체 확인이 풀이로 채웠을 때 모두 '통과'하는지 봅니다.
-실행: python tools/verify.py        (3주는 opentelemetry-sdk, e5_langgraph 는 langgraph 가 있어야 돌아감. 없으면 건너뜀)
+실행: python tools/verify.py        (3주는 opentelemetry-sdk, e5_langgraph 와 g1_approval 은 langgraph, f1_api 는 fastapi 가 있어야 돌아감. 없으면 건너뜀)
 """
 import contextlib
 import importlib.util
@@ -10,6 +10,13 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def has(name):
+    try:
+        return importlib.util.find_spec(name) is not None
+    except ModuleNotFoundError:
+        return False
 
 
 def mod(path):
@@ -32,8 +39,9 @@ def main():
     fails = 0
     py = sys.executable
     for f in sorted((ROOT / "solutions").glob("*.py")):
-        if f.stem == "e5_langgraph" and not importlib.util.find_spec("langgraph"):
-            print("SKIP 풀이 e5_langgraph.py (langgraph 없음)")
+        need = {"e5_langgraph": "langgraph", "g1_approval": "langgraph", "f1_api": "fastapi", "w3_otel_export": "opentelemetry.sdk"}.get(f.stem)
+        if need and not has(need):
+            print(f"SKIP 풀이 {f.name} ({need} 없음)")
             continue
         args = ["v1", "v2"] if f.stem == "w6_regression" else []
         r = subprocess.run([py, str(f), *args], capture_output=True, text=True)
@@ -95,7 +103,18 @@ def main():
         "e5_graph": ("merge", "next_of", "run", "resume"),
         "fde_scope": ("hours", "blockers", "shortlist", "measure", "missed"),
         "fde_mcp_server": ("reply", "fail", "call_spec", "handle"),
+        # 시작, MCP, LangGraph, 보안, FastAPI, Docker (2026-12-30 추가)
+        "s0_first_agent": ("load_specs", "search_spec", "run_agent", "count"),
+        "m1_mcp_host": ("request", "connect", "register", "needs_ok", "call"),
+        "g1_approval": ("after_check", "build", "start", "resume"),
+        "sec_guard": ("screen", "allow", "clean", "audit", "intact"),
+        "f1_api": ("add_health", "add_ask", "add_trace", "add_approval"),
+        "f2_docker_check": ("parse", "rules"),
     }.items():
+        need = {"g1_approval": "langgraph", "f1_api": "fastapi"}.get(name)
+        if need and not has(need):
+            print(f"SKIP 시작 코드 {name}.py ({need} 없음)")
+            continue
         s = mod(S / f"{name}.py")
         patches[name] = {k: getattr(s, k) for k in fns}
 

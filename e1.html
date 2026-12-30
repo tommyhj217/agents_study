@@ -8,18 +8,17 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-week="e1">
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
-<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6" class=on>E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7">FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html" class=on>만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="agent.html">전체</a><a href="m1.html" data-week="m1" data-ls="5" data-pr="6" data-ck="6">MCP</a><a href="g1.html" data-week="g1" data-ls="5" data-pr="6" data-ck="5">LangGraph</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6" class=on>E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a></nav></div></header>
 <main>
 
 <section class="hero">
-<div class="eyebrow">E1 · 3/29(월) ~ 4/4(일)</div>
+<div class="eyebrow">E1 · 4/12(월) ~ 4/18(일)</div>
 <h1>프롬프트 엔지니어링</h1>
 <p class="lead">모델에게 하는 말을 다듬는 일입니다. 다섯 겹 가운데 가장 안쪽이고, 가장 빨리 고칠 수 있습니다.</p>
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5시간</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 프롬프트를 조각으로 나눠 조립하고, 두 버전 중 무엇이 나은지 숫자로 말할 수 있습니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="s0.html#l1">시작 레슨 1</a>: 프롬프트, 토큰</li><li><a href="w1.html#l5">평가 1주 레슨 5</a>: 평가셋 (E1 레슨 5에서 씀)</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="e1.html#practice">E1 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>규칙 열 줄과 예시 세 개 중 보통 더 잘 통하는 것은?</summary><p>고른 예시</p></details></li><li><details><summary>긴 자료와 질문의 순서는?</summary><p>자료를 위에, 질문은 끝에</p></details></li><li><details><summary>코드가 읽을 답이면?</summary><p>모양을 못 박고, 모를 때 할 말도 줌</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
 <nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
 <div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
 
@@ -28,6 +27,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>이름이 계속 바뀐 이유: 다섯 겹의 그림</h3></div>
 <p class="keyline">새 이름이 옛것을 대신한 게 아니라, 바깥으로 한 겹씩 넓어졌다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>같은 직원(모델)에게 건네는 것이 쪽지 한 장(프롬프트)에서 자료 묶음(컨텍스트), 사무실과 도구(하네스), 반복 업무(루프), 업무 흐름도(그래프)로 바깥으로 넓어졌습니다.</p></div>
 <figure class="vz"><div class="vz-nest "><span class="nm">그래프</span><span class="d">여러 단계와 agent를 어떤 길로 잇나</span><div class="vz-nest warn"><span class="nm">루프</span><span class="d">언제까지 되풀이하고 어떻게 멈추나</span><div class="vz-nest vio"><span class="nm">하네스</span><span class="d">모델이 일하는 환경: 도구, 권한, 기록</span><div class="vz-nest good"><span class="nm">컨텍스트</span><span class="d">이번 호출에서 모델이 보는 모든 것</span><div class="vz-nest acc"><span class="nm">프롬프트</span><span class="d">모델에게 하는 말</span></div></div></div></div></div><figcaption>그림: 다섯 이름을 겹으로 놓은 모습. 정해진 순서가 있는 것은 아닙니다. 순서보다 '안쪽이 약하면 바깥을 더해도 약하다'가 중요합니다.</figcaption></figure>
 <div class="body">
 <p>처음에는 모델에게 한 번 묻고 한 번 답을 받는 일이 많았습니다. 그래서 '어떻게 말할까'가 전부였습니다. 모델이 도구를 쓰고 몇 시간씩 일하게 되자 말 바깥의 것들이 결과를 정하기 시작했고, 그때마다 새 이름이 붙었습니다.</p><figure class="vz"><ol class="vz-tl"><li class="good"><span class="when">2025-06</span><span class="what"><b>컨텍스트</b> · Tobi Lutke와 Andrej Karpathy의 글로 이름이 퍼짐</span></li><li class="good"><span class="when">2025-09</span><span class="what">Anthropic이 컨텍스트를 '프롬프트의 자연스러운 다음'으로 설명</span></li><li class="vio"><span class="when">2026-02</span><span class="what"><b>하네스</b> · Mitchell Hashimoto(2/5), OpenAI(2/11)의 글</span></li><li class="warn"><span class="when">2026-06</span><span class="what"><b>루프</b> · 코딩 agent를 쓰는 개발자들 사이에서 퍼짐</span></li><li class="bad"><span class="when">2026-07</span><span class="what"><b>그래프</b> · X의 글 하나로 화제가 됨. LangChain은 '하던 일의 새 이름'이라고 함</span></li></ol><figcaption>그림: 이름이 퍼진 때. 앞의 셋과 뒤의 둘은 굳은 정도가 다릅니다.</figcaption></figure><div class="tablewrap stack-sm"><table><thead><tr><th>이름</th><th>답하려는 질문</th><th>얼마나 굳은 말인가</th></tr></thead><tbody><tr><td class=nowrap data-h="이름"><b>프롬프트</b></td><td data-h="답하려는 질문">뭐라고 말할까</td><td data-h="얼마나 굳은 말인가"><span class="chip good">굳음</span> 회사마다 공식 문서가 있음</td></tr><tr><td class=nowrap data-h="이름"><b>컨텍스트</b></td><td data-h="답하려는 질문">무엇을 보여 줄까</td><td data-h="얼마나 굳은 말인가"><span class="chip good">굳음</span> 정의가 서로 거의 같음</td></tr><tr><td class=nowrap data-h="이름"><b>하네스</b></td><td data-h="답하려는 질문">어떤 환경에서 일하게 할까</td><td data-h="얼마나 굳은 말인가"><span class="chip good">대체로 굳음</span> '모델이 아닌 나머지 전부'라는 뜻으로 모임</td></tr><tr><td class=nowrap data-h="이름"><b>루프</b></td><td data-h="답하려는 질문">어떻게 되풀이하고 멈출까</td><td data-h="얼마나 굳은 말인가"><span class="chip warn">새 말</span> 도구 기능은 있지만 유행어라는 비판도 있음</td></tr><tr><td class=nowrap data-h="이름"><b>그래프</b></td><td data-h="답하려는 질문">여러 일을 어떻게 이을까</td><td data-h="얼마나 굳은 말인가"><span class="chip bad">아직 안 굳음</span> 쓰는 사람마다 뜻이 다름</td></tr></tbody></table></div><div class="term"><b>읽을 때 주의</b> · 이 다섯 단계는 요즘 글과 영상에서 자주 보이는 분류를 뼈대로 쓴 것이지 표준이 아닙니다. 1단계를 끝내야 2단계로 가는 것도 아닙니다.</div></div>
@@ -39,6 +39,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>좋은 지시의 뼈대</h3></div>
 <p class="keyline">사정을 모르는 똑똑한 동료에게 건네도 통하는 글이면 된다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>새로 온 똑똑한 동료에게 일을 맡길 때처럼, 목적, 사정, 원하는 결과 모양을 빠짐없이 적은 쪽지가 좋은 지시입니다.</p></div>
 <figure class="vz"><div class="vz-cols two"><div class="vz-node bad"><span class="nm">고치기 전</span><span class="d">사양을 정리해 줘. 틀리지 마. 너무 길지 않게.</span></div><div class="vz-node good"><span class="nm">고친 뒤</span><span class="d"><span class="chip acc">무엇을</span> AP-300 사양표에서 CADR, 소음, 무게를 뽑아 줘.<br><span class="chip vio">왜</span> 설계 검토표에 자동으로 들어가서 숫자가 틀리면 표를 다시 봐야 해.<br><span class="chip good">모양</span> 항목마다 한 줄, 값과 단위.<br><span class="chip warn">모르면</span> 문서에 없으면 '없음'이라고 써.</span></div></div><figcaption>그림: 같은 부탁을 고쳐 쓴 모습. 색은 더한 조각입니다.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>무엇을</b>: 원하는 것을 끝까지 말합니다. 더 해 주길 바라면 그것도 말해야 합니다. 요즘 모델은 시킨 만큼만 정확히 하는 쪽입니다.</li><li><b>왜</b>: 이유를 적으면 모델이 적지 않은 경우까지 맞게 넓혀 생각합니다. Claude 문서도 금지만 적기보다 이유를 붙이라고 권합니다.</li><li><b>하지 마 대신 이렇게 해</b>: '표를 쓰지 마'보다 '문단으로 써'가 잘 통합니다.</li><li><b>차분하게</b>: '반드시!', '절대!'를 쌓으면 요즘 모델은 오히려 지나치게 따릅니다. '이럴 때 이 도구를 쓴다'로 충분합니다.</li></ul></div>
@@ -50,6 +51,7 @@
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>예시와 칸 나누기, 그리고 순서</h3></div>
 <p class="keyline">규칙 열 줄보다 고른 예시 3~5개, 긴 자료는 위에 질문은 맨 끝에</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>설명 열 줄보다 잘 된 예 세 장이 낫습니다. 긴 자료는 위에, 정말 묻고 싶은 것은 맨 끝에 둡니다.</p></div>
 <figure class="vz"><div class="vz-nest acc"><span class="nm">&lt;document&gt;</span><span class="d">긴 자료. 맨 위</span></div><div class="vz-nest gap "><span class="nm">&lt;role&gt; · &lt;instructions&gt;</span><span class="d">누구이고 무엇을 하나</span></div><div class="vz-nest gap good"><span class="nm">&lt;examples&gt;</span><span class="d">예시 3~5개. 각각 &lt;example&gt; 안에</span></div><div class="vz-nest gap "><span class="nm">&lt;output_format&gt;</span><span class="d">답의 모양</span></div><div class="vz-nest gap warn"><span class="nm">&lt;question&gt;</span><span class="d">지금 묻는 것. 맨 끝</span></div><figcaption>그림: 긴 자료를 다룰 때의 배치. 칸 이름은 무엇이든 되지만 끝까지 같은 이름을 씁니다.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>칸 나누기</b>: 지시와 자료가 섞이면 모델이 자료 속 문장을 지시로 읽을 수 있습니다. XML 같은 이름표로 나누면 줄어듭니다.</li><li><b>예시</b>: Claude 문서는 3~5개를 권합니다. 실제와 비슷하고, 서로 다르고, 모를 때의 예시도 하나 있어야 합니다.</li><li><b>순서</b>: 자료가 2만 토큰을 넘으면 위에 두고 질문을 끝에 둡니다. Anthropic 시험에서는 질문을 끝에 둘 때 품질이 최대 30%까지 좋아졌다고 합니다.</li><li><b>먼저 인용</b>: 긴 문서에서는 답하기 전에 관련 문장을 옮겨 적게 하면 엉뚱한 곳을 덜 봅니다.</li></ul></div>
@@ -61,6 +63,7 @@
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>답의 모양과 '모르겠다'</h3></div>
 <p class="keyline">코드가 읽을 답이면 모양을 못 박고, 모를 때 할 말을 같이 준다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>주문서 양식이 정해져 있으면 받는 사람이 헷갈리지 않습니다. 모를 때 체크하는 '모름' 칸도 미리 둡니다.</p></div>
 <figure class="vz"><div class="vz-bars"><span class="lb">v1 <small>금지만 적음</small></span><span class="tr"><i class="bad" style="width:8.3%"></i></span><span class="v">정답 1 / 12</span><span class="lb">v2 <small>역할, 모양</small></span><span class="tr"><i class="warn" style="width:58.3%"></i></span><span class="v">정답 7 / 12</span><span class="lb">v3 <small>이유, 예시, 모를 때</small></span><span class="tr"><i class="good" style="width:91.7%"></i></span><span class="v">정답 11 / 12</span></div><div class="vz-legend"><span style="--sw:var(--bad)">v1은 말로 답해 11건을 읽지 못함</span><span style="--sw:var(--warn)">v2는 없는 값 3건을 지어냄</span><span style="--sw:var(--good)">v3은 지어낸 값 0건</span></div><figcaption>그림: 이번 실습의 세 프롬프트가 같은 12문제에서 받은 성적 (답은 연습용으로 지어낸 것).</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>구조화 출력</b>: 모델 회사들이 JSON 모양을 강제하는 기능을 줍니다. 있으면 그것을 쓰고, 그래도 값이 맞는지는 따로 봐야 합니다. 모양이 맞다고 내용이 맞는 것은 아닙니다.</li><li><b>모를 때의 칸</b>: <code>unknown</code> 같은 자리를 만들어 주지 않으면 모델은 칸을 채웁니다.</li><li><b>답 시작을 미리 적어 두는 방법</b>(prefill)은 Claude 4.6 모델부터 마지막 차례에 쓰면 오류가 납니다. 옛 글을 보고 따라 할 때 조심하세요.</li></ul></div>
@@ -72,6 +75,7 @@
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>프롬프트를 코드처럼 다루기</h3></div>
 <p class="keyline">고칠 때마다 같은 문제로 다시 재고, 왜 고쳤는지 한 줄 남긴다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>레시피를 고칠 때마다 같은 손님들에게 맛보이고, 왜 고쳤는지 한 줄 적어 둡니다.</p></div>
 <figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">실패 보기</span><span class="d">틀린 답 5개를 읽음</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">한 가지만 고침</span><span class="d">이유를 한 줄 적음</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">같은 문제로 재기</span><span class="d">전부 다시</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">비교</span><span class="d">나아진 것, 나빠진 것</span></div></div><div class="vz-back" >나빠진 것이 있으면 되돌리고 다른 한 가지를</div><figcaption>그림: 프롬프트 한 번 고치는 순서.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li>프롬프트를 파일로 두고 버전을 붙입니다. 화면에 붙여 넣은 글은 되돌릴 수 없습니다.</li><li>한 번에 하나만 바꿉니다. 셋을 바꾸면 무엇이 도왔는지 모릅니다.</li><li>모델을 바꾸면 프롬프트도 다시 잽니다. 옛 모델을 달래려고 넣은 말이 새 모델에서는 방해가 됩니다.</li></ul><div class="tablewrap stack-sm"><table><thead><tr><th>이럴 때</th><th>프롬프트를 멈추고</th></tr></thead><tbody><tr><td data-h="이럴 때">필요한 자료가 들어가지 않았다</td><td data-h="프롬프트를 멈추고"><a href="e2.html">컨텍스트</a>를 봅니다</td></tr><tr><td data-h="이럴 때">하면 안 되는 일을 막아야 한다</td><td data-h="프롬프트를 멈추고"><a href="e3.html">하네스</a>의 권한으로 막습니다</td></tr><tr><td data-h="이럴 때">계산이나 형식 검사다</td><td data-h="프롬프트를 멈추고">코드로 합니다</td></tr></tbody></table></div></div>
@@ -332,11 +336,12 @@ v3 이 틀린 문제:
 <h3>출처</h3>
 <ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct" target="_blank" rel="noopener">Claude 문서: Prompting best practices</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents (2025-09-29)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (2024-12-19)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://simonwillison.net/2025/jun/27/context-engineering/" target="_blank" rel="noopener">Simon Willison: Context engineering (2025-06-27)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener">Mitchell Hashimoto: My AI Adoption Journey (2026-02-05)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://openai.com/index/harness-engineering/" target="_blank" rel="noopener">OpenAI: Harness engineering (2026-02-11)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://claude.com/blog/getting-started-with-loops" target="_blank" rel="noopener">Claude Code 팀: Getting started with loops (2026-06-30)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph" target="_blank" rel="noopener">LangChain: 3 Years of Graph Engineering with LangGraph (2026-07-22)</a></li></ul>
 
-<div class="pager"><a href="agent.html"><small>← 처음으로</small>과정 전체 보기</a><a class="next" href="e2.html"><small>E2 →</small>컨텍스트 엔지니어링</a></div>
+<div class="pager"><a href="g1.html"><small>← 앞</small>LangGraph</a><a class="next" href="e2.html"><small>다음 →</small>E2 컨텍스트</a></div>
 <p style="margin-top:18px"><button class="btn" type="button" data-reset="e1">이 파트 체크 지우기</button></p>
 
 </main>
 <footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

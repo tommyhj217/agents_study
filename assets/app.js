@@ -1,5 +1,6 @@
 // 체크 상태와 메모는 이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않습니다.
-// 키 모양: agents_study:w1:ls1 (레슨), :pr1 (실습 단계), :ck1 (알아야 할 것), Azure 과정은 agents_study:a1:st1 (설정 단계)도 있음. Agent 과정은 e1~e5, fde
+// 키 모양: agents_study:w1:ls1 (레슨), :pr1 (실습 단계), :ck1 (알아야 할 것), Azure 과정은 agents_study:a1:st1 (설정 단계)도 있음.
+// 파트 이름: 시작 s0, 평가 w1~w6, Azure a1~a6, 만들기 m1 g1 e1~e5, 운영 sec f1 f2, FDE fde. 순서를 바꿔도 이름은 그대로라 체크가 남습니다.
 (function () {
   var PREFIX = "agents_study:";
   var GROUPS = ["ls", "st", "pr", "ck"];
@@ -91,8 +92,16 @@
     });
     od += s.done; ot += s.total;
   });
+  // 학습 지도의 과정 카드: 여러 파트를 합쳐서
+  var cd = 0, ct = 0;
+  document.querySelectorAll("[data-course]").forEach(function (card) {
+    var parts = {}; try { parts = JSON.parse(card.getAttribute("data-course")); } catch (e) {}
+    var d = 0, t = 0;
+    Object.keys(parts).forEach(function (w) { var s = weekStats(w, parts[w]); d += s.done; t += s.total; });
+    paint(card, d, t); cd += d; ct += t;
+  });
   var overall = document.querySelector("[data-overall]");
-  if (overall) paint(overall, od, ot);
+  if (overall) { if (ot) paint(overall, od, ot); else paint(overall, cd, ct); }
 
   // 메모
   document.querySelectorAll("textarea[data-note]").forEach(function (ta) {
@@ -146,17 +155,18 @@
     btn.addEventListener("click", function () {
       var scope = btn.getAttribute("data-reset");
       var msg = {
-        all: "평가·tracing 과정의 체크와 메모, 실습실 기록을 모두 지울까요? Azure 과정과 Agent 과정 기록은 남습니다.",
+        all: "평가·tracing 과정의 체크와 메모, 실습실 기록을 모두 지울까요? 다른 과정 기록은 남습니다.",
         azure: "Azure 과정의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다.",
-        agent: "Agent 과정(E1~E5, FDE)의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다."
-      }[scope] || (/^a\d$/.test(scope) ? "이 파트의 체크(레슨·설정·실습·확인)를 지울까요? 메모는 남습니다." : /^(e\d|fde)$/.test(scope) ? "이 파트의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다." : "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.");
+        agent: "만들기 과정(MCP, LangGraph, E1~E5)의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다.",
+        ops: "운영 과정(보안, FastAPI, Docker)의 체크와 메모를 모두 지울까요? 다른 과정 기록은 남습니다."
+      }[scope] || (/^a\d$/.test(scope) ? "이 파트의 체크(레슨·설정·실습·확인)를 지울까요? 메모는 남습니다." : /^w\d$/.test(scope) ? "이 주의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다." : "이 파트의 체크(레슨·실습·확인)를 지울까요? 메모는 남습니다.");
       if (!window.confirm(msg)) return;
       try {
         Object.keys(localStorage).forEach(function (k) {
           if (k.indexOf(PREFIX) !== 0) return;
           var rest = k.slice(PREFIX.length);
-          var course = /^(a\d|azure):/.test(rest) ? "azure" : /^(e\d|agent|fde):/.test(rest) ? "agent" : "all";
-          if (scope === "all" || scope === "azure" || scope === "agent") {
+          var course = /^(a\d|azure):/.test(rest) ? "azure" : /^(e\d|m1|g1|agent):/.test(rest) ? "agent" : /^(sec|f\d|ops):/.test(rest) ? "ops" : /^(fde|s0):/.test(rest) ? "other" : "all";
+          if (scope === "all" || scope === "azure" || scope === "agent" || scope === "ops") {
             if (course === scope) localStorage.removeItem(k);
             return;
           }

@@ -1,0 +1,9 @@
+# docker compose up --build   (같은 폴더의 .env 에 APP_API_KEY=... 를 적어 둡니다. .env 는 저장소에 올리지 않음)
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_API_KEY: ${APP_API_KEY:?APP_API_KEY 를 .env 에 적으세요}
+    restart: unless-stopped

@@ -1,16 +1,30 @@
-# Agent 평가와 tracing 6주 학습
+# Agent 공부: 처음부터 서비스까지
 
-agent가 어떻게 일했는지 남기는 **tracing**과, 그 결과가 좋은지 숫자로 재는 **평가**를 6주 동안 익히는 학습 사이트입니다. 사이트 안에서 개념을 읽고, 가짜 데이터로 실습하고, 스스로 확인할 수 있습니다.
+AI agent를 **재고(평가·tracing), 만들고(MCP, LangGraph, 다섯 겹), 지키고(보안), 내보내는(FastAPI, Docker)** 법을 익히는 학습 사이트입니다. 사이트 안에서 레슨을 읽고, 가짜 데이터로 실습하고, 스스로 확인합니다. 링크를 열지 않아도 공부할 수 있게 썼습니다.
 
-👉 **사이트: https://tommyhj217.github.io/agents_study/**
+👉 **사이트: https://tommyhj217.github.io/agents_study/** (첫 화면이 학습 지도입니다. 처음이면 `s0.html` 시작 과정부터)
 
-## 한 주의 순서
+## 전체 순서 (주 5~6시간)
 
-1. **배우기**: 레슨 5개 (개념 → 왜 중요한가 → 예시 → 흔한 실수)
+| 과정 | 기간 | 파트 | 시작 페이지 |
+|---|---|---|---|
+| 시작 | 언제든, 약 3시간 | AI 모델, agent, 다섯 가지 흐름, 실습 준비 | `s0.html` |
+| 1 평가·tracing | 12/21 ~ 1/31 | 1주 ~ 6주 | `eval.html` |
+| 2 Azure | 2/1 ~ 3/14, 3/15 ~ 3/28 AI-103 준비 | A1 ~ A6 | `azure.html` |
+| 3 만들기 | 3/29 ~ 5/16 | MCP, LangGraph, E1 ~ E5 | `agent.html` |
+| 4 운영 | 5/17 ~ 6/6 | 보안, FastAPI, Docker | `ops.html` |
+| 5 FDE | 6/7 ~ 6/20 | 고객 현장에서 한데 써 보기 | `fde.html` |
+
+- 처음 배우는 사람을 위해: 레슨마다 **쉽게 말하면**(일상의 예)이 먼저 나오고, 파트마다 **먼저 알면 좋은 것**과 **이미 알면 건너뛰기** 세 문제가 있습니다. 본문의 점선 밑줄 낱말을 누르면 쉬운 뜻이 나오고, 모아 둔 곳은 `terms.html`(용어집)입니다.
+- 2026-12-30에 순서를 바꿨습니다. 체크는 파트 이름(w1, a1, e1, fde …)으로 저장되므로 그대로 남습니다.
+
+## 한 파트의 순서
+
+1. **배우기**: 레슨 5~7개 (쉽게 말하면 → 그림 → 개념 → 왜 중요한가 → 예시 → 흔한 실수)
 2. **실습하기**: 가짜 데이터 + 시작 코드(TODO와 자체 확인) + 결과 확인 기준 + 풀이와 실제 실행 결과
 3. **확인하기**: '알아야 할 것' 체크리스트, 확인 문제, 메모
 
-## 주차 구성
+## 1 평가·tracing (12/21 ~ 1/31)
 
 | 주 | 기간 | 주제 | 실습 |
 |---|---|---|---|
@@ -21,7 +35,7 @@ agent가 어떻게 일했는지 남기는 **tracing**과, 그 결과가 좋은�
 | 5 | 1/18 ~ 1/24 | Agent다운 평가 | 도구 호출 점수·pass^3, LLM 채점기 TPR/TNR |
 | 6 | 1/25 ~ 1/31 | 회귀 평가와 정리 | 버전 확인 → 회귀 게이트 |
 
-## Azure 과정 (2/1 ~ 3/14)
+## 2 Azure (2/1 ~ 3/14)
 
 AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 6주입니다. 시작은 `azure.html`. 파트마다 레슨 6개(마지막은 운영), 설정 따라 하기 2개(필요한 역할, 고를 것, 비용, 뒷정리 포함), 실습 1개, 확인 문제가 있습니다.
 
@@ -37,23 +51,34 @@ AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 6�
 - 설정 순서와 명령은 Microsoft 공식 문서를 읽고 정리한 것입니다(확인일 2026-12-29). **실제 Azure에서 실행해 보지는 않았습니다.** `az` 명령과 옵션 이름은 azure-cli 2.94.1의 도움말과 맞춰 봤습니다.
 - 키처럼 보이는 `FAKE-KEY-1`은 내 PC에서 도는 가짜 서버용 값입니다.
 
-## Agent 엔지니어링 과정 (3/29 ~ 5/2)과 FDE (5/3 ~ 5/16)
-
-프롬프트, 컨텍스트, 하네스, 루프, 그래프 순서로 agent를 만드는 기술을 넓혀 가고, 마지막에 고객 현장에서 AI를 만드는 역할(FDE)을 살펴봅니다. 시작은 `agent.html`. API 키 없이 모두 내 PC에서 돌아갑니다.
+## 3 만들기 (3/29 ~ 5/16)
 
 | 파트 | 기간 | 주제 | 실습 |
 |---|---|---|---|
-| E1 | 3/29 ~ 4/4 | 프롬프트 | 프롬프트 조립기와 세 버전 비교 |
-| E2 | 4/5 ~ 4/11 | 컨텍스트 | 11,436토큰 대화를 예산에 맞추기 |
-| E3 | 4/12 ~ 4/18 | 하네스 | 권한, 오류, 멈춤, 이어서 하기가 있는 작은 하네스 |
-| E4 | 4/19 ~ 4/25 | 루프 | 따로 검사하고 멈출 줄 아는 루프 |
-| E5 | 4/26 ~ 5/2 | 그래프 | 작은 그래프 엔진 (선택: 같은 흐름을 LangGraph로) |
-| FDE | 5/3 ~ 5/16 | 고객 현장에서 AI를 만드는 일 | 문제 고르기, MCP 서버, 고객 대화 |
+| MCP | 3/29 ~ 4/4 | AI 앱과 도구를 잇는 표준 (2026-07-28 판) | MCP 호스트 만들기: 알아보기, 도구 거르기, 묻고 부르기 |
+| LangGraph | 4/5 ~ 4/11 | 상태, 노드, 갈림길, 멈췄다 이어 가기 | 사람 승인이 있는 문서 게시 흐름 + 그냥 Python 판과 비교 |
+| E1 | 4/12 ~ 4/18 | 프롬프트 | 프롬프트 조립기와 세 버전 비교 |
+| E2 | 4/19 ~ 4/25 | 컨텍스트 | 11,436토큰 대화를 예산에 맞추기 |
+| E3 | 4/26 ~ 5/2 | 하네스 | 권한, 오류, 멈춤, 이어서 하기가 있는 작은 하네스 |
+| E4 | 5/3 ~ 5/9 | 루프 | 따로 검사하고 멈출 줄 아는 루프 |
+| E5 | 5/10 ~ 5/16 | 그래프 | 작은 그래프 엔진 (선택: 같은 흐름을 LangGraph로) |
+
+## 4 운영 (5/17 ~ 6/6)
+
+| 파트 | 기간 | 주제 | 실습 |
+|---|---|---|---|
+| 보안 | 5/17 ~ 5/23 | OWASP LLM Top 10 2026, agent 위험 목록, 감사 기록 | 지키는 층: 공격 8건과 정상 6건으로 재기 |
+| FastAPI | 5/24 ~ 5/30 | 경로, 입력 검사, 열쇠, 테스트 | 가짜 사양 도우미를 API로 (TestClient) |
+| Docker | 5/31 ~ 6/6 | 이미지, Dockerfile, 비밀, compose | Dockerfile 점검기 + `practice/f2_app`을 직접 빌드 |
+
+## 5 FDE (6/7 ~ 6/20)
+
+고객 현장에서 AI를 만드는 역할(Forward Deployed Engineer)을 살펴보고, 문제 고르기, MCP 서버, 고객 대화를 연습합니다.
 
 - '루프 엔지니어링'과 '그래프 엔지니어링'은 2026년 여름에 퍼진 새 말이라, 페이지마다 얼마나 굳은 말인지 표시했습니다.
 - FDE 페이지는 Anthropic이 직접 쓴 것과 다른 곳의 글을 나눠 표시했습니다(확인일 2026-12-29). 채용 공고는 자주 바뀝니다.
 - 실습의 모델 자리에는 정해진 대로 움직이는 가짜가 들어 있습니다. 진짜 모델로는 돌려 보지 않았습니다.
-- 확인한 것: Python 3.9와 3.13에서 풀이 실행, `e5_langgraph.py`는 langgraph 1.3.6, `fde_mcp_server.py`는 공식 SDK mcp 2.4.1의 클라이언트로 연결.
+- 확인한 것(2026-12-30): 모든 풀이와 자체 확인을 Python 3.13에서 실행, LangGraph 실습은 langgraph 1.3.6, FastAPI 실습은 fastapi 0.170.4, MCP 가짜 서버 두 개는 공식 SDK mcp 2.4.1의 클라이언트로 연결, `practice/f2_app`은 Docker로 빌드해 켜고 /health, /ask, 401, healthy, 깔끔한 종료까지 확인.
 
 ## 실습 하는 법 (PC)
 
@@ -62,30 +87,35 @@ AI agent를 만들면서 Azure 환경도 직접 관리하는 사람을 위한 6�
 python practice/w2_router_eval.py      # TODO를 채우면 자체 확인이 '통과'로 바뀜
 python solutions/w2_router_eval.py     # 풀이
 pip install opentelemetry-sdk          # 3주에만 필요 (사내에서는 승인된 경로로)
-pip install langgraph                  # E5의 선택 비교에만 필요
+pip install langgraph                  # LangGraph 파트와 E5의 선택 비교 (Python 3.11 이상)
+pip install "fastapi[standard]"        # FastAPI 파트 (Python 3.11 이상)
 python tools/verify.py                 # 풀이와 시작 코드 자체 확인을 한 번에 점검
 ```
 
-Python 3.9 이상, 3주를 빼면 표준 라이브러리만 씁니다.
+Python 3.11 이상을 권합니다(3.9로도 대부분 되지만 LangGraph와 FastAPI는 3.11부터). 그 밖에는 표준 라이브러리만 씁니다.
 
 ## 폴더
 
 ```
-index.html, w1~w6.html   주차별 페이지 (레슨, 실습, 확인)
-azure.html, a1~a6.html   Azure 과정 (첫 화면과 점검표, 파트별 페이지)
-agent.html, e1~e5.html   Agent 엔지니어링 과정 (첫 화면, 파트별 페이지)
-fde.html                 FDE 페이지
+index.html               학습 지도 (전체 순서, 어디서 시작할지)
+s0.html                  시작 과정
+eval.html, w1~w6.html    1 평가·tracing (첫 화면, 주차별 페이지)
 w1-lab.html              1주 실습실 (실패 30건 메모·분류, CSV 내려받기)
-data/                    가짜 데이터 (tools/make_data.py, make_azure_data.py, make_agent_data.py 로 다시 만들 수 있음)
-practice/                시작 코드 (TODO + 자체 확인)
+azure.html, a1~a6.html   2 Azure (첫 화면과 점검표, 파트별 페이지)
+agent.html, m1, g1, e1~e5.html   3 만들기
+ops.html, sec, f1, f2.html       4 운영
+fde.html                 5 FDE
+terms.html               용어집 (본문의 점선 밑줄 낱말과 같은 내용, assets/terms.js)
+data/                    가짜 데이터 (tools/make_*.py 로 다시 만들 수 있음)
+practice/                시작 코드 (TODO + 자체 확인), practice/f2_app 은 Docker로 담는 앱
 solutions/               풀이 코드와 1주 정답 라벨
-tools/                   데이터 생성, 전체 점검
+tools/                   데이터 생성, 전체 점검 (verify.py)
 assets/                  모양과 동작 (체크·메모는 브라우저 localStorage에만 저장)
 ```
 
 ## 메모
 
-- 레슨은 Anthropic, Hamel Husain·Shreya Shankar, Arize, OpenTelemetry, Langfuse, DeepEval 등의 공개 문서를 읽고 **직접 쓴 설명**입니다. 원문을 옮기거나 번역하지 않았고, 페이지마다 출처를 달았습니다.
+- 레슨은 Anthropic, Hamel Husain·Shreya Shankar, Arize, OpenTelemetry, Langfuse, DeepEval, MCP 규격, LangGraph, OWASP, FastAPI, Docker 등의 공개 문서를 읽고 **직접 쓴 설명**입니다. 원문을 옮기거나 번역하지 않았고, 페이지마다 출처를 달았습니다.
 - 데이터의 제품(가상 공기청정기 AP-100~AP-700), 사양, 요청은 모두 지어낸 것입니다. 회사 코드나 데이터는 이 저장소에 올리지 않습니다.
-- 링크와 라이선스·버전 확인일: 2026-12-29 (버전 표는 2026-12-30 PyPI·npm 기준). OpenTelemetry GenAI 규약은 아직 Development 단계라 이름이 바뀔 수 있습니다.
+- 링크와 라이선스·버전 확인일: 2026-12-29, 새 파트(시작, MCP, LangGraph, 보안, FastAPI, Docker)는 2026-12-30 (버전 표는 2026-12-30 PyPI·npm 기준). OWASP LLM Top 10 2026은 공식 페이지가 본문을 PDF로만 내놓아, 순위와 이름을 정리한 두 곳(CSA, Invicti)이 같은 것을 확인해 적었습니다. OpenTelemetry GenAI 규약은 아직 Development 단계라 이름이 바뀔 수 있습니다.
 - 4주 '선택 과제'(실제 Langfuse로 보내기)는 서버 없이 만들어 실행 확인을 하지 못했습니다.

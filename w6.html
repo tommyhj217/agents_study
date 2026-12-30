@@ -8,9 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-week="w6">
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6" class="on">6주</a><a href="azure.html" class="azure">Azure</a><a href="agent.html" class="agent">Agent</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html" class=on>평가</a><a href="azure.html">Azure</a><a href="agent.html">만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="eval.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6" class=on>6주</a><a href="w1-lab.html">1주 실습실</a></nav></div></header>
 <main>
 
 <section class="hero">
@@ -20,6 +18,7 @@
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · 프롬프트·모델을 바꿀 때마다 평가셋을 명령 하나로 다시 돌려 이전 버전과 비교하고, 그 숫자로 이력서 문장을 만들 수 있다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="w1.html#l3">평가 1주 레슨 3</a>: 회귀 평가</li><li><a href="w5.html#l3">평가 5주 레슨 3</a>: 여러 번 돌리기</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="w6.html#practice">6주 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>모델만 바꿨는데 채점기도 바꿨습니다. 점수를 그대로 견줘도 되나요?</summary><p>안 됩니다. 하나만 바꿔야 견줄 수 있습니다.</p></details></li><li><details><summary>20건 평가셋에서 1건은 몇 %p?</summary><p>5%p</p></details></li><li><details><summary>실사용에서 찾은 새 실패는 어디로?</summary><p>평가셋으로</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
 <nav class="stepper" aria-label="이번 주 순서">
 <a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
 <a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/4</span></span></a>
@@ -33,6 +32,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>회귀 평가셋 만들고 지키기</h3></div>
 <p class="keyline">되던 것은 계속 되어야 한다. 회귀 세트는 100% 근처, 능력 세트는 올라가는 중</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>자동차를 정비한 뒤 브레이크, 전조등처럼 원래 되던 것을 같은 목록으로 매번 확인하는 것이 회귀 평가입니다.</p></div>
 <figure class="vz"><p class="vz-t">회귀 세트 g01~g12</p><div class="vz-ox" style="grid-template-columns:2.2em repeat(12, 1fr)"><span></span><span class="h">01</span><span class="h">02</span><span class="h">03</span><span class="h">04</span><span class="h">05</span><span class="h">06</span><span class="h">07</span><span class="h">08</span><span class="h">09</span><span class="h">10</span><span class="h">11</span><span class="h">12</span><span class="rl">v1</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="rl">v2</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c x ring">X</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span><span class="c o ">O</span></div><p class="vz-t">능력 세트 k01~k08</p><div class="vz-ox" style="grid-template-columns:2.2em repeat(8, 1fr)"><span></span><span class="h">01</span><span class="h">02</span><span class="h">03</span><span class="h">04</span><span class="h">05</span><span class="h">06</span><span class="h">07</span><span class="h">08</span><span class="rl">v1</span><span class="c o ">O</span><span class="c x ">X</span><span class="c o ">O</span><span class="c x ">X</span><span class="c x ">X</span><span class="c x ">X</span><span class="c o ">O</span><span class="c x ">X</span><span class="rl">v2</span><span class="c o ">O</span><span class="c o ring">O</span><span class="c o ">O</span><span class="c o ring">O</span><span class="c x ">X</span><span class="c o ring">O</span><span class="c o ">O</span><span class="c x ">X</span></div><p class="vz-t">평균으로 보면</p><div class="vz-bars"><span class="lb">회귀 세트<small>v1 → v2</small></span><span class="tr"><i class="bad" style="width:92.0%"></i></span><span class="v">100% → <b>92%</b></span><span class="lb">능력 세트<small>v1 → v2</small></span><span class="tr"><i class="good" style="width:75.0%"></i></span><span class="v">38% → <b>75%</b></span></div><p style="margin:8px 0 0"><span class="chip bad">게이트 실패: g07이 통과 → 실패</span></p><figcaption>그림: 실습 데이터 v1과 v2의 건별 결과. 주황 테두리가 바뀐 칸입니다. 능력 세트는 세 건(k02, k04, k06)이 좋아졌지만, 회귀 세트의 g07 한 건이 나빠져 게이트는 실패입니다.</figcaption></figure>
 <div class="body">
 <ul class="plain">
@@ -49,6 +49,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>버전을 함께 기록하기</h3></div>
 <p class="keyline">프롬프트, 모델, 채점기, 평가셋 중 하나라도 다르면 점수를 그대로 비교할 수 없다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>몸무게를 견줄 때 아침과 저녁, 옷을 입었는지가 다르면 숫자를 그대로 견줄 수 없습니다. 무엇으로 쟀는지를 같이 적어 둡니다.</p></div>
 <figure class="vz"><div class="tablewrap "><table><thead><tr><th>판</th><th>prompt</th><th>model</th><th>judge</th><th>dataset</th></tr></thead><tbody><tr><td>v1</td><td>spec-<wbr>prompt-<wbr>3</td><td>demo-<wbr>large-<wbr>2026-<wbr>06</td><td>judge-1</td><td>evalset-2</td></tr><tr><td>v2</td><td class="hl">spec-<wbr>prompt-<wbr>4</td><td>demo-<wbr>large-<wbr>2026-<wbr>06</td><td>judge-1</td><td>evalset-2</td></tr><tr><td>v3</td><td>spec-<wbr>prompt-<wbr>4</td><td class="hl">demo-<wbr>large-<wbr>2026-<wbr>11</td><td class="hl">judge-2</td><td>evalset-2</td></tr></tbody></table></div><div class="vz-cols two"><div class="vz-node good"><span class="nm">v1 → v2</span><span class="d">agent 쪽(prompt)만 바뀜 → 비교함</span></div><div class="vz-node bad"><span class="nm">v2 → v3</span><span class="d">채점기(judge)가 바뀜 → 나란히 놓지 않음</span></div></div><figcaption>그림: 실습 데이터 세 버전의 기록. 노란 칸이 앞 버전과 달라진 곳입니다. 비교하려는 대상(prompt, model)이 바뀐 것은 괜찮지만, 자(judge)나 시험지(dataset)가 바뀌면 비교를 멈춥니다.</figcaption></figure>
 <div class="body">
 <p>평가 결과 옆에 반드시 남길 것:</p>
@@ -67,6 +68,7 @@
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>작은 평가셋에서 숫자 읽기</h3></div>
 <p class="keyline">20건이면 1건이 5%p다. 몇 %p 변화는 건별로 읽고, 여러 번 돌려 흔들림과 비교한다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>20명 반에서 한 명이 더 맞히면 5%p가 오릅니다. 작은 반의 점수 변화는 누가 바뀌었는지 이름으로 확인합니다.</p></div>
 <figure class="vz"><div class="vz-cols two"><div><p class="vz-t">평가셋 20건: 1건 = 5%p</p><div class="vz-waffle"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><p class="vz-t">회귀 세트 12건: 1건 ≈ 8%p</p><div class="vz-waffle" style="grid-template-columns:repeat(6,1fr);max-width:200px"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><p class="vz-t">실습 게이트의 조건 (v1 → v2)</p><div class="tablewrap "><table><thead><tr><th>조건</th><th>결과</th></tr></thead><tbody><tr><td>회귀 세트에서 나빠진 건 0</td><td class="x">X · g07 1건</td></tr><tr><td>회귀 세트 통과율 95% 이상</td><td class="x">X · 92%</td></tr><tr><td><b>게이트</b></td><td class="x">실패 (끝 코드 1)</td></tr></tbody></table></div><figcaption>그림: 칸 하나가 한 건입니다. 작은 평가셋에서는 한 건만 바뀌어도 점수가 크게 움직이므로, 평균 하나 대신 조건 여러 개로 판정하고 바뀐 건은 직접 읽습니다.</figcaption></figure>
 <div class="body">
 <ul class="plain">
@@ -83,6 +85,7 @@
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>배포 뒤: 온라인 평가와 고리 닫기</h3></div>
 <p class="keyline">실사용에서 찾은 새 실패가 다시 평가셋으로 들어가야 고리가 돈다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>가게를 연 뒤에도 손님 불만 카드를 읽어 다음 메뉴 개선에 넣어야 가게가 나아집니다.</p></div>
 <figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">실사용 기록</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">매일 10% 자동 채점</span><span class="d">근거 일치 등</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">점수 낮은 건 + 현업이 많이 고친 건</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">실패 읽기</span><span class="d">1주 방법</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="nm">고치고 다시 재기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">회귀 세트에 남김</span></div></div><div class="vz-back">↺ 새 실패는 기록을 가려서 평가셋에 넣고, 다시 처음부터</div><p class="vz-t">겹쳐 쓰는 방법들 (한 겹마다 구멍이 있어서 겹쳐 씀)</p><div class="tablewrap "><table><thead><tr><th>방법</th><th>좋은 점</th><th>약한 점</th></tr></thead><tbody><tr><td>자동 평가 (평가셋, CI)</td><td>빠르고 반복 가능</td><td>실제와 다르면 거짓 안심</td></tr><tr><td>운영 모니터링</td><td>실제 행동과 변화</td><td>정답이 없고, 터진 뒤에 앎</td></tr><tr><td>A/B 비교</td><td>실제 성과</td><td>느리고 사용량이 필요</td></tr><tr><td>사용자 피드백</td><td>예상 못 한 문제</td><td>드물고 심각한 쪽으로 치우침</td></tr><tr><td>기록 직접 읽기</td><td>감을 키우고 미묘한 문제</td><td>많이는 못 함</td></tr><tr><td>체계적인 사람 평가</td><td>가장 정확, LLM 채점기 보정</td><td>비쌈</td></tr></tbody></table></div><figcaption>그림: 배포 뒤에 평가 고리가 도는 순서와, 함께 쓰는 여섯 가지 방법의 장단점.</figcaption></figure>
 <div class="body">
 <p>Anthropic은 여러 방법을 '스위스 치즈'처럼 겹쳐 쓰라고 합니다. 한 겹마다 구멍이 있지만 겹치면 대부분 막힙니다.</p>
@@ -96,6 +99,7 @@
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>결과를 증거로 남기기</h3></div>
 <p class="keyline">전후 숫자 한 장 + 무엇을 바꿨는지 + 어떻게 쟀는지</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>다이어트 전후 사진 한 장, 무엇을 바꿨는지, 어떻게 쟀는지가 있으면 남도 믿을 수 있습니다.</p></div>
 <figure class="vz"><div class="vz-node" style="padding:14px"><span class="ko">한 장 요약 틀</span><span class="nm">사내 자료 생성 agent 평가 · 버전 v1 → v2</span><div class="vz-cols four"><div class="vz-node soft"><span class="nm">평가셋</span><span class="d">N건 · 실제 실패에서 뽑음</span></div><div class="vz-node soft"><span class="nm">채점기</span><span class="d">코드 2개 · LLM 1개 (TPR x%/TNR y%)</span></div><div class="vz-node soft"><span class="nm">tracing</span><span class="d">OpenTelemetry 기반</span></div></div><div style="margin-top:10px"><div class="vz-bars"><span class="lb">근거 일치율</span><span class="tr"><i class="ph" style="width:60.0%"></i></span><span class="v">a% → b%</span><span class="lb">pass^3</span><span class="tr"><i class="ph" style="width:60.0%"></i></span><span class="v">e% → f%</span><span class="lb">지연·비용</span><span class="tr"><i class="ph" style="width:60.0%"></i></span><span class="v">전 → 후</span></div></div><p class="small" style="margin:10px 0 0"><b>무엇을 바꿨나</b>: 실패 종류 → 고친 점 → 숫자 변화, 한 줄씩<br><b>어떻게 쟀나</b>: 버전 기록과 비교 규칙</p></div><figcaption>그림: 결과를 증거로 남기는 한 장 요약의 틀. 빗금 막대와 글자는 자리만 표시한 것이고, 실제 숫자는 각자 잰 값으로 채웁니다.</figcaption></figure>
 <div class="body">
 <p>6주 동안 만든 것은 그대로 '보여 줄 수 있는 증거'가 됩니다.</p>
@@ -319,10 +323,11 @@ if __name__ == &quot;__main__&quot;:
 <h2><span class="h-num">📚</span>출처와 더 읽기</h2>
 <div class="card"><ul class="srcs"><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents (능력·회귀, 포화, 여러 방법 겹치기)</a></li><li><a href="https://langfuse.com/docs/evaluation/experiments/datasets" target="_blank" rel="noopener">Langfuse: Datasets와 실험</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel Husain: AI Evals FAQ (실사용 기록 검토 주기)</a></li></ul>
 <p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
-<div class="pager"><a href="w5.html"><small>← 이전</small>5주 Agent다운 평가 만들기</a><a class="next" href="index.html"><small>끝 →</small>전체 계획으로</a></div>
+<div class="pager"><a href="w5.html"><small>← 앞</small>평가 5주 agent다운 평가</a><a class="next" href="a1.html"><small>다음 →</small>Azure A1 뼈대</a></div>
 
 </main>
 <footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

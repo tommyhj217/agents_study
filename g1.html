@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangGraph로 승인 흐름 만들기 · Agent 공부</title>
+<meta name="description" content="LangGraph: 상태, 노드, 갈림길, 멈췄다 이어 가기">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-week="g1">
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html" class=on>만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="agent.html">전체</a><a href="m1.html" data-week="m1" data-ls="5" data-pr="6" data-ck="6">MCP</a><a href="g1.html" data-week="g1" data-ls="5" data-pr="6" data-ck="5" class=on>LangGraph</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6">E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a></nav></div></header>
+<main>
+
+<section class="hero">
+<div class="eyebrow">LangGraph · 4/5(월) ~ 4/11(일)</div>
+<h1>LangGraph로 승인 흐름 만들기</h1>
+<p class="lead">LangGraph로 사람 승인이 들어간 흐름을 만들고, 같은 것을 그냥 Python으로 만든 판과 견줍니다. 뒤의 E5(그래프 엔지니어링)에서는 이것을 엔진부터 직접 만들어 속을 봅니다.</p>
+<div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>5</b>개</span><span class="pill">⏱ 약 5~6시간</span></div>
+</section>
+<div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 상태, 노드, 길로 흐름을 적고, 승인에서 멈췄다 이어 가는 그래프를 만들어, 언제 쓰고 언제 안 쓸지 말할 수 있습니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="s0.html#l3">시작 레슨 3</a>: 다섯 가지 흐름</li><li>Python의 TypedDict와 lambda (실습에 나오는 만큼만)</li><li>준비: Python 3.11 이상, <code>pip install langgraph</code></li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="g1.html#practice">LangGraph 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>노드는 상태를 직접 고치나요?</summary><p>아니요. 바뀐 칸만 돌려줍니다.</p></details></li><li><details><summary>interrupt를 쓰려면 compile에 무엇이 있어야 하나요?</summary><p>checkpointer</p></details></li><li><details><summary>이어 갈 때 그 노드는 어디서부터 다시 도나요?</summary><p>첫 줄부터</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
+<nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/6</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/5</span></span></a></nav>
+<div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
+
+<h2 id="learn"><span class="h-num">1</span>배우기</h2>
+<nav class="toc" aria-label="레슨 목록"><a href="#l1">1. LangGraph는 무엇을 해 주나</a><a href="#l2">2. 상태와 노드: 바뀐 것만 돌려준다</a><a href="#l3">3. 길: 늘 가는 길과 갈림길</a><a href="#l4">4. 멈추고 이어 가기: checkpointer, thread_id, interrupt</a><a href="#l5">5. 그냥 Python과 견주고, 비교 글 쓰기</a></nav>
+<article class="lesson" id="l1" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 1</span><h3>LangGraph는 무엇을 해 주나</h3></div>
+<p class="keyline">일의 순서를 그래프로 적어 두면, 저장하고 멈추고 이어 가는 일을 맡아 준다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>결재 시스템과 같습니다. 서류가 어느 단계에 있는지 저장해 두고, 결재자가 며칠 뒤 도장을 찍어도 거기서 이어 갑니다.</p></div>
+<figure class="vz"><svg class="gsvg" viewBox="0 0 360 292" role="img" aria-label="모으기, 검사, 승인, 게시와 보관으로 이어지는 실습 그래프"><defs><marker id="gh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="gah" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="ge " d="M180,40 L180,68" marker-end="url(#gh)"/><path class="ge back" d="M130,82 Q70,60 118,24" marker-end="url(#gh)"/><text class="gl" x="62" y="52" text-anchor="middle">빠졌으면 다시</text><path class="ge dash" d="M150,104 L90,138" marker-end="url(#gh)"/><text class="gl" x="92" y="122" text-anchor="middle">두 번 빠지면</text><path class="ge " d="M210,104 L262,138" marker-end="url(#gh)"/><text class="gl" x="270" y="122" text-anchor="middle">다 있으면</text><path class="ge " d="M274,174 L274,218" marker-end="url(#gh)"/><text class="gl" x="296" y="200" text-anchor="middle">승인</text><path class="ge dash" d="M206,166 L130,160" marker-end="url(#gh)"/><text class="gl" x="168" y="150" text-anchor="middle">반려</text><path class="ge " d="M72,174 L72,218" marker-end="url(#gh)"/><path class="ge " d="M202,240 L130,240" marker-end="url(#gh)"/><g class="gn soft"><rect x="120" y="6" width="120" height="34" rx="9"/><text x="180.0" y="28" text-anchor="middle">collect 모으기</text></g><g class="gn warn"><rect x="120" y="70" width="120" height="34" rx="9"/><text x="180.0" y="92" text-anchor="middle">check 검사</text></g><g class="gn "><rect x="16" y="140" width="112" height="34" rx="9"/><text x="72.0" y="162" text-anchor="middle">archive 보관</text></g><g class="gn bad"><rect x="204" y="140" width="140" height="34" rx="9"/><text x="274.0" y="162" text-anchor="middle">approve 승인 (사람)</text></g><g class="gn good"><rect x="204" y="220" width="140" height="34" rx="9"/><text x="274.0" y="242" text-anchor="middle">publish 게시</text></g><g class="gn "><rect x="16" y="220" width="112" height="34" rx="9"/><text x="72.0" y="242" text-anchor="middle">END</text></g></svg><figcaption>그림: 이번 실습의 그래프. 실선은 늘 가는 길, 점선은 조건에 따라 가는 길입니다.</figcaption></figure>
+<div class="body">
+<p>LangGraph는 LangChain 팀이 만든 Python 라이브러리입니다. 여러 단계로 된 일을 <b>상태(state), 노드(node), 길(edge)</b>로 적게 해 주고, 그 위에 세 가지를 얹어 줍니다.</p><div class="tablewrap stack-sm"><table><thead><tr><th>해 주는 일</th><th>쉬운 말</th><th>그냥 Python으로 하면</th></tr></thead><tbody><tr><td class=nowrap data-h="해 주는 일"><b>저장 지점</b> (checkpoint)</td><td data-h="쉬운 말">걸음마다 상태를 저장. 꺼져도 거기서 다시</td><td data-h="그냥 Python으로 하면">직접 파일·DB에 저장하고 복구하는 코드를 짜야 함</td></tr><tr><td class=nowrap data-h="해 주는 일"><b>사람 승인</b> (interrupt)</td><td data-h="쉬운 말">멈추고 기다렸다가, 며칠 뒤에도 이어 감</td><td data-h="그냥 Python으로 하면">프로그램을 켜 둔 채 기다리거나 상태를 직접 저장</td></tr><tr><td class=nowrap data-h="해 주는 일"><b>지나간 길 보기</b></td><td data-h="쉬운 말">그래프 그림, 걸음마다 상태 흘려보기(stream)</td><td data-h="그냥 Python으로 하면">print와 기록을 직접</td></tr></tbody></table></div><p>지금까지 <b>그냥 Python</b>으로 agent를 짜 왔다면, 갈아탈지보다 '어느 일에서 이 셋이 필요한가'를 먼저 봅니다. 그래서 이 파트의 마무리는 승인 흐름 하나를 두 가지로 만들어 <b>견주는 글</b>을 쓰는 것입니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>사람 승인이 들어가는 회사 일은 '기다리는 동안 무엇을 저장하나'가 핵심입니다. 이것을 직접 짜면 버그가 숨기 쉬운 곳이라, 이미 만들어진 것을 쓰는 이유가 됩니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>순서가 늘 같은 세 줄짜리 일에도 그래프를 쓰기</li><li>LangGraph가 모델을 더 똑똑하게 만들어 준다고 생각하기 (흐름을 관리해 줄 뿐입니다)</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="g1:ls1"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l2" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 2</span><h3>상태와 노드: 바뀐 것만 돌려준다</h3></div>
+<p class="keyline">노드는 상태를 받아, 바꾸고 싶은 칸만 담은 사전을 돌려준다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>공용 장부에 각자 '바뀐 줄'만 적어 내면 장부 담당이 합칩니다. 기록 칸은 지우지 않고 아래에 이어 적습니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">지금 상태</span><span class="d">fields, tries=0, log=[]</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">collect 노드</span><span class="d">함수 하나</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">돌려준 것</span><span class="d">{fields, tries: 1, log: ['모으기']}</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">합친 상태</span><span class="d">log는 이어 붙임 (reducer)</span></div></div><figcaption>그림: 노드 하나가 하는 일.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>class State(TypedDict, total=False):
+    fields: dict
+    tries: int
+    log: Annotated[list, operator.add]   # 이 칸은 덮어쓰지 않고 이어 붙임
+
+def collect(s):
+    return {&quot;fields&quot;: ..., &quot;tries&quot;: s.get(&quot;tries&quot;, 0) + 1, &quot;log&quot;: [&quot;모으기&quot;]}</code></pre></div><ul class="plain"><li><b>상태</b>: 흐름 전체가 함께 보는 표. <code>TypedDict</code>로 칸 이름과 종류를 적습니다.</li><li><b>노드</b>: 상태를 받아 바뀐 칸만 돌려주는 함수. 상태를 직접 고치지 않습니다.</li><li><b>합치는 규칙 (reducer)</b>: <code>Annotated[list, operator.add]</code>처럼 칸 옆에 적습니다. 없으면 새 값이 덮어씁니다.</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>노드가 상태를 직접 고치면, 동시에 도는 노드끼리 값을 지우거나, 이어 가기를 할 때 같은 값이 두 번 들어갑니다. '바뀐 것만 돌려준다'는 약속이 저장과 이어 가기를 가능하게 합니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>log 칸에 reducer를 빼먹어 마지막 노드의 기록만 남기</li><li>상태에 큰 문서 원문을 통째로 넣어 저장할 때마다 무거워지기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="g1:ls2"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l3" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 3</span><h3>길: 늘 가는 길과 갈림길</h3></div>
+<p class="keyline">add_edge는 늘 같은 다음, add_conditional_edges는 함수가 고른 다음</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>지하철 노선도의 늘 가는 길(실선)과, 사고가 나면 갈아타는 길(점선)을 미리 그려 둡니다. 돌아가는 길에는 '두 번까지'를 정해 둡니다.</p></div>
+<figure class="vz"><div class="vz-cols two"><div class="vz-node warn"><span class="nm">check 다음</span><span class="d">빠진 것 없음 → approve · 있음, 2번 미만 → collect · 2번 이상 → archive</span></div><div class="vz-node bad"><span class="nm">approve 다음</span><span class="d">승인 → publish · 반려 → archive</span></div></div><figcaption>그림: 실습의 갈림길 두 곳.</figcaption></figure>
+<div class="body">
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>g.add_edge(START, &quot;collect&quot;)
+g.add_edge(&quot;collect&quot;, &quot;check&quot;)
+g.add_conditional_edges(&quot;check&quot;, after_check, [&quot;approve&quot;, &quot;collect&quot;, &quot;archive&quot;])
+g.add_conditional_edges(&quot;approve&quot;, lambda s: &quot;publish&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;archive&quot;, [&quot;publish&quot;, &quot;archive&quot;])</code></pre></div><p>끝에 적는 목록(갈 수 있는 곳들)은 없어도 돌아가지만, 있어야 그래프 그림에 갈림길이 그려집니다. 실습 풀이를 돌리면 <code>draw_mermaid()</code>가 그림 글을 찍습니다.</p><p>되돌아가는 길(check → collect)이 있으면 <b>몇 번까지</b>를 꼭 정합니다. 실습은 <code>tries</code>가 2가 되면 보관으로 보냅니다. LangGraph에도 전체 걸음 수 한도(<code>recursion_limit</code>)가 있지만, 업무 규칙으로 먼저 끊는 편이 이유를 남기기 좋습니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>갈림길을 함수 하나에 모으면, 업무 규칙이 한 곳에 보이고 따로 시험할 수 있습니다. TODO 1의 <code>after_check</code>가 그 함수입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>노드 안에서 다음 갈 곳까지 정해 버려 그림과 실제가 달라지기</li><li>되돌아가는 길에 횟수 제한을 두지 않기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="g1:ls3"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l4" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 4</span><h3>멈추고 이어 가기: checkpointer, thread_id, interrupt</h3></div>
+<p class="keyline">저장소와 thread_id가 있어야 멈출 수 있고, 다시 시작하면 그 노드의 첫 줄부터</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>결재 서류에 번호표(thread_id)를 붙여 서랍(checkpointer)에 넣어 두고, 도장을 받으면 그 번호로 꺼내 이어 갑니다.</p></div>
+<figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">invoke(첫 상태)</span><span class="d">모으기 → 검사 → 승인 노드</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">interrupt(질문)</span><span class="d">멈춤. 결과에 __interrupt__</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node vio"><span class="nm">get_state</span><span class="d">next = ('approve',) · 아직 게시 안 됨</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">invoke(Command(resume='승인'))</span><span class="d">승인 노드를 처음부터 다시</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">게시</span><span class="d">log: 모으기, 검사, 사람:승인, 게시</span></div></div><figcaption>그림: d1 요청이 승인 앞에서 멈췄다 이어 가는 모습 (실습의 실제 결과).</figcaption></figure>
+<div class="body">
+<div class="tablewrap stack-sm"><table><thead><tr><th>부품</th><th>하는 일</th><th>운영에서는</th></tr></thead><tbody><tr><td data-h="부품"><code>compile(checkpointer=InMemorySaver())</code></td><td data-h="하는 일">걸음마다 상태를 저장</td><td data-h="운영에서는">메모리는 꺼지면 사라짐. SQLite(개발용), PostgreSQL(운영 권장) 저장소로 바꿈</td></tr><tr><td data-h="부품"><code>{"configurable": {"thread_id": "d1"}}</code></td><td data-h="하는 일">요청마다 저장 칸을 나눔</td><td data-h="운영에서는">승인 요청 번호를 thread_id로</td></tr><tr><td data-h="부품"><code>interrupt(값)</code></td><td data-h="하는 일">여기서 멈추고 값을 밖으로</td><td data-h="운영에서는">질문, 보여 줄 초안</td></tr><tr><td data-h="부품"><code>Command(resume=답)</code></td><td data-h="하는 일">멈춘 곳으로 답을 들고 돌아감</td><td data-h="운영에서는">승인 화면의 버튼이 이것을 부름</td></tr></tbody></table></div><p>실습의 자체 확인 하나가 이것을 잽니다. 요청 3건인데 승인 노드는 <b>6번</b> 돕니다. 멈출 때 한 번, 이어 갈 때 처음부터 한 번. 그래서 <code>interrupt</code> 앞에 메일 보내기 같은 일을 두면 두 번 갑니다.</p></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>승인을 기다리는 동안 서버가 다시 켜져도 이어 갈 수 있어야 회사에서 씁니다. 저장소를 운영용으로 바꾸는 것만으로 그게 되는 것이 LangGraph를 쓰는 가장 큰 이유입니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>checkpointer 없이 compile 하고 interrupt 쓰기 (멈춘 곳을 저장할 데가 없음)</li><li>모든 요청에 같은 thread_id를 써서 승인이 섞이기</li><li>interrupt 앞에 밖으로 나가는 일 두기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="g1:ls4"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+<article class="lesson" id="l5" data-done-card>
+<div class="lesson-head"><span class="ln">레슨 5</span><h3>그냥 Python과 견주고, 비교 글 쓰기</h3></div>
+<p class="keyline">같은 흐름을 두 가지로 만들고, 숫자와 경험으로 견준다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>같은 음식을 직접 만들어 보고 밀키트로도 만들어 보면, 언제 밀키트가 나은지 말할 수 있습니다.</p></div>
+<figure class="vz"><div class="tablewrap stack-sm"><table><thead><tr><th></th><th>그냥 Python (plain_flow)</th><th>LangGraph (build)</th></tr></thead><tbody><tr><td data-h="">코드 줄 수</td><td data-h="그냥 Python (plain_flow)">약 15줄</td><td data-h="LangGraph (build)">약 15줄 + 노드 함수</td></tr><tr><td data-h="">며칠 뒤 이어 가기</td><td data-h="그냥 Python (plain_flow)">안 됨 (사람 답을 그 자리에서 받아야 함)</td><td data-h="LangGraph (build)">됨 (저장소만 바꾸면)</td></tr><tr><td data-h="">흐름 그림</td><td data-h="그냥 Python (plain_flow)">직접 그림</td><td data-h="LangGraph (build)">draw_mermaid()로 나옴</td></tr><tr><td data-h="">새로 배울 것</td><td data-h="그냥 Python (plain_flow)">없음</td><td data-h="LangGraph (build)">상태, reducer, 길, interrupt</td></tr><tr><td data-h="">판 올림 부담</td><td data-h="그냥 Python (plain_flow)">없음</td><td data-h="LangGraph (build)">라이브러리 판을 따라가야 함 (이 실습은 1.3.6)</td></tr></tbody></table></div><figcaption>그림: 실습 파일에 든 두 판을 견준 것.</figcaption></figure>
+<div class="body">
+<p>이 파트의 마지막 과제는 '사람 승인 흐름 하나를 LangGraph로 다시 만들고 비교 글 쓰기'입니다. 공개 저장소에 올릴 글은 아래 뼈대면 충분합니다. 회사 코드와 데이터 대신 이 실습 같은 가짜 예로 씁니다.</p><ul class="plain"><li><b>무엇을</b>: 흐름 한 장 (그림), 요청 몇 건</li><li><b>두 가지로</b>: 그냥 Python 판과 LangGraph 판의 핵심 코드 10줄씩</li><li><b>견준 것</b>: 위 표의 다섯 줄에 내 숫자</li><li><b>겪은 일</b>: 두 번 실행되는 곳, reducer를 빼먹은 실수 같은 것</li><li><b>결론</b>: 어떤 일에는 무엇을 쓰겠다</li></ul></div>
+<div class="box why"><span class="bt">왜 중요한가</span><p>면접에서 'LangGraph 써 봤나요?'보다 '언제 쓰고 언제 안 쓰나요?'가 더 좋은 질문입니다. 두 판을 직접 만들어 본 사람만 답할 수 있습니다.</p></div>
+
+<div class="box mis"><span class="bt">흔한 실수</span><ul><li>새 도구가 무조건 낫다고 결론부터 쓰기</li><li>견준 숫자 없이 느낌만 쓰기</li></ul></div>
+<label class="donebox"><input type="checkbox" data-key="g1:ls5"> 이 레슨을 내 말로 설명할 수 있어요</label>
+</article>
+
+<h2 id="practice"><span class="h-num">2</span>실습하기</h2>
+<section class="task" id="p1">
+<h3>실습. 사람 승인이 있는 문서 게시 흐름</h3>
+<p class="muted" style="margin:0">노드는 주어져 있고, 갈림길 함수, 그래프 조립, 시작과 이어 가기를 채웁니다. 같은 흐름의 그냥 Python 판도 파일 안에 있습니다.</p>
+<p class="docmark ok">🏠 API 키 없이 내 PC에서 · langgraph 필요 · <b>시작 코드와 풀이 모두 돌려서 확인함</b></p>
+<figure class="vz io"><div class="vz-flow"><div class="vz-node soft"><span class="nm">들어가는 것</span><span class="d">게시 요청 3건</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">하는 일</span><span class="d">모으기 → 검사 → 승인 → 게시/보관</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">나오는 것</span><span class="d">결과와 지나간 길</span></div></div><figcaption>그림: 이 실습에 들어가는 것, 하는 일, 나오는 것.</figcaption></figure>
+<div class="sub-h">준비물 (모두 가짜 데이터)</div><ul class="files"><li><a href="https://github.com/tommyhj217/agents_study/blob/main/data/g1_requests.json" target="_blank" rel="noopener"><code>data/g1_requests.json</code></a><span class="muted small">게시 요청 3건 (값 하나가 늦게 오는 것, 반려되는 것 포함)</span><a class="fl" href="data/g1_requests.json" download>내려받기</a><details class="peek"><summary>앞부분 미리 보기</summary><div class="inner"><pre class="diagram">[
+ {
+  &quot;id&quot;: &quot;d1&quot;,
+  &quot;title&quot;: &quot;AP-300 사양 요약&quot;,
+  &quot;fields&quot;: {
+   &quot;소음&quot;: &quot;29dB&quot;,
+   &quot;무게&quot;: &quot;7.1kg&quot;,
+   &quot;필터&quot;: &quot;H14&quot;
+  },
+  &quot;need&quot;: [
+   &quot;소음&quot;,
+   &quot;무게&quot;,
+   &quot;필터&quot;
+  ],
+… 모두 49줄</pre></div></details></li></ul>
+<div class="sub-h">할 일</div><ol class="steplist"><li><label><input type="checkbox" data-key="g1:pr1"><span class="sn">1</span><span class="st">준비: <code>pip install langgraph</code> (Python 3.11 이상)</span></label></li><li><label><input type="checkbox" data-key="g1:pr2"><span class="sn">2</span><span class="st"><b>TODO 1</b>: 검사 다음 갈 곳을 고르는 함수</span></label></li><li><label><input type="checkbox" data-key="g1:pr3"><span class="sn">3</span><span class="st"><b>TODO 2</b>: 노드 다섯 개와 길을 이어 compile</span></label></li><li><label><input type="checkbox" data-key="g1:pr4"><span class="sn">4</span><span class="st"><b>TODO 3, 4</b>: 시작해서 멈춘 질문 받기, 답으로 이어 가기</span></label></li><li><label><input type="checkbox" data-key="g1:pr5"><span class="sn">5</span><span class="st"><code>log</code> 칸의 <code>Annotated</code>를 빼고 돌려 보기. 어떤 확인이 깨지나요?</span></label></li><li><label><input type="checkbox" data-key="g1:pr6"><span class="sn">6</span><span class="st">비교 글 뼈대(레슨 5)에 내 숫자를 넣어 다섯 줄 써 보기</span></label></li></ol>
+<div class="sub-h">시작 코드</div><p class="small muted" style="margin:0">TODO를 채우고 <code>python practice/g1_approval.py</code> (저장소 맨 위 폴더에서). 맨 아래 자체 확인이 통과/아직을 알려 줍니다.</p><div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/practice/g1_approval.py" target="_blank" rel="noopener"><code>practice/g1_approval.py</code></a> · <a href="practice/g1_approval.py" download>내려받기</a></div><details class="peek"><summary>시작 코드 펼치기</summary><div class="inner"><div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;LangGraph 과정 실습: 사람 승인이 들어간 문서 게시 흐름을 LangGraph 로 만듭니다. 같은 흐름을 그냥 Python 으로 쓴 판(plain_flow)과 견줍니다.
+필요한 것: pip install langgraph (Python 3.11 이상). 모델은 부르지 않습니다. 이름과 값은 모두 가짜입니다 (시작 코드).
+실행: python practice/g1_approval.py
+&quot;&quot;&quot;
+import json
+import operator
+import pathlib
+from typing import Annotated, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+REQS = {r[&quot;id&quot;]: r for r in json.loads((DATA / &quot;g1_requests.json&quot;).read_text(encoding=&quot;utf-8&quot;))}
+RUNS = {&quot;approve&quot;: 0}  # 승인 노드가 몇 번 실행됐는지 (interrupt 앞의 코드가 다시 도는 것을 보려고)
+
+
+class State(TypedDict, total=False):
+    id: str
+    title: str
+    fields: dict
+    need: list
+    missing: list
+    tries: int
+    answer: str
+    result: str
+    log: Annotated[list, operator.add]  # 덮어쓰지 않고 이어 붙이는 칸 (reducer)
+
+
+def collect(s):  # 자료 모으기. 두 번째에는 나중에 들어온 값까지 합침
+    f = dict(s[&quot;fields&quot;])
+    if s.get(&quot;tries&quot;, 0) &gt;= 1:
+        f.update(REQS[s[&quot;id&quot;]].get(&quot;later&quot;, {}))
+    return {&quot;fields&quot;: f, &quot;tries&quot;: s.get(&quot;tries&quot;, 0) + 1, &quot;log&quot;: [&quot;모으기&quot;]}
+
+
+def check_fields(s):
+    return {&quot;missing&quot;: [k for k in s[&quot;need&quot;] if k not in s[&quot;fields&quot;]], &quot;log&quot;: [&quot;검사&quot;]}
+
+
+def approve(s):
+    RUNS[&quot;approve&quot;] += 1
+    answer = interrupt({&quot;question&quot;: f&quot;&#x27;{s[&#x27;title&#x27;]}&#x27;을 게시할까요?&quot;, &quot;fields&quot;: s[&quot;fields&quot;]})  # 여기서 멈춤
+    return {&quot;answer&quot;: answer, &quot;log&quot;: [f&quot;사람:{answer}&quot;]}
+
+
+def publish(s):
+    return {&quot;result&quot;: &quot;게시&quot;, &quot;log&quot;: [&quot;게시&quot;]}
+
+
+def archive(s):
+    return {&quot;result&quot;: &quot;보관&quot;, &quot;log&quot;: [&quot;보관&quot;]}
+
+
+def plain_flow(req, ask):
+    &quot;&quot;&quot;같은 흐름을 프레임워크 없이. ask(질문) 가 사람의 답을 바로 돌려줄 때만 됩니다 (멈췄다 며칠 뒤 이어 가기는 안 됨)&quot;&quot;&quot;
+    s = {&quot;id&quot;: req[&quot;id&quot;], &quot;title&quot;: req[&quot;title&quot;], &quot;fields&quot;: req[&quot;fields&quot;], &quot;need&quot;: req[&quot;need&quot;], &quot;tries&quot;: 0, &quot;log&quot;: []}
+    while True:
+        s.update({k: v for k, v in collect(s).items() if k != &quot;log&quot;}); s[&quot;log&quot;].append(&quot;모으기&quot;)
+        s[&quot;missing&quot;] = check_fields(s)[&quot;missing&quot;]; s[&quot;log&quot;].append(&quot;검사&quot;)
+        if not s[&quot;missing&quot;]:
+            break
+        if s[&quot;tries&quot;] &gt;= 2:
+            s[&quot;log&quot;].append(&quot;보관&quot;); s[&quot;result&quot;] = &quot;보관&quot;
+            return s
+    s[&quot;answer&quot;] = ask(f&quot;&#x27;{s[&#x27;title&#x27;]}&#x27;을 게시할까요?&quot;); s[&quot;log&quot;].append(f&quot;사람:{s[&#x27;answer&#x27;]}&quot;)
+    s[&quot;result&quot;] = &quot;게시&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;보관&quot;; s[&quot;log&quot;].append(s[&quot;result&quot;])
+    return s
+
+
+def first_state(req):
+    return {&quot;id&quot;: req[&quot;id&quot;], &quot;title&quot;: req[&quot;title&quot;], &quot;fields&quot;: req[&quot;fields&quot;], &quot;need&quot;: req[&quot;need&quot;], &quot;tries&quot;: 0, &quot;log&quot;: []}
+
+
+def after_check(s):
+    &quot;&quot;&quot;TODO 1: 검사 다음 갈 곳의 이름을 돌려주기.
+    빠진 것(missing)이 없으면 &quot;approve&quot;, 있는데 tries 가 2 미만이면 &quot;collect&quot;(한 번 더 모으기), 2 이상이면 &quot;archive&quot; &quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 1&quot;)
+
+
+def build(checkpointer):
+    &quot;&quot;&quot;TODO 2: 그래프 만들기. StateGraph(State) 에
+    노드 다섯 개: &quot;collect&quot;(collect), &quot;check&quot;(check_fields), &quot;approve&quot;, &quot;publish&quot;, &quot;archive&quot;
+    길: START→collect, collect→check, check 다음은 add_conditional_edges(&quot;check&quot;, after_check, [&quot;approve&quot;, &quot;collect&quot;, &quot;archive&quot;]),
+        approve 다음은 add_conditional_edges(&quot;approve&quot;, lambda s: &quot;publish&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;archive&quot;, [&quot;publish&quot;, &quot;archive&quot;]),
+        (끝의 목록은 갈 수 있는 곳들. 그림을 그릴 때 씀)
+        publish→END, archive→END
+    마지막에 compile(checkpointer=checkpointer) 한 것을 돌려주기 (저장 지점이 있어야 멈췄다 이어 갈 수 있음)&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 2&quot;)
+
+
+def start(app, req, thread):
+    &quot;&quot;&quot;TODO 3: 요청 하나로 흐름을 시작하기. config = {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}}
+    out = app.invoke(first_state(req), config). 멈췄으면 out[&quot;__interrupt__&quot;][0].value 의 &quot;question&quot; 을, 끝났으면 None 을 돌려주기&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 3&quot;)
+
+
+def resume(app, thread, answer):
+    &quot;&quot;&quot;TODO 4: 멈춘 흐름을 사람의 답으로 이어 가고, 끝난 상태(dict)를 돌려주기.
+    app.invoke(Command(resume=answer), {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}})&quot;&quot;&quot;
+    raise NotImplementedError(&quot;TODO 4&quot;)
+
+
+def check():
+    try:
+        runs = build.__globals__[&quot;RUNS&quot;]  # build 가 쓰는 승인 횟수 칸
+        runs[&quot;approve&quot;] = 0
+        app = build(InMemorySaver())
+        q1 = start(app, REQS[&quot;d1&quot;], &quot;t1&quot;)
+        paused = app.get_state({&quot;configurable&quot;: {&quot;thread_id&quot;: &quot;t1&quot;}})
+        q3 = start(app, REQS[&quot;d3&quot;], &quot;t3&quot;)  # 다른 thread 가 끼어들어도
+        e1 = resume(app, &quot;t1&quot;, &quot;승인&quot;)
+        e3 = resume(app, &quot;t3&quot;, &quot;반려&quot;)
+        start(app, REQS[&quot;d2&quot;], &quot;t2&quot;)
+        e2 = resume(app, &quot;t2&quot;, &quot;승인&quot;)
+        p = {k: plain_flow(REQS[k], lambda q: REQS[k][&quot;answer&quot;]) for k in REQS}
+    except NotImplementedError as e:
+        print(&quot;아직:&quot;, e)
+        return
+    tests = [
+        (&quot;d1 승인 앞에서 멈추고 질문을 돌려줌&quot;, q1 == &quot;&#x27;AP-300 사양 요약&#x27;을 게시할까요?&quot; and paused.next == (&quot;approve&quot;,)),
+        (&quot;멈춘 동안에는 아직 게시 안 됨&quot;, &quot;게시&quot; not in paused.values[&quot;log&quot;]),
+        (&quot;승인하면 게시&quot;, e1[&quot;result&quot;] == &quot;게시&quot; and e1[&quot;log&quot;] == [&quot;모으기&quot;, &quot;검사&quot;, &quot;사람:승인&quot;, &quot;게시&quot;]),
+        (&quot;반려하면 보관 (thread 가 섞이지 않음)&quot;, e3[&quot;result&quot;] == &quot;보관&quot; and q3.startswith(&quot;&#x27;AP-100&quot;)),
+        (&quot;d2 빠진 값이 있어 한 번 더 모음&quot;, e2[&quot;log&quot;] == [&quot;모으기&quot;, &quot;검사&quot;, &quot;모으기&quot;, &quot;검사&quot;, &quot;사람:승인&quot;, &quot;게시&quot;]),
+        (&quot;승인 노드는 멈출 때와 이어 갈 때 두 번씩 돈다&quot;, runs[&quot;approve&quot;] == 6),
+        (&quot;그냥 Python 판과 결과가 같음&quot;, all(p[k][&quot;result&quot;] == {&quot;d1&quot;: e1, &quot;d2&quot;: e2, &quot;d3&quot;: e3}[k][&quot;result&quot;] for k in p)),
+    ]
+    for name, ok in tests:
+        print(f&quot;{&#x27;통과&#x27; if ok else &#x27;다시 보기&#x27;}  {name}&quot;)
+    print(&quot;\n더 생각하기: approve 노드에서 interrupt 앞에 &#x27;메일 보내기&#x27;가 있으면 몇 번 갈까요? 어디로 옮기면 될까요?&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    check()
+</code></pre></div></div></details>
+<div class="sub-h">결과 확인: 이렇게 나오면 맞아요</div><div class="callout good"><ul class="plain"><li>자체 확인 7줄이 모두 <b>통과</b></li><li>d1은 승인 앞에서 멈췄다가 게시, d3은 반려되어 보관</li><li>d2는 한 번 더 모은 뒤 게시</li></ul></div>
+
+<details class="sol"><summary>풀이 보기 (먼저 직접 해 보고 여세요)</summary><div class="inner">
+<p>세 요청을 thread_id 셋으로 따로 돌립니다. 한 요청이 멈춰 있는 동안 다른 요청을 시작해도 섞이지 않는 것이 확인 4번입니다.</p><p>langgraph 1.3.6에서 돌려 확인했습니다. 아래 실행 결과 맨 위는 그래프 그림 글(mermaid)이고, 점선(-.->)이 갈림길입니다.</p>
+<div class="runline">📄 <a href="https://github.com/tommyhj217/agents_study/blob/main/solutions/g1_approval.py" target="_blank" rel="noopener"><code>solutions/g1_approval.py</code></a></div>
+<div class="codebox"><button class="copy" type="button">복사</button><pre><code>&quot;&quot;&quot;LangGraph 과정 실습: 사람 승인이 들어간 문서 게시 흐름을 LangGraph 로 만듭니다. 같은 흐름을 그냥 Python 으로 쓴 판(plain_flow)과 견줍니다.
+필요한 것: pip install langgraph (Python 3.11 이상). 모델은 부르지 않습니다. 이름과 값은 모두 가짜입니다 (풀이).
+실행: python solutions/g1_approval.py
+&quot;&quot;&quot;
+import json
+import operator
+import pathlib
+from typing import Annotated, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
+
+DATA = pathlib.Path(__file__).resolve().parent.parent / &quot;data&quot;
+REQS = {r[&quot;id&quot;]: r for r in json.loads((DATA / &quot;g1_requests.json&quot;).read_text(encoding=&quot;utf-8&quot;))}
+RUNS = {&quot;approve&quot;: 0}  # 승인 노드가 몇 번 실행됐는지 (interrupt 앞의 코드가 다시 도는 것을 보려고)
+
+
+class State(TypedDict, total=False):
+    id: str
+    title: str
+    fields: dict
+    need: list
+    missing: list
+    tries: int
+    answer: str
+    result: str
+    log: Annotated[list, operator.add]  # 덮어쓰지 않고 이어 붙이는 칸 (reducer)
+
+
+def collect(s):  # 자료 모으기. 두 번째에는 나중에 들어온 값까지 합침
+    f = dict(s[&quot;fields&quot;])
+    if s.get(&quot;tries&quot;, 0) &gt;= 1:
+        f.update(REQS[s[&quot;id&quot;]].get(&quot;later&quot;, {}))
+    return {&quot;fields&quot;: f, &quot;tries&quot;: s.get(&quot;tries&quot;, 0) + 1, &quot;log&quot;: [&quot;모으기&quot;]}
+
+
+def check_fields(s):
+    return {&quot;missing&quot;: [k for k in s[&quot;need&quot;] if k not in s[&quot;fields&quot;]], &quot;log&quot;: [&quot;검사&quot;]}
+
+
+def approve(s):
+    RUNS[&quot;approve&quot;] += 1
+    answer = interrupt({&quot;question&quot;: f&quot;&#x27;{s[&#x27;title&#x27;]}&#x27;을 게시할까요?&quot;, &quot;fields&quot;: s[&quot;fields&quot;]})  # 여기서 멈춤
+    return {&quot;answer&quot;: answer, &quot;log&quot;: [f&quot;사람:{answer}&quot;]}
+
+
+def publish(s):
+    return {&quot;result&quot;: &quot;게시&quot;, &quot;log&quot;: [&quot;게시&quot;]}
+
+
+def archive(s):
+    return {&quot;result&quot;: &quot;보관&quot;, &quot;log&quot;: [&quot;보관&quot;]}
+
+
+def plain_flow(req, ask):
+    &quot;&quot;&quot;같은 흐름을 프레임워크 없이. ask(질문) 가 사람의 답을 바로 돌려줄 때만 됩니다 (멈췄다 며칠 뒤 이어 가기는 안 됨)&quot;&quot;&quot;
+    s = {&quot;id&quot;: req[&quot;id&quot;], &quot;title&quot;: req[&quot;title&quot;], &quot;fields&quot;: req[&quot;fields&quot;], &quot;need&quot;: req[&quot;need&quot;], &quot;tries&quot;: 0, &quot;log&quot;: []}
+    while True:
+        s.update({k: v for k, v in collect(s).items() if k != &quot;log&quot;}); s[&quot;log&quot;].append(&quot;모으기&quot;)
+        s[&quot;missing&quot;] = check_fields(s)[&quot;missing&quot;]; s[&quot;log&quot;].append(&quot;검사&quot;)
+        if not s[&quot;missing&quot;]:
+            break
+        if s[&quot;tries&quot;] &gt;= 2:
+            s[&quot;log&quot;].append(&quot;보관&quot;); s[&quot;result&quot;] = &quot;보관&quot;
+            return s
+    s[&quot;answer&quot;] = ask(f&quot;&#x27;{s[&#x27;title&#x27;]}&#x27;을 게시할까요?&quot;); s[&quot;log&quot;].append(f&quot;사람:{s[&#x27;answer&#x27;]}&quot;)
+    s[&quot;result&quot;] = &quot;게시&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;보관&quot;; s[&quot;log&quot;].append(s[&quot;result&quot;])
+    return s
+
+
+def first_state(req):
+    return {&quot;id&quot;: req[&quot;id&quot;], &quot;title&quot;: req[&quot;title&quot;], &quot;fields&quot;: req[&quot;fields&quot;], &quot;need&quot;: req[&quot;need&quot;], &quot;tries&quot;: 0, &quot;log&quot;: []}
+
+
+def after_check(s):
+    &quot;&quot;&quot;검사 다음 갈 곳의 이름을 돌려주기.
+    빠진 것(missing)이 없으면 &quot;approve&quot;, 있는데 tries 가 2 미만이면 &quot;collect&quot;(한 번 더 모으기), 2 이상이면 &quot;archive&quot; &quot;&quot;&quot;
+    if not s[&quot;missing&quot;]:
+        return &quot;approve&quot;
+    return &quot;collect&quot; if s[&quot;tries&quot;] &lt; 2 else &quot;archive&quot;
+
+
+def build(checkpointer):
+    &quot;&quot;&quot;그래프 만들기. StateGraph(State) 에
+    노드 다섯 개: &quot;collect&quot;(collect), &quot;check&quot;(check_fields), &quot;approve&quot;, &quot;publish&quot;, &quot;archive&quot;
+    길: START→collect, collect→check, check 다음은 add_conditional_edges(&quot;check&quot;, after_check, [&quot;approve&quot;, &quot;collect&quot;, &quot;archive&quot;]),
+        approve 다음은 add_conditional_edges(&quot;approve&quot;, lambda s: &quot;publish&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;archive&quot;, [&quot;publish&quot;, &quot;archive&quot;]),
+        (끝의 목록은 갈 수 있는 곳들. 그림을 그릴 때 씀)
+        publish→END, archive→END
+    마지막에 compile(checkpointer=checkpointer) 한 것을 돌려주기 (저장 지점이 있어야 멈췄다 이어 갈 수 있음)&quot;&quot;&quot;
+    g = StateGraph(State)
+    for name, fn in [(&quot;collect&quot;, collect), (&quot;check&quot;, check_fields), (&quot;approve&quot;, approve), (&quot;publish&quot;, publish), (&quot;archive&quot;, archive)]:
+        g.add_node(name, fn)
+    g.add_edge(START, &quot;collect&quot;)
+    g.add_edge(&quot;collect&quot;, &quot;check&quot;)
+    g.add_conditional_edges(&quot;check&quot;, after_check, [&quot;approve&quot;, &quot;collect&quot;, &quot;archive&quot;])
+    g.add_conditional_edges(&quot;approve&quot;, lambda s: &quot;publish&quot; if s[&quot;answer&quot;] == &quot;승인&quot; else &quot;archive&quot;, [&quot;publish&quot;, &quot;archive&quot;])
+    g.add_edge(&quot;publish&quot;, END)
+    g.add_edge(&quot;archive&quot;, END)
+    return g.compile(checkpointer=checkpointer)
+
+
+def start(app, req, thread):
+    &quot;&quot;&quot;요청 하나로 흐름을 시작하기. config = {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}}
+    out = app.invoke(first_state(req), config). 멈췄으면 out[&quot;__interrupt__&quot;][0].value 의 &quot;question&quot; 을, 끝났으면 None 을 돌려주기&quot;&quot;&quot;
+    out = app.invoke(first_state(req), {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}})
+    return out[&quot;__interrupt__&quot;][0].value[&quot;question&quot;] if &quot;__interrupt__&quot; in out else None
+
+
+def resume(app, thread, answer):
+    &quot;&quot;&quot;멈춘 흐름을 사람의 답으로 이어 가고, 끝난 상태(dict)를 돌려주기.
+    app.invoke(Command(resume=answer), {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}})&quot;&quot;&quot;
+    return app.invoke(Command(resume=answer), {&quot;configurable&quot;: {&quot;thread_id&quot;: thread}})
+
+
+if __name__ == &quot;__main__&quot;:
+    app = build(InMemorySaver())
+    print(app.get_graph().draw_mermaid())
+    for k, r in REQS.items():
+        q = start(app, r, k)
+        print(f&quot;{k} {r[&#x27;title&#x27;]}\n   멈춤: {q}&quot;)
+        s = resume(app, k, r[&quot;answer&quot;])
+        print(&quot;   지나간 길:&quot;, &quot; &gt; &quot;.join(s[&quot;log&quot;]), &quot;| 결과:&quot;, s[&quot;result&quot;])
+</code></pre></div>
+<p class="small muted" style="margin:10px 0 0">실제 실행 결과</p><pre class="out">---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([&lt;p&gt;__start__&lt;/p&gt;]):::first
+	collect(collect)
+	check(check)
+	approve(approve)
+	publish(publish)
+	archive(archive)
+	__end__([&lt;p&gt;__end__&lt;/p&gt;]):::last
+	__start__ --&gt; collect;
+	approve -.-&gt; archive;
+	approve -.-&gt; publish;
+	check -.-&gt; approve;
+	check -.-&gt; archive;
+	check -.-&gt; collect;
+	collect --&gt; check;
+	archive --&gt; __end__;
+	publish --&gt; __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+d1 AP-300 사양 요약
+   멈춤: &#x27;AP-300 사양 요약&#x27;을 게시할까요?
+   지나간 길: 모으기 &gt; 검사 &gt; 사람:승인 &gt; 게시 | 결과: 게시
+d2 AP-500 사양 요약
+   멈춤: &#x27;AP-500 사양 요약&#x27;을 게시할까요?
+   지나간 길: 모으기 &gt; 검사 &gt; 모으기 &gt; 검사 &gt; 사람:승인 &gt; 게시 | 결과: 게시
+d3 AP-100 사양 요약
+   멈춤: &#x27;AP-100 사양 요약&#x27;을 게시할까요?
+   지나간 길: 모으기 &gt; 검사 &gt; 사람:반려 &gt; 보관 | 결과: 보관</pre>
+</div></details>
+</section>
+
+<h2 id="check"><span class="h-num">3</span>확인하기</h2>
+<div class="card" data-progress="ck"><div class="progress-head"><b>공부한 뒤 알아야 할 것</b><div class="bar"><i></i></div><span class="num" data-num>0 / 5</span></div>
+<ul class="checklist"><li><label><input type="checkbox" data-key="g1:ck1"><span class="ck-t"><span>상태, 노드, 길, reducer를 실습 코드로 짚어 설명할 수 있다</span></span></label></li><li><label><input type="checkbox" data-key="g1:ck2"><span class="ck-t"><span>add_edge와 add_conditional_edges를 언제 쓰는지 안다</span></span></label></li><li><label><input type="checkbox" data-key="g1:ck3"><span class="ck-t"><span>checkpointer와 thread_id가 왜 있어야 멈출 수 있는지 안다</span></span></label></li><li><label><input type="checkbox" data-key="g1:ck4"><span class="ck-t"><span>이어 갈 때 그 노드가 처음부터 다시 돈다는 것을 안다</span><small>interrupt 앞에 밖으로 나가는 일을 두지 않기</small></span></label></li><li><label><input type="checkbox" data-key="g1:ck5"><span class="ck-t"><span>그냥 Python 판과 견줘 장단점을 말할 수 있다</span></span></label></li></ul></div>
+<h3>확인 문제</h3>
+<p class="muted small" style="margin:0">답을 먼저 말해 본 뒤 펼쳐 보세요.</p>
+<div class="quiz" data-quiz="g1"><details><summary><span class="qn">Q1</span><span class="q">interrupt를 썼는데 '저장소가 없다'는 오류가 납니다.</span><span class="chev">›</span></summary><div class="ans"><p>compile 할 때 checkpointer를 넣지 않았습니다. 멈춘 곳을 저장할 곳이 있어야 합니다.</p></div></details><details><summary><span class="qn">Q2</span><span class="q">승인 메일이 두 번 갔습니다.</span><span class="chev">›</span></summary><div class="ans"><p>메일 보내기가 interrupt 앞에 있어서, 이어 갈 때 노드가 처음부터 다시 돌며 한 번 더 보냈습니다. 승인 다음 노드로 옮깁니다.</p></div></details><details><summary><span class="qn">Q3</span><span class="q">두 사람이 동시에 승인 요청을 했는데 답이 바뀌어 들어갔습니다.</span><span class="chev">›</span></summary><div class="ans"><p>같은 thread_id를 썼습니다. 요청마다 다른 thread_id를 줍니다.</p></div></details><details><summary><span class="qn">Q4</span><span class="q">우리 일은 '읽기 → 요약 → 저장' 세 줄입니다. LangGraph가 필요할까요?</span><span class="chev">›</span></summary><div class="ans"><p>멈춤도, 갈림길도, 이어 가기도 없다면 그냥 Python이 낫습니다. 사람 승인이나 긴 기다림이 생기면 그때 봅니다.</p></div></details></div>
+<h3>메모</h3>
+<textarea class="note" data-note="g1" placeholder="예: 내 일의 승인 흐름을 노드 5개로"></textarea>
+<div class="saved" data-saved="g1">이 브라우저에만 저장됩니다. 회사 이름이나 사내 정보는 적지 마세요.</div>
+<h3>출처</h3>
+<ul class="srcs"><li><span class="chip warn">다른 곳</span> <a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">LangGraph 문서: Overview</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">LangGraph 문서: Graph API</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener">LangGraph 문서: Persistence</a></li><li><span class="chip warn">다른 곳</span> <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">LangGraph 문서: Interrupts</a></li><li><span class="chip warn">다른 곳</span> <a href="https://academy.langchain.com/courses/intro-to-langgraph" target="_blank" rel="noopener">LangChain Academy: Introduction to LangGraph (무료 강좌)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (2024-12-19)</a></li></ul>
+
+<div class="pager"><a href="m1.html"><small>← 앞</small>MCP</a><a class="next" href="e1.html"><small>다음 →</small>E1 프롬프트</a></div>
+<p style="margin-top:18px"><button class="btn" type="button" data-reset="g1">이 파트 체크 지우기</button></p>
+
+</main>
+<footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-30 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

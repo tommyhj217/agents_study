@@ -8,9 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-week="w4">
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="index.html">🧭 Agent 평가<span>·tracing</span></a>
-<nav class="weeknav"><a href="index.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6" class="on">4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a><a href="azure.html" class="azure">Azure</a><a href="agent.html" class="agent">Agent</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html" class=on>평가</a><a href="azure.html">Azure</a><a href="agent.html">만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="eval.html">전체</a><a href="w1.html" data-week="w1" data-ls="5" data-pr="6" data-ck="6">1주</a><a href="w2.html" data-week="w2" data-ls="5" data-pr="5" data-ck="6">2주</a><a href="w3.html" data-week="w3" data-ls="5" data-pr="5" data-ck="6">3주</a><a href="w4.html" data-week="w4" data-ls="5" data-pr="5" data-ck="6" class=on>4주</a><a href="w5.html" data-week="w5" data-ls="5" data-pr="6" data-ck="6">5주</a><a href="w6.html" data-week="w6" data-ls="5" data-pr="4" data-ck="6">6주</a><a href="w1-lab.html">1주 실습실</a></nav></div></header>
 <main>
 
 <section class="hero">
@@ -20,6 +18,7 @@
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개 · 약 2시간</span><span class="pill">🛠 실습 <b>1</b>개 · 약 2~3시간</span><span class="pill">✅ 확인 <b>6</b>개 · 문제 <b>5</b>개</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 주 목표</b> · Langfuse를 로컬 Docker로 띄워 OTel trace를 보고, 평가 점수를 trace에 붙여 '점수 낮은 실행 → 그 기록'으로 바로 넘어갈 수 있다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="w3.html#l1">평가 3주 레슨 1</a>: trace, span, 속성</li><li>Docker로 무엇을 켜 본 적이 없어도 됩니다. Langfuse 설치는 선택이고, Docker가 궁금하면 <a href="f2.html#l1">Docker 레슨 1~2</a>를 미리 10분</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="w4.html#practice">4주 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>점수를 trace에 붙일 때 무엇으로 묶나요?</summary><p>trace_id입니다.</p></details></li><li><details><summary>지연을 볼 때 평균 말고 무엇을?</summary><p>중앙값과 p95</p></details></li><li><details><summary>사내에 설치할 때 정할 것 둘은?</summary><p>내용 기록 정책과 보관 기간</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
 <nav class="stepper" aria-label="이번 주 순서">
 <a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a>
 <a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a>
@@ -33,6 +32,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>tracing 도구가 해 주는 일</h3></div>
 <p class="keyline">모으고, 나무로 보여 주고, 걸러 주고, 합계를 내고, 점수를 붙인다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>가계부 앱이 영수증을 모아 날짜별로 보여 주고, 항목별 합계를 내고, '외식' 꼬리표를 붙여 주듯이, tracing 도구는 기록을 모아 보여 주고 거르고 셉니다.</p></div>
 <figure class="vz"><ul class="vz-tree"><li><span class="box2"><b>session</b> 여러 trace를 묶는 대화 <span class="chip">OTel: gen_ai.conversation.id</span></span><ul><li><span class="box2"><b>trace</b> 요청 하나 <span class="chip">OTel: trace</span></span><ul><li><span class="box2"><b>observation: generation</b> LLM 호출 <span class="chip acc">OTel: chat span</span></span></li><li><span class="box2"><b>observation: span</b> 도구·단계 <span class="chip vio">OTel: span</span></span></li><li><span class="box2"><b>observation: event</b> 한 순간 <span class="chip">OTel: event</span></span></li></ul></li><li><span class="box2"><b>trace</b> 다음 요청 …</span></li></ul></li></ul><p class="vz-t">도구가 해 주는 일</p><p style="margin:0;line-height:2"><span class="chip acc">저장</span> <span class="chip acc">나무 보기</span> <span class="chip acc">검색·필터</span> <span class="chip acc">집계</span> <span class="chip acc">점수</span> <span class="chip acc">데이터셋·실험</span> <span class="chip acc">사람 라벨</span></p><figcaption>그림: Langfuse의 기록 단위와 OTel 이름의 대응. 각 줄 끝의 작은 칩이 같은 뜻의 OTel 이름입니다.</figcaption></figure>
 <div class="body">
 <p>Langfuse, MLflow, Arize Phoenix 같은 도구는 이름은 달라도 하는 일이 비슷합니다.</p>
@@ -60,6 +60,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>기록을 도구로 보내기: OTLP와 Collector</h3></div>
 <p class="keyline">내 코드 → (Collector) → 저장소, 전송 방식은 OTLP</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>편지(기록)를 우체국(Collector)에 맡기면 알맞은 곳(저장소)으로 보내 줍니다. 봉투 모양을 정한 약속이 OTLP입니다.</p></div>
 <figure class="vz"><p class="vz-t">기록이 가는 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">agent 코드</span><span class="d">OTLP exporter (BatchSpanProcessor)</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node warn"><span class="nm">OTel Collector</span><span class="d">선택. 가리기 · 이름 바꾸기 · 표본 추출 · 여러 곳으로</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Langfuse</span><span class="d">:3000/api/public/otel<br>(trace만: 끝에 /v1/traces)<br>OTLP는 HTTP만</span></div></div><p class="vz-t">점수가 가는 길</p><div class="vz-flow"><div class="vz-node soft"><span class="nm">평가 스크립트</span><span class="d">끝나기 전에 force_flush()</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">점수</span><span class="d">같은 trace_id로 등록</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">Langfuse</span><span class="d">기록과 점수가 한 화면에</span></div></div><figcaption>그림: 기록과 점수가 tracing 도구로 가는 두 길. 가운데 Collector는 없어도 되고, 있으면 가리기와 이름 바꾸기를 한곳에서 합니다.</figcaption></figure>
 <div class="body">
 <p>OTel 기록을 서버로 보내는 표준 전송 방식이 <b>OTLP</b>입니다. HTTP와 gRPC 두 가지가 있는데, Langfuse의 OTel 수신 주소는 <b>HTTP만</b> 받습니다(protobuf 또는 JSON).</p>
@@ -77,6 +78,7 @@
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>점수를 trace에 붙이기</h3></div>
 <p class="keyline">점수는 trace_id로 기록에 묶어야 '낮은 점수 → 원인 단계'로 바로 간다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>점수를 학생 이름 없이 따로 적어 두면, 낮은 점수를 보고 누구의 어느 답이 틀렸는지 찾아갈 수 없습니다. 점수는 기록 번호에 붙입니다.</p></div>
 <figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">점수로 정렬</span><span class="d">grounding 낮은 순</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node soft"><span class="nm">맨 위 tr06 열기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">단계 트리에서 원인</span></div></div><ul class="vz-tree" style="margin-top:10px"><li><span class="box2"><b>tr06</b> <span class="chip bad">grounding 0.2</span> <span class="chip bad">required_fields 0</span> <small class="muted">← trace에 붙은 점수</small></span><ul><li><span class="box2"><code>chat demo-mini</code> 500ms</span></li><li><span class="box2" style="border-color:var(--bad)"><code>execute_tool search_spec</code> 140ms <span class="chip bad">not_found</span></span></li><li><span class="box2"><code>chat demo-large</code> 3200ms <small class="muted">도구가 실패했는데 답을 씀</small></span></li></ul></li></ul><figcaption>그림: 점수가 trace_id에 붙어 있으면 점수 낮은 실행을 열자마자 원인 단계가 보입니다. tr06은 도구가 not_found를 냈는데 그대로 답을 썼습니다(실습 결과의 일부).</figcaption></figure>
 <div class="body">
 <p>점수를 엑셀에만 모아 두면 "근거 일치율 60%"는 알아도 어떤 실행이 왜 틀렸는지 보려면 다시 찾아야 합니다. 점수를 <b>trace_id에 붙여</b> 두면 점수로 정렬해 바로 그 실행의 단계 트리를 열 수 있습니다.</p>
@@ -94,6 +96,7 @@
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>비용과 지연 읽기</h3></div>
 <p class="keyline">평균보다 중앙값과 p95, 그리고 '단계 수'를 같이 본다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>출근 시간을 볼 때 평균보다 '보통 날(중앙값)'과 '가장 막히는 날 몇 번(p95)'이 더 쓸모 있습니다.</p></div>
 <figure class="vz"><div class="vz-bars"><span class="lb">tr07</span><span class="tr"><i class="" style="width:22.0%"></i><b class="med" style="left:52.4%"></b></span><span class="v">1565ms</span><span class="lb">tr10</span><span class="tr"><i class="" style="width:47.3%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3360ms</span><span class="lb">tr04</span><span class="tr"><i class="" style="width:48.6%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3455ms</span><span class="lb">tr01</span><span class="tr"><i class="" style="width:50.3%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3575ms</span><span class="lb">tr08</span><span class="tr"><i class="" style="width:51.0%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3620ms</span><span class="lb">tr03</span><span class="tr"><i class="" style="width:51.6%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3665ms</span><span class="lb">tr02</span><span class="tr"><i class="" style="width:53.3%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3785ms</span><span class="lb">tr12</span><span class="tr"><i class="" style="width:54.0%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3835ms</span><span class="lb">tr06</span><span class="tr"><i class="" style="width:54.5%"></i><b class="med" style="left:52.4%"></b></span><span class="v">3875ms</span><span class="lb">tr09<small>도구 timeout</small></span><span class="tr"><i class="bad" style="width:78.6%"></i><b class="med" style="left:52.4%"></b></span><span class="v">5585ms</span><span class="lb">tr11<small>도구 4번</small></span><span class="tr"><i class="warn" style="width:97.8%"></i><b class="med" style="left:52.4%"></b></span><span class="v">6950ms</span><span class="lb">tr05<small>도구 3번</small></span><span class="tr"><i class="warn" style="width:100.0%"></i><b class="med" style="left:52.4%"></b></span><span class="v">7105ms</span></div><p style="margin:10px 0 0;line-height:2"><span class="chip">세로선 = 중앙값 3725ms</span> <span class="chip warn">p95 = 7105ms (tr05)</span></p><div class="vz-legend"><span style="--sw:var(--accent)">보통 실행</span><span style="--sw:var(--warn)">같은 도구를 3번 이상</span><span style="--sw:var(--bad)">도구 timeout</span></div><figcaption>그림: 실습 데이터 실행 12건의 지연을 짧은 순으로 놓은 막대. 대부분 3.3~3.9초에 모여 있고, 아래쪽 긴 막대 셋은 도구가 늦었거나(tr09) 같은 도구를 여러 번 부른 실행(tr11, tr05)입니다. 12건의 p95는 가장 느린 값(12번째)입니다.</figcaption></figure>
 <div class="body">
 <ul class="plain">
@@ -111,6 +114,7 @@
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>사내에 설치할 때 지킬 것</h3></div>
 <p class="keyline">사내 서버에, 외부 통신 없이, 내용 기록 정책과 보관 기간을 정해서</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>회사 서류를 개인 메일로 보내지 않듯, 기록을 모으는 도구도 회사 안에 두고, 무엇을 얼마나 오래 둘지 정합니다.</p></div>
 <figure class="vz"><div class="vz-flow"><div class="vz-node "><span class="ko">1</span><span class="nm">저장소 받기</span><span class="d">Langfuse Docker Compose</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="ko">2</span><span class="nm">.env 비밀값</span><span class="d">직접 만들어 넣기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node "><span class="ko">3</span><span class="nm">docker compose up -d</span><span class="d">2~3분 기다리기</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="ko">4</span><span class="nm">localhost:3000</span><span class="d">첫 사용자 만들기 (기본 로그인 없음)</span></div></div><div class="vz-back" style="border-color:var(--bad);color:var(--bad)">docker compose down은 끄기, <b>down -v</b>는 저장된 데이터까지 지움</div><figcaption>그림: 사내 서버에 Langfuse를 설치하는 순서. 설치 뒤에는 바깥으로 나가는 통신이 없는지 먼저 확인합니다.</figcaption></figure>
 <div class="body">
 <ul class="plain">
@@ -377,10 +381,11 @@ if __name__ == &quot;__main__&quot;:
 <h2><span class="h-num">📚</span>출처와 더 읽기</h2>
 <div class="card"><ul class="srcs"><li><a href="https://langfuse.com/docs/observability/data-model" target="_blank" rel="noopener">Langfuse: Observability data model (trace, observation, session)</a></li><li><a href="https://langfuse.com/docs/opentelemetry/get-started" target="_blank" rel="noopener">Langfuse: OpenTelemetry로 보내기</a></li><li><a href="https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk" target="_blank" rel="noopener">Langfuse: Scores via API/SDK</a></li><li><a href="https://langfuse.com/self-hosting/deployment/docker-compose" target="_blank" rel="noopener">Langfuse: Docker Compose로 설치</a></li><li><a href="https://www.dash0.com/knowledge/opentelemetry-genai-semantic-conventions-explained" target="_blank" rel="noopener">Dash0: GenAI 지표(토큰, 지연, agent 호출 수)</a></li><li><a href="https://mlflow.org/docs/latest/genai/tracing/" target="_blank" rel="noopener">MLflow Tracing</a></li></ul>
 <p class="small muted" style="margin:8px 0 0">위 글을 읽고 이 페이지의 설명을 직접 썼습니다. 원문을 옮기거나 번역한 것이 아니므로, 자세한 내용은 원문을 보세요.</p></div>
-<div class="pager"><a href="w3.html"><small>← 이전</small>3주 Tracing 표준 익히기</a><a class="next" href="w5.html"><small>다음 →</small>5주 Agent다운 평가 만들기</a></div>
+<div class="pager"><a href="w3.html"><small>← 앞</small>평가 3주 Tracing 표준</a><a class="next" href="w5.html"><small>다음 →</small>평가 5주 agent다운 평가</a></div>
 
 </main>
 <footer>본문은 아래 출처를 읽고 직접 쓴 설명입니다 · 데이터와 예시는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -8,18 +8,17 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-week="e2">
-<header class="topbar"><div class="topbar-inner">
-<a class="brand" href="agent.html">🧩 Agent<span> 엔지니어링</span></a>
-<nav class="weeknav"><a href="agent.html">전체</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6" class=on>E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a><a href="fde.html" data-week="fde" data-ls="7" data-pr="12" data-ck="7">FDE</a><a href="index.html" class="other">평가·tracing</a><a href="azure.html" class="other">Azure</a></nav></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">🧭 Agent 공부</a><nav class="weeknav courses" aria-label="과정"><a href="index.html">지도</a><a href="s0.html">시작</a><a href="eval.html">평가</a><a href="azure.html">Azure</a><a href="agent.html" class=on>만들기</a><a href="ops.html">운영</a><a href="fde.html">FDE</a><a href="terms.html">용어</a></nav></div><div class="partbar"><nav class="weeknav parts" aria-label="이 과정의 파트"><a href="agent.html">전체</a><a href="m1.html" data-week="m1" data-ls="5" data-pr="6" data-ck="6">MCP</a><a href="g1.html" data-week="g1" data-ls="5" data-pr="6" data-ck="5">LangGraph</a><a href="e1.html" data-week="e1" data-ls="5" data-pr="5" data-ck="6">E1</a><a href="e2.html" data-week="e2" data-ls="5" data-pr="5" data-ck="6" class=on>E2</a><a href="e3.html" data-week="e3" data-ls="5" data-pr="6" data-ck="6">E3</a><a href="e4.html" data-week="e4" data-ls="5" data-pr="5" data-ck="6">E4</a><a href="e5.html" data-week="e5" data-ls="5" data-pr="6" data-ck="6">E5</a></nav></div></header>
 <main>
 
 <section class="hero">
-<div class="eyebrow">E2 · 4/5(월) ~ 4/11(일)</div>
+<div class="eyebrow">E2 · 4/19(월) ~ 4/25(일)</div>
 <h1>컨텍스트 엔지니어링</h1>
 <p class="lead">모델이 이번 호출에서 보는 모든 것을 고르는 일입니다. 넣는 것보다 빼는 것이 어렵습니다.</p>
 <div class="meta"><span class="pill">📖 레슨 <b>5</b>개</span><span class="pill">🛠 실습 <b>1</b>개</span><span class="pill">✅ 확인 <b>6</b>개</span><span class="pill">⏱ 약 5시간</span></div>
 </section>
 <div class="callout" style="margin-top:14px"><p><b>이번 파트가 끝나면</b> · 길어진 대화를 예산에 맞게 줄이면서도 결정을 잃지 않게 만들 수 있습니다.</p></div>
+<!--guide--><section class="guide"><div class="g-need"><b>먼저 알면 좋은 것</b><ul><li><a href="e1.html">E1</a>: 좋은 지시</li><li><a href="s0.html#l1">시작 레슨 1</a>: 컨텍스트 창</li></ul></div><div class="g-skip"><b>이미 알면 건너뛰기</b><p class="small muted">아래 세 문제에 바로 답할 수 있으면 레슨은 훑기만 하고 <a href="e2.html#practice">E2 실습</a>으로 가도 됩니다. 누르면 답이 나옵니다.</p><ol><li><details><summary>자료를 많이 넣을수록 모델은 하나하나를 더 잘 보나요?</summary><p>아니요. 덜 봅니다.</p></details></li><li><details><summary>긴 일을 버티는 네 방법 중 가장 가벼운 것은?</summary><p>끝난 도구 결과 지우기</p></details></li><li><details><summary>기억에 무엇을 남기나요?</summary><p>다시 쓸 규칙만</p></details></li></ol></div><p class="g-tip small">점선 밑줄 낱말을 누르면 쉬운 뜻이 나와요 · <a href="terms.html">용어집</a></p></section><!--/guide-->
 <nav class="stepper"><a href="#learn" data-step="ls"><span class="s-n">1단계</span><span class="s-t">배우기</span><span class="s-c">레슨 <span data-num>0/5</span></span></a><a href="#practice" data-step="pr"><span class="s-n">2단계</span><span class="s-t">실습하기</span><span class="s-c">할 일 <span data-num>0/5</span></span></a><a href="#check" data-step="ck"><span class="s-n">3단계</span><span class="s-t">확인하기</span><span class="s-c">항목 <span data-num>0/6</span></span></a></nav>
 <div class="weekbar" data-progress="week" data-pct><div class="bar"><i></i></div><span class="num" data-num>0 / 16 (0%)</span></div>
 
@@ -28,6 +27,7 @@
 <article class="lesson" id="l1" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 1</span><h3>컨텍스트는 창에 들어가는 전부</h3></div>
 <p class="keyline">모델은 이번 창에 든 것만 안다. 그리고 많이 넣을수록 하나하나를 덜 본다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>책상 위에 펼친 서류만 볼 수 있는 직원과 같습니다. 서류를 많이 펼칠수록 한 장 한 장은 대충 봅니다.</p></div>
 <figure class="vz"><div class="vz-stack"><span style="width:5.3%;background:var(--accent)"></span><span style="width:2.3%;background:var(--violet)"></span><span style="width:92.4%;background:var(--muted)">도구 결과 10,570 토큰</span></div><div class="vz-legend"><span style="--sw:var(--accent)">시스템 프롬프트 600</span><span style="--sw:var(--violet)">대화, 결정, 남은 일 266</span><span style="--sw:var(--muted)">도구 결과</span></div><figcaption>그림: 실습에 나오는 가상의 대화. 도구 결과 6개가 전체의 92%를 차지합니다.</figcaption></figure>
 <div class="body">
 <p>Anthropic은 컨텍스트를 '모델이 답을 만들 때 들어가는 토큰 전부'라고 설명합니다. 시스템 프롬프트, 도구 설명, 예시, 대화 기록, 찾아온 문서, 도구 결과가 모두 여기에 듭니다.</p><ul class="plain"><li><b>주의력 예산</b>: 토큰이 늘수록 토큰끼리 살펴야 할 짝이 늘어서, 하나하나에 쓰는 힘이 얇아집니다.</li><li><b>컨텍스트 부패(context rot)</b>: 창이 차면 앞에 있던 사실을 정확히 꺼내는 힘이 떨어지는 현상입니다. 정도는 달라도 모든 모델에서 보인다고 합니다. 벼랑처럼 뚝 떨어지지 않고 서서히 나빠집니다.</li></ul><div class="term ok"><b>한 줄 원칙</b> · 원하는 결과가 나올 만큼, 가장 작고 쓸모 있는 토큰 묶음을 고른다. 짧게 쓰라는 뜻이 아니라 쓸모없는 것을 빼라는 뜻입니다.</div></div>
@@ -39,6 +39,7 @@
 <article class="lesson" id="l2" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 2</span><h3>무엇을 넣을까: 지시의 높이, 도구, 예시</h3></div>
 <p class="keyline">사람이 봐도 어느 도구를 쓸지 헷갈리면 모델도 헷갈린다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>공구함에 비슷한 드라이버가 열 개면 사람도 헷갈립니다. 도구는 이름과 쓰임이 겹치지 않게 둡니다.</p></div>
 <figure class="vz"><div class="vz-cols "><div class="vz-node bad"><span class="nm">너무 낮음</span><span class="d">모든 경우를 if-else로 적음. 하나만 어긋나도 깨짐</span></div><div class="vz-node good"><span class="nm">알맞음</span><span class="d">판단 기준과 예시를 줌. 나머지는 모델이 채움</span></div><div class="vz-node bad"><span class="nm">너무 높음</span><span class="d">'알아서 잘'. 같은 사정을 안다고 가정함</span></div></div><figcaption>그림: 지시를 어느 높이로 쓸까.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>시스템 프롬프트</b>: 칸을 나누고, 최소로 시작해 실패를 보며 더합니다.</li><li><b>도구</b>: 하는 일이 겹치지 않게 적은 수로. API를 하나씩 그대로 감싸기보다 자주 이어지는 일을 한 도구로 묶습니다.</li><li><b>예시</b>: 대표적인 몇 개.</li><li><b>외부 자료</b>: 질문과 상관있는 부분만.</li></ul><div class="tablewrap stack-sm"><table><thead><tr><th>이런 도구 묶음보다</th><th>이런 도구 하나</th></tr></thead><tbody><tr><td data-h="이런 도구 묶음보다">사람 목록, 일정 목록, 일정 만들기</td><td data-h="이런 도구 하나">회의 잡기 (빈 시간 찾기까지)</td></tr><tr><td data-h="이런 도구 묶음보다">로그 전체 읽기</td><td data-h="이런 도구 하나">로그에서 찾기 (앞뒤 몇 줄과 함께)</td></tr><tr><td data-h="이런 도구 묶음보다">고객 정보, 거래 목록, 메모 목록</td><td data-h="이런 도구 하나">고객 상황 한 번에 보기</td></tr></tbody></table></div></div>
@@ -50,6 +51,7 @@
 <article class="lesson" id="l3" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 3</span><h3>미리 넣기와 그때그때 찾기</h3></div>
 <p class="keyline">전부 싣지 말고 주소를 들고 다니다가, 필요할 때 연다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>모든 서류를 책상에 쌓지 않고, 서류함 위치만 알고 있다가 필요할 때 꺼내 봅니다.</p></div>
 <figure class="vz"><div class="vz-cols "><div class="vz-node soft"><span class="nm">미리 넣기</span><span class="d">질문이 오면 비슷한 조각을 찾아 먼저 붙임 (RAG)<br><span class="chip good">빠름</span> <span class="chip warn">엉뚱한 조각이 섞임</span></span></div><div class="vz-node hl"><span class="nm">그때그때 (just in time)</span><span class="d">파일 경로, 검색어만 들고 있다가 도구로 열어 봄<br><span class="chip good">필요한 것만</span> <span class="chip warn">느림</span></span></div><div class="vz-node good"><span class="nm">섞기</span><span class="d">늘 필요한 것은 미리, 나머지는 찾아서<br><span class="chip good">많이 씀</span></span></div></div><figcaption>그림: 세 가지 방법.</figcaption></figure>
 <div class="body">
 <p>사람도 자료를 다 외우지 않고 폴더와 책갈피를 씁니다. 파일 이름, 폴더 구조, 날짜, 크기도 단서입니다. <code>tests/noise.log</code>가 480줄이라는 것만 알아도 통째로 열지 않습니다.</p><figure class="vz"><div class="vz-flow"><div class="vz-node soft"><span class="nm">이름과 설명</span><span class="d">모든 스킬. 약 100토큰씩</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node hl"><span class="nm">SKILL.md 본문</span><span class="d">쓰기로 했을 때. 5,000토큰 안쪽 권장</span></div><span class="vz-arr" aria-hidden="true">→</span><div class="vz-node good"><span class="nm">딸린 파일</span><span class="d">정말 필요할 때만</span></div></div><figcaption>그림: Agent Skills가 창을 아끼는 순서 (점진적 공개).</figcaption></figure></div>
@@ -68,6 +70,7 @@ description: 공기청정기(가짜) 사양표를 비교표로 만듭니다. 두
 <article class="lesson" id="l4" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 4</span><h3>긴 일을 버티는 네 가지 방법</h3></div>
 <p class="keyline">지우고, 줄이고, 적어 두고, 나눠 맡긴다. 약한 것부터 쓴다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>긴 회의는 끝난 안건 지우기, 회의록 요약, 메모해 두기, 일 나눠 맡기기로 버팁니다. 가장 가벼운 방법부터 씁니다.</p></div>
 <figure class="vz"><div class="vz-bars"><span class="lb">처음</span><span class="tr"><i class="bad" style="width:100.0%"></i></span><span class="v">11,436</span><span class="lb">오래된 도구 결과 지우기</span><span class="tr"><i class="warn" style="width:47.4%"></i></span><span class="v">5,426</span><span class="lb">그 뒤 압축까지</span><span class="tr"><i class="good" style="width:27.8%"></i></span><span class="v">3,180</span></div><figcaption>그림: 같은 대화에 두 예산을 걸었을 때 (실습 풀이의 실제 결과).</figcaption></figure>
 <div class="body">
 <div class="tablewrap stack-sm"><table><thead><tr><th>방법</th><th>하는 일</th><th>맞는 때</th><th>잃는 것</th></tr></thead><tbody><tr><td data-h="방법"><b>1. 도구 결과 지우기</b></td><td data-h="하는 일">오래된 결과를 '다시 보려면 여기' 한 줄로</td><td data-h="맞는 때">가장 먼저. 가장 안전</td><td data-h="잃는 것">다시 열 시간</td></tr><tr><td data-h="방법"><b>2. 압축</b></td><td data-h="하는 일">앞부분을 요약 하나로 바꿈</td><td data-h="맞는 때">대화가 길게 이어질 때</td><td data-h="잃는 것">그때는 사소해 보인 것</td></tr><tr><td data-h="방법"><b>3. 메모</b></td><td data-h="하는 일">결정과 할 일을 창 밖 파일에 적음</td><td data-h="맞는 때">단계가 뚜렷한 긴 작업</td><td data-h="잃는 것">적지 않은 것</td></tr><tr><td data-h="방법"><b>4. 하위 agent</b></td><td data-h="하는 일">깨끗한 창에서 따로 조사하고 요약만 돌려줌</td><td data-h="맞는 때">넓게 찾아보는 일</td><td data-h="잃는 것">과정. 보통 1,000~2,000토큰만 돌아옴</td></tr></tbody></table></div><p>압축은 고르는 일입니다. 처음에는 넉넉히 남기도록 만들고(빠뜨리지 않기), 실제 기록으로 시험하며 필요 없는 것을 줄입니다.</p></div>
@@ -79,6 +82,7 @@ description: 공기청정기(가짜) 사양표를 비교표로 만듭니다. 두
 <article class="lesson" id="l5" data-done-card>
 <div class="lesson-head"><span class="ln">레슨 5</span><h3>도구 결과와 기억</h3></div>
 <p class="keyline">도구는 짧고 뜻이 통하게 답하고, 기억에는 다시 쓸 규칙만 남긴다</p>
+<div class="box easy"><span class="bt">쉽게 말하면</span><p>검색 결과는 핵심만 짧게 돌려주고, 수첩(기억)에는 다음에도 쓸 규칙만 남깁니다.</p></div>
 <figure class="vz"><div class="vz-cols two"><div class="vz-node bad"><span class="nm">길고 기계적인 답</span><span class="d"><code>id: 8f3a-22c1…</code> <code>mime: text/csv</code> <code>etag: …</code> 그리고 210줄 전부</span></div><div class="vz-node good"><span class="nm">짧고 뜻이 통하는 답</span><span class="d">AP-300 소음 49 dB (2차 시험). 나머지 209줄은 <code>spec_search(field=…)</code>로 좁혀 보세요</span></div></div><figcaption>그림: 같은 검색의 두 가지 답.</figcaption></figure>
 <div class="body">
 <ul class="plain"><li><b>고르게 하기</b>: 도구에 '짧게 / 자세히'를 고르는 칸을 둡니다. Anthropic의 예에서는 짧은 답이 자세한 답의 3분의 1쯤이었습니다.</li><li><b>자르고 알려 주기</b>: 길면 자르되 '전체는 어디에, 어떻게 좁히는지'를 같이 돌려줍니다.</li><li><b>오류도 글</b>: 오류 코드 대신 무엇을 고치면 되는지 적습니다.</li></ul><p><b>세션을 넘는 기억</b>은 폴더 하나로도 시작할 수 있습니다. Anthropic은 2026년 11월 글에서, 게임을 하며 메모한 두 모델을 견주었습니다. 옛 모델은 파일 413개를 쌓고도 자꾸 낡은 메모를 뒤졌고, 새 모델은 9개 남짓에 목표, 계획, 확인한 규칙만 적고 훨씬 멀리 갔습니다. 화면에서 바로 읽을 수 있는 것은 적을 필요가 없었습니다.</p></div>
@@ -300,11 +304,12 @@ if __name__ == &quot;__main__&quot;:
 <h3>출처</h3>
 <ul class="srcs"><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents (2025-09-29)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing tools for agents (2025-09-11)</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener">The components of agent memory (2026-11-06)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills 규격</a></li><li><span class="chip acc">Anthropic</span> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (2024-12-19)</a></li><li><span class="chip warn">다른 곳</span> <a href="https://simonwillison.net/2025/jun/27/context-engineering/" target="_blank" rel="noopener">Simon Willison: Context engineering (2025-06-27)</a></li></ul>
 
-<div class="pager"><a href="e1.html"><small>← E1</small>프롬프트 엔지니어링</a><a class="next" href="e3.html"><small>E3 →</small>하네스 엔지니어링</a></div>
+<div class="pager"><a href="e1.html"><small>← 앞</small>E1 프롬프트</a><a class="next" href="e3.html"><small>다음 →</small>E3 하네스</a></div>
 <p style="margin-top:18px"><button class="btn" type="button" data-reset="e2">이 파트 체크 지우기</button></p>
 
 </main>
 <footer>본문은 출처를 읽고 직접 쓴 설명입니다 · 실습의 이름과 데이터는 모두 가짜(FAKE) · 확인일 2026-12-29 · 체크와 메모는 이 브라우저에만 저장 · <a href="https://github.com/tommyhj217/agents_study" target="_blank" rel="noopener">GitHub 저장소</a></footer>
+<script src="assets/terms.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
